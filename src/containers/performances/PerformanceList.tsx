@@ -2,10 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
-import CreatePerformanceModal from './Modals/CreateModal';
 import DeletePerformanceModal from './Modals/DeleteModal';
 import UpdatePerformanceModal from './Modals/UpdateModal';
-import AddMoreButton from '@/src/components/Buttons/AddMoreButton';
 import { TURQUOISE, WHITE } from '@/src/constants/colors';
 import { Performance } from '@/src/types';
 import PerformanceRow from './PerformanceRow';
@@ -20,16 +18,11 @@ const PerformanceList = (props: PerformanceListProps) => {
   const { performances, refetch, total } = props;
 
   const { t } = useTranslation();
-  const [createPerformance, setCreatePerformance] = useState(false);
   const [deletePerformanceId, setDeletePerformanceId] = useState<string | null>(
     null,
   );
   const [updatedPerformance, setUpdatePerformance] =
     useState<Performance | null>(null);
-
-  const onCreate = () => {
-    setCreatePerformance(true);
-  };
 
   const onUpdate = (performance: Performance) => {
     setUpdatePerformance(performance);
@@ -49,7 +42,10 @@ const PerformanceList = (props: PerformanceListProps) => {
           </Text>
         </View>
         <Text style={styles.historyBannerCount}>
-          {t('performance.historyBannerResult', { count: total })}
+          {t('performance.historyBannerResult', {
+            results: performances.length,
+            count: total,
+          })}
         </Text>
       </View>
       <FlatList
@@ -66,12 +62,6 @@ const PerformanceList = (props: PerformanceListProps) => {
         }}
         keyExtractor={(performance) => performance.id}
       />
-      <View style={styles.actions}>
-        <AddMoreButton
-          onPress={onCreate}
-          accessibilityLabel="Add performance"
-        />
-      </View>
 
       {updatedPerformance && (
         <UpdatePerformanceModal
@@ -80,15 +70,6 @@ const PerformanceList = (props: PerformanceListProps) => {
             setUpdatePerformance(null);
           }}
           refetch={refetch}
-        />
-      )}
-
-      {createPerformance && (
-        <CreatePerformanceModal
-          refetch={refetch}
-          onClose={() => {
-            setCreatePerformance(false);
-          }}
         />
       )}
 
@@ -130,13 +111,6 @@ const styles = StyleSheet.create({
   },
   performanceList: {
     flex: 1,
-  },
-  actions: {
-    display: 'flex',
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    paddingBottom: 24,
-    paddingTop: 32,
   },
 });
 

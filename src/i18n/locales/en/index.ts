@@ -9,8 +9,12 @@ export const en = {
     delete: 'Delete',
     cancel: 'Cancel',
     logout: 'Logout',
+    loadMore: 'Load more results',
     ok: 'Ok',
     yes: 'Yes',
+  },
+  states: {
+    loading: 'Loading...',
   },
   modal: {
     confirm_message: 'Are you sure ?',
@@ -87,8 +91,9 @@ export const en = {
     bestEstimatedOneRM: 'Best Estimated 1RM',
     pr: 'PR',
     historyBannerTitle: 'History',
-    result_one: '{{count}} result',
-    result_other: '{{count}} results',
+    result_one: '{{results}} / {{count}} result',
+    result_other: '{{results}} / {{count}} results',
+    addNewButton: 'Add a new performance',
   },
   exercises: {
     navigation_title: 'Exercises',

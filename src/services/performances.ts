@@ -6,10 +6,19 @@ import {
 } from '@/src/types';
 import { apiFetch } from './supabase';
 
-export async function getPerformances(exerciseId: string) {
+type CursorPaginationParams = {
+  cursor?: string;
+  take?: number;
+};
+
+export async function getPerformances(
+  exerciseId: string,
+  params: CursorPaginationParams,
+) {
   return await apiFetch<FetchPerformancesResponse>({
     endpoint: `exercises/${exerciseId}/performances`,
     method: 'GET',
+    params,
   });
 }
 

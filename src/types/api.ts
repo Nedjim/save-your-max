@@ -49,12 +49,14 @@ export type ApiFetchPayload<TBody = unknown> =
   | {
       endpoint: EndpointPattern;
       method: 'GET' | 'DELETE';
+      params?: Record<string, string | number | undefined>;
       body?: never;
     }
   | {
       endpoint: EndpointPattern;
       method: 'POST' | 'PATCH';
       body?: TBody;
+      params?: never;
     };
 
 /**

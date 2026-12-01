@@ -1,6 +1,8 @@
 import { Performance } from '../types';
 import { estimateOneRepMax } from './calc';
 
+export const DEFAULT_TAKE = 10;
+
 type PerformanceWithEstimatedOneRM = Performance & {
   estimatedOneRM: number | null;
 };
