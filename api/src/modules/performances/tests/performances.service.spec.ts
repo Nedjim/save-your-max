@@ -2,6 +2,7 @@ import { NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CreatePerformanceDto } from '../dto/create-performance.dto';
+import { DEFAULT_TAKE } from '../dto/cursor-pagination.dto';
 import { UpdatePerformanceDto } from '../dto/update-performance.dto';
 import { PerformancesService } from '../performances.service';
 
@@ -17,6 +18,7 @@ describe('PerformancesService', () => {
       updateMany: jest.fn(),
       delete: jest.fn(),
       findMany: jest.fn(),
+      findFirst: jest.fn(),
       count: jest.fn(),
     },
   };
@@ -198,7 +200,7 @@ describe('PerformancesService', () => {
     await expect(service.delete(performanceId)).rejects.toThrow(prismaError);
   });
 
-  it('should return all performances and total count of an existing exercise ordered by date descending', async () => {
+  describe('findAll', () => {
     const expectedPerformances = [
       {
         id: 'performance-2',
@@ -216,56 +218,188 @@ describe('PerformancesService', () => {
       },
     ];
 
-    const expectedResult = {
-      data: expectedPerformances,
-      total: 2,
-    };
-
-    mockPrismaService.exercise.findUnique.mockResolvedValue(mockExercise);
-    mockPrismaService.performance.findMany.mockResolvedValue(
-      expectedPerformances,
-    );
-    mockPrismaService.performance.count.mockResolvedValue(2);
-
-    const result = await service.findAll(exerciseId);
-
-    expect(mockPrismaService.exercise.findUnique).toHaveBeenCalledWith({
-      where: { id: exerciseId },
+    beforeEach(() => {
+      mockPrismaService.exercise.findUnique.mockResolvedValue(mockExercise);
     });
 
-    expect(mockPrismaService.performance.findMany).toHaveBeenCalledWith({
-      where: {
-        exerciseId,
-      },
-      orderBy: {
-        date: 'desc',
-      },
+    it('should return the first page of performances and total count', async () => {
+      mockPrismaService.performance.findMany.mockResolvedValue(
+        expectedPerformances,
+      );
+      mockPrismaService.performance.count.mockResolvedValue(2);
+
+      const result = await service.findAll(exerciseId, { take: 10 });
+
+      expect(mockPrismaService.exercise.findUnique).toHaveBeenCalledWith({
+        where: { id: exerciseId },
+      });
+
+      expect(mockPrismaService.performance.findMany).toHaveBeenCalledWith({
+        where: { exerciseId },
+        orderBy: [{ date: 'desc' }, { id: 'desc' }],
+        take: 11,
+      });
+
+      expect(mockPrismaService.performance.count).toHaveBeenCalledWith({
+        where: { exerciseId },
+      });
+
+      expect(result).toEqual({
+        data: expectedPerformances,
+        total: 2,
+        nextCursor: null,
+        hasMore: false,
+      });
     });
 
-    expect(result).toEqual(expectedResult);
-  });
+    it('should return an empty array and zero total when the exercise has no performances', async () => {
+      mockPrismaService.performance.findMany.mockResolvedValue([]);
+      mockPrismaService.performance.count.mockResolvedValue(0);
 
-  it('should return an empty array and zero total when the exercise has no performances', async () => {
-    mockPrismaService.exercise.findUnique.mockResolvedValue(mockExercise);
-    mockPrismaService.performance.findMany.mockResolvedValue([]);
-    mockPrismaService.performance.count.mockResolvedValue(0);
+      const result = await service.findAll(exerciseId, { take: 10 });
 
-    const result = await service.findAll(exerciseId);
-
-    expect(result).toEqual({
-      data: [],
-      total: 0,
+      expect(result).toEqual({
+        data: [],
+        total: 0,
+        nextCursor: null,
+        hasMore: false,
+      });
     });
-  });
 
-  it('should throw NotFoundException when the exercise does not exist', async () => {
-    mockPrismaService.exercise.findUnique.mockResolvedValue(null);
+    it('should return nextCursor when more performances are available', async () => {
+      const performances = [
+        ...expectedPerformances,
+        {
+          id: 'performance-3',
+          weight: 90,
+          reps: 12,
+          exerciseId,
+          date: new Date('2026-11-15T10:00:00.000Z'),
+        },
+      ];
 
-    await expect(service.findAll(exerciseId)).rejects.toThrow(
-      new NotFoundException(`Exercise with id ${exerciseId} not found`),
-    );
+      mockPrismaService.performance.findMany.mockResolvedValue(performances);
+      mockPrismaService.performance.count.mockResolvedValue(3);
 
-    expect(mockPrismaService.performance.findMany).not.toHaveBeenCalled();
-    expect(mockPrismaService.performance.count).not.toHaveBeenCalled();
+      const result = await service.findAll(exerciseId, { take: 2 });
+
+      expect(mockPrismaService.performance.findMany).toHaveBeenCalledWith({
+        where: { exerciseId },
+        orderBy: [{ date: 'desc' }, { id: 'desc' }],
+        take: 3,
+      });
+
+      expect(result).toEqual({
+        data: performances.slice(0, 2),
+        total: 3,
+        nextCursor: 'performance-1',
+        hasMore: true,
+      });
+    });
+
+    it('should return the next page using the cursor', async () => {
+      const cursorDate = new Date('2026-11-20T10:00:00.000Z');
+
+      mockPrismaService.performance.findFirst.mockResolvedValue({
+        id: performanceId,
+        date: cursorDate,
+      });
+
+      mockPrismaService.performance.findMany.mockResolvedValue([
+        {
+          id: 'performance-3',
+          weight: 90,
+          reps: 12,
+          exerciseId,
+          date: new Date('2026-11-15T10:00:00.000Z'),
+        },
+      ]);
+
+      mockPrismaService.performance.count.mockResolvedValue(3);
+
+      const result = await service.findAll(exerciseId, {
+        cursor: performanceId,
+        take: 10,
+      });
+
+      expect(mockPrismaService.performance.findFirst).toHaveBeenCalledWith({
+        where: {
+          id: performanceId,
+          exerciseId,
+        },
+        select: {
+          id: true,
+          date: true,
+        },
+      });
+
+      expect(mockPrismaService.performance.findMany).toHaveBeenCalledWith({
+        where: {
+          exerciseId,
+          OR: [
+            { date: { lt: cursorDate } },
+            {
+              date: cursorDate,
+              id: { lt: performanceId },
+            },
+          ],
+        },
+        orderBy: [{ date: 'desc' }, { id: 'desc' }],
+        take: 11,
+      });
+
+      expect(result).toEqual({
+        data: [
+          {
+            id: 'performance-3',
+            weight: 90,
+            reps: 12,
+            exerciseId,
+            date: new Date('2026-11-15T10:00:00.000Z'),
+          },
+        ],
+        total: 3,
+        nextCursor: null,
+        hasMore: false,
+      });
+    });
+
+    it('should throw NotFoundException when the cursor does not exist', async () => {
+      mockPrismaService.performance.findFirst.mockResolvedValue(null);
+
+      await expect(
+        service.findAll(exerciseId, {
+          cursor: 'invalid-cursor',
+          take: 10,
+        }),
+      ).rejects.toThrow(new NotFoundException('Cursor not found'));
+
+      expect(mockPrismaService.performance.findMany).not.toHaveBeenCalled();
+      expect(mockPrismaService.performance.count).not.toHaveBeenCalled();
+    });
+
+    it('should use the default take when not provided', async () => {
+      mockPrismaService.performance.findMany.mockResolvedValue([]);
+      mockPrismaService.performance.count.mockResolvedValue(0);
+
+      await service.findAll(exerciseId, { take: DEFAULT_TAKE + 1 });
+
+      expect(mockPrismaService.performance.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          take: expect.any(Number),
+        }),
+      );
+    });
+
+    it('should throw NotFoundException when the exercise does not exist', async () => {
+      mockPrismaService.exercise.findUnique.mockResolvedValue(null);
+
+      await expect(service.findAll(exerciseId, { take: 10 })).rejects.toThrow(
+        new NotFoundException(`Exercise with id ${exerciseId} not found`),
+      );
+
+      expect(mockPrismaService.performance.findMany).not.toHaveBeenCalled();
+      expect(mockPrismaService.performance.count).not.toHaveBeenCalled();
+    });
   });
 });
