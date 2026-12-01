@@ -9,8 +9,12 @@ export const fr = {
     delete: 'Supprimer',
     cancel: 'Fermer',
     logout: 'Déconnexion',
+    loadMore: 'Charger plus de résultats',
     ok: 'Ok',
     yes: 'Oui',
+  },
+  states: {
+    loading: 'Chargement...',
   },
   modal: {
     confirm_message: 'Êtes-vous sûr ?',
@@ -90,8 +94,9 @@ export const fr = {
     bestEstimatedOneRM: 'Meilleur 1RM estimé',
     pr: 'PR',
     historyBannerTitle: 'Historique',
-    historyBannerResult_one: '{{count}} resultat',
-    historyBannerResult_other: '{{count}} resultats',
+    historyBannerResult_one: '{{results}} / {{count}} resultat',
+    historyBannerResult_other: '{{results}} / {{count}} resultats',
+    addNewButton: 'Ajouter une performance',
   },
   exercises: {
     navigation_title: 'Exercices',

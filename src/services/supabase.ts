@@ -28,7 +28,7 @@ export const supabase = createClient(supabaseUrl, supabasePublishableKey, {
 export async function apiFetch<TResponse, TBody = unknown>(
   payload: ApiFetchPayload<TBody>,
 ): Promise<TResponse> {
-  const { endpoint, method } = payload;
+  const { endpoint, method, params } = payload;
   const userSession = await getUserSession();
   const token = userSession?.access_token;
 
@@ -36,17 +36,30 @@ export async function apiFetch<TResponse, TBody = unknown>(
     throw new Error('No access token available');
   }
 
-  const res = await fetch(
-    `${process.env.EXPO_PUBLIC_API_BASE_URL}/${endpoint}`,
-    {
-      method,
-      body: JSON.stringify(payload.body),
-      headers: {
+  const queryParams = new URLSearchParams();
+
+  Object.entries(params ?? {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      queryParams.append(key, String(value));
+    }
+  });
+
+  const queryString = queryParams.toString();
+
+  const url = `${process.env.EXPO_PUBLIC_API_BASE_URL}/${endpoint}${
+    queryString ? `?${queryString}` : ''
+  }`;
+
+  const res = await fetch(url, {
+    method,
+    body: JSON.stringify(payload.body),
+    headers: {
+      ...(payload.body !== undefined && {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-      },
+      }),
+      Authorization: `Bearer ${token}`,
     },
-  );
+  });
 
   if (res.status === 401) {
     await supabase.auth.signOut();

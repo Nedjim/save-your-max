@@ -13,7 +13,7 @@ function AddMoreButton(props: AddMoreButtonType) {
   return (
     <Pressable onPress={onPress} accessibilityLabel={accessibilityLabel}>
       <View style={styles.addMoreButton}>
-        <Ionicons name="add" size={24} color={WHITE} />
+        <Ionicons name="add" size={20} color={WHITE} />
       </View>
     </Pressable>
   );

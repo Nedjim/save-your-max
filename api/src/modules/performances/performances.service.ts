@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CreatePerformanceDto } from './dto/create-performance.dto';
+import { CursorPaginationDto, DEFAULT_TAKE } from './dto/cursor-pagination.dto';
 import { UpdatePerformanceDto } from './dto/update-performance.dto';
 
 @Injectable()
@@ -51,7 +52,10 @@ export class PerformancesService {
     });
   }
 
-  async findAll(exerciseId: string) {
+  async findAll(
+    exerciseId: string,
+    { cursor, take = DEFAULT_TAKE }: CursorPaginationDto,
+  ) {
     const exercise = await this.prisma.exercise.findUnique({
       where: { id: exerciseId },
     });
@@ -60,22 +64,64 @@ export class PerformancesService {
       throw new NotFoundException(`Exercise with id ${exerciseId} not found`);
     }
 
-    const [data, total] = await Promise.all([
+    let cursorDate: Date | undefined;
+    let cursorId: string | undefined;
+
+    if (cursor) {
+      const cursorPerformance = await this.prisma.performance.findFirst({
+        where: {
+          id: cursor,
+          exerciseId,
+        },
+        select: {
+          id: true,
+          date: true,
+        },
+      });
+
+      if (!cursorPerformance) {
+        throw new NotFoundException('Cursor not found');
+      }
+
+      cursorDate = cursorPerformance.date;
+      cursorId = cursorPerformance.id;
+    }
+
+    const cursorFilter =
+      cursorDate && cursorId
+        ? {
+            OR: [
+              { date: { lt: cursorDate } },
+              {
+                date: cursorDate,
+                id: { lt: cursorId },
+              },
+            ],
+          }
+        : {};
+
+    const [results, total] = await Promise.all([
       this.prisma.performance.findMany({
         where: {
           exerciseId,
+          ...cursorFilter,
         },
-        orderBy: {
-          date: 'desc',
-        },
+        orderBy: [{ date: 'desc' }, { id: 'desc' }],
+        take: take + 1,
       }),
       this.prisma.performance.count({
-        where: {
-          exerciseId,
-        },
+        where: { exerciseId },
       }),
     ]);
 
-    return { data, total };
+    const hasMore = results.length > take;
+    const data = hasMore ? results.slice(0, take) : results;
+
+    return {
+      data,
+      total,
+      nextCursor: hasMore ? data.at(-1)?.id : null,
+      hasMore,
+    };
   }
 }

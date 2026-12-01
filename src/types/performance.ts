@@ -108,4 +108,9 @@ export type UpdatePerformanceFormErrors = Partial<
   Record<keyof EditPerformanceFormValues, FormError>
 >;
 
-export type FetchPerformancesResponse = { data: Performance[]; total: number };
+export type FetchPerformancesResponse = {
+  data: Performance[];
+  total: number;
+  nextCursor: string | null;
+  hasMore: boolean;
+};
