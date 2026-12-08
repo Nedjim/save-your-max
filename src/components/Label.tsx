@@ -1,4 +1,5 @@
 import { StyleSheet, Text } from 'react-native';
+import { WHITE } from '../constants/colors';
 
 type LabelProps = {
   label: string;
@@ -17,7 +18,8 @@ const Label = (props: LabelProps) => {
 
 const styles = StyleSheet.create({
   label: {
-    color: '#B6C2CF',
+    color: WHITE,
+    fontWeight: 'bold',
     marginBottom: 8,
   },
 });

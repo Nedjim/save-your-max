@@ -1,7 +1,6 @@
-import { useState } from 'react';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
-import CreatePerformanceModal from './Modals/CreateModal';
 import AddMoreButton from '@/src/components/Buttons/AddMoreButton';
 import LoadMoreButton from '@/src/components/Buttons/LoadMoreButton';
 
@@ -10,20 +9,14 @@ type ActionsBarProps = {
   isLoadMoreDisabled: boolean;
   isFetchingNextPage: boolean;
   hasNextPage: boolean;
-  refetch: () => void;
 };
 
 function ActionsBar(props: ActionsBarProps) {
-  const {
-    loadMore,
-    isLoadMoreDisabled,
-    isFetchingNextPage,
-    hasNextPage,
-    refetch,
-  } = props;
+  const { loadMore, isLoadMoreDisabled, isFetchingNextPage, hasNextPage } =
+    props;
   const { t } = useTranslation();
-
-  const [createPerformance, setCreatePerformance] = useState(false);
+  const { id: exerciseId } = useLocalSearchParams<{ id: string }>();
+  const router = useRouter();
 
   return (
     <View style={styles.actions}>
@@ -38,18 +31,13 @@ function ActionsBar(props: ActionsBarProps) {
       )}
       <AddMoreButton
         onPress={() => {
-          setCreatePerformance(true);
+          router.push({
+            pathname: '/exercises/[id]/create',
+            params: { id: exerciseId },
+          });
         }}
-        accessibilityLabel={t('performance.addNewButton')}
+        accessibilityLabel={t('performance.add_new_button')}
       />
-      {createPerformance && (
-        <CreatePerformanceModal
-          refetch={refetch}
-          onClose={() => {
-            setCreatePerformance(false);
-          }}
-        />
-      )}
     </View>
   );
 }

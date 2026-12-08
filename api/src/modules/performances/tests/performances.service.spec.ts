@@ -18,6 +18,7 @@ describe('PerformancesService', () => {
       updateMany: jest.fn(),
       delete: jest.fn(),
       findMany: jest.fn(),
+      update: jest.fn(),
       findFirst: jest.fn(),
       count: jest.fn(),
     },
@@ -144,30 +145,51 @@ describe('PerformancesService', () => {
       reps: 8,
     };
 
-    const expectedResult = { count: 1 };
+    const existingPerformance = {
+      id: performanceId,
+      weight: 100,
+      reps: 10,
+      duration: null,
+      distance: null,
+    };
 
-    mockPrismaService.performance.updateMany.mockResolvedValue(expectedResult);
+    const expectedResult = {
+      ...existingPerformance,
+      ...dto,
+    };
+
+    mockPrismaService.performance.findFirst.mockResolvedValue(
+      existingPerformance,
+    );
+
+    mockPrismaService.performance.update.mockResolvedValue(expectedResult);
 
     const result = await service.update(performanceId, dto);
 
-    expect(mockPrismaService.performance.updateMany).toHaveBeenCalledWith({
+    expect(mockPrismaService.performance.findFirst).toHaveBeenCalledWith({
       where: {
         id: performanceId,
       },
-      data: dto,
+    });
+
+    expect(mockPrismaService.performance.update).toHaveBeenCalledWith({
+      where: {
+        id: performanceId,
+      },
+      data: { ...dto },
     });
 
     expect(result).toEqual(expectedResult);
   });
 
   it('should throw an error when the performance does not exist', async () => {
-    mockPrismaService.performance.updateMany.mockResolvedValue({
-      count: 0,
-    });
+    mockPrismaService.performance.findFirst.mockResolvedValue(null);
 
     await expect(
       service.update(performanceId, { weight: 120 }),
     ).rejects.toThrow('Performance not found or not authorized');
+
+    expect(mockPrismaService.performance.update).not.toHaveBeenCalled();
   });
 
   it('should delete a performance', async () => {

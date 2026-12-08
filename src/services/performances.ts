@@ -23,14 +23,13 @@ export async function getPerformances(
 }
 
 export async function createPerformance(
-  payload: CreatePerformancePayload & { exerciseId: string },
+  payload: CreatePerformancePayload,
+  exerciseId: string
 ) {
-  const { exerciseId, ...rest } = payload;
-
   return await apiFetch<Performance, CreatePerformancePayload>({
     endpoint: `exercises/${exerciseId}/performances`,
     method: 'POST',
-    body: { ...rest },
+    body: { ...payload },
   });
 }
 

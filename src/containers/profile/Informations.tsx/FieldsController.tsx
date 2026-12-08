@@ -77,7 +77,7 @@ function UserProfileFieldsController(props: UserProfileFieldsControllerProps) {
       })}
       <View style={[styles.field, styles.datePicker]}>
         <Label
-          label={t('profil.date_of_birth')}
+          label={t('profile.date_of_birth')}
           nativeId="user-profile-date-of-birth"
         />
         <Controller

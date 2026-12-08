@@ -1,4 +1,8 @@
-import { Injectable } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateExercisesDto } from './dto/create-exercise.dto';
 
@@ -7,14 +11,25 @@ export class ExercisesService {
   constructor(private prisma: PrismaService) {}
 
   async create(profileId: string, dto: CreateExercisesDto) {
-    return this.prisma.exercise.create({
-      data: {
-        ...dto,
-        profile: {
-          connect: { id: profileId },
+    try {
+      return await this.prisma.exercise.create({
+        data: {
+          title: dto.title.trim(),
+          prCalculations: dto.prCalculations ?? [],
+          profile: {
+            connect: { id: profileId },
+          },
         },
-      },
-    });
+      });
+    } catch (error) {
+      if (error.code === 'P2002') {
+        throw new ConflictException(
+          'An exercise with this title already exists',
+        );
+      }
+
+      throw error;
+    }
   }
 
   async delete(profileId: string, exerciseId: string) {
@@ -30,6 +45,21 @@ export class ExercisesService {
     }
 
     return deleted;
+  }
+
+  async findOne(profileId: string, exerciseId: string) {
+    const exercise = await this.prisma.exercise.findUnique({
+      where: {
+        profileId,
+        id: exerciseId,
+      },
+    });
+
+    if (!exercise) {
+      throw new NotFoundException('Exercise not found');
+    }
+
+    return exercise;
   }
 
   async findAll(profileId: string) {

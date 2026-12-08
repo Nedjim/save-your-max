@@ -23,7 +23,7 @@ function PerformanceRow(props: PerformanceRowProps) {
   const { t } = useTranslation();
 
   const date = dayjs(performance.date).format(DATE_FORMAT);
-  const weightLabel = t('performance.weight');
+  const weightLabel = t('performances.weight');
 
   return (
     <Animated.View

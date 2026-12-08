@@ -1,13 +1,12 @@
-import { useState } from 'react';
+import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
-import CreateExerciseModal from './Modals/CreateModal';
 import EmptyState from '@/src/components/EmptyState';
-import { useExercises } from '@/src/hooks/exercises';
 
 function ExercisesEmptyState() {
-  const { refetch } = useExercises();
-  const [createExercise, setCreateExercise] = useState(false);
+  const { t } = useTranslation();
+  const router = useRouter();
 
   return (
     <Animated.View
@@ -16,18 +15,10 @@ function ExercisesEmptyState() {
       style={styles.emptyExercises}
     >
       <EmptyState
-        description="You don’t have any exercises yet. Create your first one to get started."
-        buttonTitle="New exercise"
-        onPressButton={() => {
-          setCreateExercise(true);
-        }}
+        description={t('exercises.empty_state_description')}
+        buttonTitle={t('exercises.empty_state_button')}
+        onPressButton={() => router.push('/exercises/create')}
       />
-      {createExercise && (
-        <CreateExerciseModal
-          refetch={refetch}
-          closeModal={() => setCreateExercise(false)}
-        />
-      )}
     </Animated.View>
   );
 }

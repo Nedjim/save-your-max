@@ -30,8 +30,12 @@ describe('ExercisesService', () => {
   it('should create an exercise for a profile', async () => {
     const profileId = 'profile-id';
     const id = 'exercise-123';
-    const dto = { title: 'Deadlift' } satisfies CreateExercisesDto;
-    const expectedExercise = { profileId, id };
+
+    const dto = {
+      title: 'Deadlift',
+      prCalculations: ['CHARGE'],
+    } satisfies CreateExercisesDto;
+    const expectedExercise = { profileId, id, prCalculations: ['CHARGE'] };
 
     prismaServiceMock.exercise.create.mockResolvedValue(expectedExercise);
 

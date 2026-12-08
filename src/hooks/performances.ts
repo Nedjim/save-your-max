@@ -1,4 +1,8 @@
-import { useInfiniteQuery, useMutation } from '@tanstack/react-query';
+import {
+  useInfiniteQuery,
+  useMutation,
+  useQueryClient,
+} from '@tanstack/react-query';
 import {
   createPerformance,
   deletePerformance,
@@ -23,10 +27,17 @@ export function usePerformances(exerciseId: string) {
   });
 }
 
-export function useCreatePerformance() {
+export function useCreatePerformance(exerciseId: string) {
+  const queryClient = useQueryClient();
+
   return useMutation({
-    mutationFn: (payload: CreatePerformancePayload & { exerciseId: string }) =>
-      createPerformance(payload),
+    mutationFn: (payload: CreatePerformancePayload) =>
+      createPerformance(payload, exerciseId),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ['exercises', 'performances', exerciseId],
+      });
+    },
   });
 }
 

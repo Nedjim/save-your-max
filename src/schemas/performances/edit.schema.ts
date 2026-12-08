@@ -1,5 +1,17 @@
 import * as z from 'zod';
 
+const nonNegativeNumber = (field: string) =>
+  z
+    .string()
+    .trim()
+    .transform(Number)
+    .refine((val) => !isNaN(val), {
+      message: `${field} must be a number`,
+    })
+    .refine((val) => val >= 0, {
+      message: `${field} must not be lower than 0`,
+    });
+
 /**
  * Zod schema for editing a performance entry.
  *
@@ -14,17 +26,9 @@ import * as z from 'zod';
  */
 
 export const editPerformanceSchema = z.object({
-  weight: z
-    .string()
-    .trim()
-    .transform((val) => Number(val))
-    .refine((val) => !isNaN(val), { message: 'Weight must be a number' })
-    .refine((val) => val >= 0, { message: 'Weight must not be lower than 0' }),
-  reps: z
-    .string()
-    .trim()
-    .transform((val) => Number(val))
-    .refine((val) => !isNaN(val), { message: 'Reps must be a number' })
-    .refine((val) => val >= 0, { message: 'Reps must not be lower than 0' }),
+  weight: nonNegativeNumber('Weight').optional(),
+  reps: nonNegativeNumber('Reps').optional(),
+  duration: nonNegativeNumber('Duration').optional(),
+  distance: nonNegativeNumber('Distance').optional(),
   date: z.string(),
 });

@@ -1,10 +1,23 @@
-import { Performance } from '../types';
+import { Performance, PerformanceFieldsValue, PRCalculation } from '../types';
 import { estimateOneRepMax } from './calc';
 
 export const DEFAULT_TAKE = 10;
 
 type PerformanceWithEstimatedOneRM = Performance & {
   estimatedOneRM: number | null;
+};
+
+export const PERFORMANCE_FIELDS: Record<
+  PRCalculation,
+  readonly PerformanceFieldsValue[]
+> = {
+  CHARGE: ['weight', 'reps'],
+  DURATION: ['duration'],
+  DISTANCE: ['distance'],
+};
+
+export const getPerformanceFields = (metric: PRCalculation) => {
+  return PERFORMANCE_FIELDS[metric];
 };
 
 export const getBestPerformance = (performances: Performance[]) => {

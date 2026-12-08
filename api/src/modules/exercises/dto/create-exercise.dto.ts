@@ -1,4 +1,14 @@
-import { IsNotEmpty, IsString, MaxLength } from 'class-validator';
+import {
+  ArrayUnique,
+  IsArray,
+  IsEnum,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  MaxLength,
+} from 'class-validator';
+
+import { PRCalculation } from '@prisma/client';
 
 export class CreateExercisesDto {
   @IsString()
@@ -7,4 +17,10 @@ export class CreateExercisesDto {
     message: 'The title is too long',
   })
   title: string;
+
+  @IsOptional()
+  @IsArray()
+  @ArrayUnique()
+  @IsEnum(PRCalculation, { each: true })
+  prCalculations?: PRCalculation[];
 }

@@ -1,7 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
-import CreateExerciseModal from './Modals/CreateModal';
 import DeleteExerciseModal from './Modals/DeleteModal';
 import AddMoreButton from '@/src/components/Buttons/AddMoreButton';
 import { useExercises } from '@/src/hooks/exercises';
@@ -17,8 +16,6 @@ function ExerciseList(props: ExerciseListProps) {
   const router = useRouter();
   const { refetch } = useExercises();
   const { exerciseId } = useLocalSearchParams();
-
-  const [createExercise, setCreateExercise] = useState(false);
   const [deletedId, setDeletedId] = useState<string | null>(null);
 
   return (
@@ -47,16 +44,10 @@ function ExerciseList(props: ExerciseListProps) {
       />
       <View style={styles.actions}>
         <AddMoreButton
-          onPress={() => setCreateExercise(true)}
+          onPress={() => router.push('/exercises/create')}
           accessibilityLabel="Add exercise"
         />
       </View>
-      {createExercise && (
-        <CreateExerciseModal
-          refetch={refetch}
-          closeModal={() => setCreateExercise(false)}
-        />
-      )}
       {deletedId && (
         <DeleteExerciseModal
           id={deletedId}
