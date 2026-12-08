@@ -39,12 +39,14 @@ describe('ExercisesService', () => {
   it('should create an exercise associated with the profile', async () => {
     const dto: CreateExercisesDto = {
       title: 'Bench Press',
+      prCalculations: ['DISTANCE'],
     };
 
     const expectedResult = {
       id: 'exercise-123',
       title: 'Bench Press',
       profileId,
+      prCalculations: ['DISTANCE'],
     };
 
     mockPrismaService.exercise.create.mockResolvedValue(expectedResult);
@@ -52,14 +54,17 @@ describe('ExercisesService', () => {
     const result = await service.create(profileId, dto);
 
     expect(mockPrismaService.exercise.create).toHaveBeenCalledTimes(1);
+
     expect(mockPrismaService.exercise.create).toHaveBeenCalledWith({
       data: {
         title: 'Bench Press',
+        prCalculations: ['DISTANCE'],
         profile: {
           connect: { id: profileId },
         },
       },
     });
+
     expect(result).toEqual(expectedResult);
   });
 

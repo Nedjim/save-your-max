@@ -1,6 +1,5 @@
 import { Stack, Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
-import BackButton from '../components/Buttons/BackButton';
 import { BACKGROUND, DARK_GREY, GREY, TURQUOISE, WHITE } from './colors';
 
 type StackScreenOptions = NonNullable<
@@ -19,8 +18,6 @@ export const DEFAULT_SCREEN_OPTIONS = {
 export const CHILD_SCREEN_OPTIONS = {
   ...DEFAULT_SCREEN_OPTIONS,
   headerTintColor: WHITE,
-  headerLeft: BackButton,
-  headerBackVisible: false,
   animation: 'simple_push',
 } satisfies StackScreenOptions;
 

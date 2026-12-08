@@ -5,12 +5,12 @@ import { usePerformances } from '@/src/hooks/performances';
 import ActionsBar from './ActionsBar';
 import PerformanceList from './PerformanceList';
 import EmptyState from './PerformancesEmptyState';
-import PersonalRecord from './PersonalRecord';
 
 function Performances() {
   const { id } = useLocalSearchParams<{ id: string }>();
+
   const {
-    data: dataPerformances,
+    data: performancesData,
     isLoading,
     isError,
     error,
@@ -30,20 +30,20 @@ function Performances() {
     content = <Error message={error.message} />;
   }
 
-  const total = dataPerformances?.pages[0]?.total ?? 0;
+  const total = performancesData?.pages[0]?.total ?? 0;
 
   if (!isLoading && !isError && total === 0) {
-    content = <EmptyState refetch={refetch} />;
+    content = <EmptyState />;
   }
 
   const performances =
-    dataPerformances?.pages.flatMap((page) => page.data) ?? [];
+    performancesData?.pages.flatMap((page) => page.data) ?? [];
 
   return content ? (
     content
   ) : (
     <>
-      <PersonalRecord performances={performances} />
+      {/* <PersonalRecord performances={performances} /> */}
       <PerformanceList
         performances={performances}
         refetch={refetch}
@@ -54,7 +54,6 @@ function Performances() {
         isLoadMoreDisabled={isFetchingNextPage}
         isFetchingNextPage={isFetchingNextPage}
         hasNextPage={hasNextPage}
-        refetch={refetch}
       />
     </>
   );

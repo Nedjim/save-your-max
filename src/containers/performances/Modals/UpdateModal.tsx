@@ -13,7 +13,6 @@ import {
 } from '@/src/types';
 import { toastFormFieldError } from '@/src/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
-import FieldsController from './FieldsController';
 
 type UpdatePerformanceModalProps = {
   performance: Performance;
@@ -28,7 +27,7 @@ function UpdatePerformanceModal(props: UpdatePerformanceModalProps) {
   const exerciseName = useExerciseNameParams();
   const { t } = useTranslation();
 
-  const { control, handleSubmit, reset } = useForm({
+  const { handleSubmit, reset } = useForm({
     resolver: zodResolver(editPerformanceSchema),
     defaultValues: {
       weight: String(performance.weight),
@@ -82,7 +81,8 @@ function UpdatePerformanceModal(props: UpdatePerformanceModalProps) {
         title={exerciseName}
         isPending={isPending}
       >
-        <FieldsController control={control} />
+        <></>
+        {/* <FieldsController control={control} /> */}
       </ModalContent>
     </Modal>
   );

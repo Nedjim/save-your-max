@@ -1,8 +1,9 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLocalSearchParams } from 'expo-router';
 import {
   createExercise,
   deleteExercise,
+  getExercise,
   getExercises,
 } from '../services/exercises';
 
@@ -15,9 +16,25 @@ export function useExercises() {
   return query;
 }
 
+export function useExercise(id: string) {
+  const query = useQuery({
+    queryKey: ['exercise', id],
+    queryFn: () => getExercise(id),
+  });
+
+  return query;
+}
+
 export function useCreateExercise() {
+  const queryClient = useQueryClient();
+
   return useMutation({
-    mutationFn: (title: string) => createExercise(title),
+    mutationFn: createExercise,
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ['exercises'],
+      });
+    },
   });
 }
 

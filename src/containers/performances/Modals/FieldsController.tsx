@@ -5,57 +5,45 @@ import Input from '../../../components/Input';
 import Label from '../../../components/Label';
 import DatePicker from '@/src/components/DatePicker';
 import {
+  EditPerformanceFormData,
   EditPerformanceFormValues,
-  EditPerformanceZodValues,
+  PerformanceFieldsValue,
 } from '@/src/types';
 import { today } from '@/src/utils/date';
 
 type FieldsControllerProps = {
-  control: Control<
-    EditPerformanceFormValues,
-    unknown,
-    EditPerformanceZodValues
-  >;
+  control: Control<EditPerformanceFormValues, unknown, EditPerformanceFormData>;
+  metrics: readonly PerformanceFieldsValue[];
 };
 
 function FieldsController(props: FieldsControllerProps) {
-  const { control } = props;
+  const { metrics, control } = props;
   const { t } = useTranslation();
 
   return (
     <View style={styles.fields}>
-      <View>
-        <Label label={t('performance.weight')} nativeId="performance-weight" />
-        <Controller
-          control={control}
-          name="weight"
-          render={({ field: { value, onChange } }) => (
-            <Input
-              value={value}
-              onChange={onChange}
-              id="performance-weight"
-              placeholder={t('performance.weight_placeholder')}
-            />
-          )}
-        />
-      </View>
-      <View>
-        <Label label={t('performance.reps')} nativeId="performance-reps" />
-        <Controller
-          control={control}
-          name="reps"
-          render={({ field: { value, onChange } }) => (
-            <Input
-              value={value}
-              onChange={onChange}
-              id="performance-reps"
-              placeholder={t('performance.reps_placeholder')}
-            />
-          )}
-        />
-      </View>
+      {metrics.map((metric) => (
+        <View key={metric}>
+          <Label
+            label={t(`performances.${metric}`)}
+            nativeId={`performance-${metric}`}
+          />
+          <Controller
+            control={control}
+            name={metric}
+            render={({ field: { value, onChange } }) => (
+              <Input
+                value={value}
+                onChange={onChange}
+                id={`performance-${metric}`}
+                placeholder={t(`performances.${metric}_placeholder`)}
+              />
+            )}
+          />
+        </View>
+      ))}
       <View style={styles.datePicker}>
-        <Label label={t('performance.date')} nativeId="performance-date" />
+        <Label label={t('performances.date')} nativeId="performance-date" />
         <Controller
           control={control}
           name="date"

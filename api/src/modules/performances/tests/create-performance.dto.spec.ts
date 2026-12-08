@@ -28,14 +28,15 @@ describe('CreatePerformanceDto', () => {
   });
 
   describe('weight', () => {
-    it('should reject a missing weight', async () => {
+    it('should accept a performance without weight', async () => {
       const dto = plainToInstance(CreatePerformanceDto, {
         reps: 10,
+        distance: 20,
       });
 
       const errors = await validate(dto);
 
-      expect(errors.some((error) => error.property === 'weight')).toBe(true);
+      expect(errors).toHaveLength(0);
     });
 
     it('should reject a negative weight', async () => {
@@ -49,7 +50,7 @@ describe('CreatePerformanceDto', () => {
       expect(errors.some((error) => error.property === 'weight')).toBe(true);
     });
 
-    it('should reject a decimal weight', async () => {
+    it('should accept a decimal weight', async () => {
       const dto = plainToInstance(CreatePerformanceDto, {
         weight: 10.5,
         reps: 10,
@@ -57,7 +58,7 @@ describe('CreatePerformanceDto', () => {
 
       const errors = await validate(dto);
 
-      expect(errors.some((error) => error.property === 'weight')).toBe(true);
+      expect(errors).toHaveLength(0);
     });
 
     it('should accept a weight equal to zero', async () => {
@@ -73,14 +74,15 @@ describe('CreatePerformanceDto', () => {
   });
 
   describe('reps', () => {
-    it('should reject a missing reps', async () => {
+    it('should accept a performance without reps', async () => {
       const dto = plainToInstance(CreatePerformanceDto, {
         weight: 100,
+        duration: 90
       });
-
+    
       const errors = await validate(dto);
-
-      expect(errors.some((error) => error.property === 'reps')).toBe(true);
+    
+      expect(errors).toHaveLength(0);
     });
 
     it('should reject negative reps', async () => {

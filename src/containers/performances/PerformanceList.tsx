@@ -38,11 +38,11 @@ const PerformanceList = (props: PerformanceListProps) => {
         <View style={styles.historyBannerContent}>
           <Ionicons name="bar-chart-outline" size={24} color={TURQUOISE} />
           <Text style={styles.historyBannerTitle}>
-            {t('performance.historyBannerTitle')}
+            {t('performances.history_banner_title')}
           </Text>
         </View>
         <Text style={styles.historyBannerCount}>
-          {t('performance.historyBannerResult', {
+          {t('performances.history_banner_result', {
             results: performances.length,
             count: total,
           })}

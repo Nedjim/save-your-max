@@ -1,4 +1,9 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CreatePerformanceDto } from './dto/create-performance.dto';
 import { CursorPaginationDto, DEFAULT_TAKE } from './dto/cursor-pagination.dto';
@@ -8,8 +13,27 @@ import { UpdatePerformanceDto } from './dto/update-performance.dto';
 export class PerformancesService {
   constructor(private prisma: PrismaService) {}
 
+  private validateMeasurements(data: {
+    weight?: number | Prisma.Decimal | null;
+    reps?: number | null;
+    duration?: number | null;
+    distance?: number | Prisma.Decimal | null;
+  }) {
+    const hasMeasurement =
+      data.weight != null ||
+      data.reps != null ||
+      data.duration != null ||
+      data.distance != null;
+
+    if (!hasMeasurement) {
+      throw new BadRequestException('At least one measurement is required');
+    }
+  }
+
   async create(exerciseId: string, data: CreatePerformanceDto) {
-    const { date, weight, reps } = data;
+    this.validateMeasurements(data);
+
+    const { date, weight, reps, duration, distance } = data;
 
     const exercise = await this.prisma.exercise.findUnique({
       where: { id: exerciseId },
@@ -24,6 +48,8 @@ export class PerformancesService {
         date,
         weight,
         reps,
+        duration,
+        distance,
         exercise: {
           connect: { id: exerciseId },
         },
@@ -32,16 +58,29 @@ export class PerformancesService {
   }
 
   async update(performanceId: string, dto: UpdatePerformanceDto) {
-    const updated = await this.prisma.performance.updateMany({
+    const existing = await this.prisma.performance.findFirst({
       where: {
         id: performanceId,
       },
-      data: dto,
     });
 
-    if (updated.count === 0) {
-      throw new Error('Performance not found or not authorized');
+    if (!existing) {
+      throw new NotFoundException('Performance not found or not authorized');
     }
+
+    const merged = {
+      weight: dto.weight === undefined ? existing.weight : dto.weight,
+      reps: dto.reps === undefined ? existing.reps : dto.reps,
+      duration: dto.duration === undefined ? existing.duration : dto.duration,
+      distance: dto.distance === undefined ? existing.distance : dto.distance,
+    };
+
+    this.validateMeasurements(merged);
+
+    const updated = await this.prisma.performance.update({
+      where: { id: performanceId },
+      data: dto,
+    });
 
     return updated;
   }

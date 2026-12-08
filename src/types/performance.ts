@@ -90,19 +90,24 @@ export type UpdatePerformancePayload = Partial<CreatePerformancePayload> & {
  */
 export type EditPerformanceZodValues = z.infer<typeof editPerformanceSchema>;
 
-/**
- * Represents updated performance entry for a specific exercise
- *
- * 1. **weight** - string
- * 2. **reps** - string
- * 3. **date** - string (ISO 8601 string)
- *
- */
-export type EditPerformanceFormValues = {
-  weight: string;
-  reps: string;
-  date: string;
-};
+// /**
+//  * Represents the form values used to edit a performance for a specific exercise.
+//  *
+//  * Available performance metrics (optional):
+//  * - **weight**: string
+//  * - **reps**: string
+//  * - **duration**: string
+//  * - **distance**: string
+//  *
+//  * - **date**: string (ISO 8601 format)
+//  */
+// export type EditPerformanceFormValues = {
+//   weight?: string;
+//   reps?: string;
+//   duration?: string;
+//   distance?: string;
+//   date: string;
+// };
 
 export type UpdatePerformanceFormErrors = Partial<
   Record<keyof EditPerformanceFormValues, FormError>
@@ -114,3 +119,13 @@ export type FetchPerformancesResponse = {
   nextCursor: string | null;
   hasMore: boolean;
 };
+
+export type EditPerformanceFormValues = z.input<typeof editPerformanceSchema>;
+
+export type EditPerformanceFormData = z.output<typeof editPerformanceSchema>;
+
+export type PerformanceFieldsValue =
+  | 'weight'
+  | 'reps'
+  | 'duration'
+  | 'distance';
