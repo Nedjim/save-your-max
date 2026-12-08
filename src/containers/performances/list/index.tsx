@@ -2,11 +2,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
-import DeletePerformanceModal from './Modals/DeleteModal';
-import UpdatePerformanceModal from './Modals/UpdateModal';
-import { TURQUOISE, WHITE } from '@/src/constants/colors';
+import DeletePerformanceModal from '../Modals/DeleteModal';
+import UpdatePerformanceModal from '../Modals/UpdateModal';
+import { DEFAULT_TEXT_COLOR, TURQUOISE, WHITE } from '@/src/constants/colors';
 import { Performance } from '@/src/types';
-import PerformanceRow from './PerformanceRow';
+import PerformanceCard from '../card';
 
 type PerformanceListProps = {
   performances: Performance[];
@@ -53,7 +53,7 @@ const PerformanceList = (props: PerformanceListProps) => {
         style={styles.performanceList}
         renderItem={({ item }) => {
           return (
-            <PerformanceRow
+            <PerformanceCard
               performance={item}
               onUpdate={onUpdate}
               onDelete={onDelete}
@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
     color: WHITE,
   },
   historyBannerCount: {
-    color: '#86a7a7',
+    color: DEFAULT_TEXT_COLOR,
   },
   performanceList: {
     flex: 1,

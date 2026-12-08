@@ -88,6 +88,7 @@ export const fr = {
     reps: 'Reps',
     reps_placeholder: 'Ex: 10 repetitions',
     date: 'Date',
+    duration: 'Durée',
     create_button: 'Ajouter la performance',
     create_success: 'Parfait! Votre performance a été ajouté.',
     delete_message: 'Vous êtes sur le point de supprimer cette performance.',
