@@ -1,0 +1,36 @@
+import { Control, Controller } from 'react-hook-form';
+import DatePicker from '@/src/components/DatePicker';
+import {
+  EditPerformanceFormData,
+  EditPerformanceFormValues,
+} from '@/src/types';
+import { today } from '@/src/utils/date';
+
+type DateControllerProps = {
+  control: Control<EditPerformanceFormValues, unknown, EditPerformanceFormData>;
+};
+
+const DateController = (props: DateControllerProps) => {
+  const { control } = props;
+
+  return (
+    <Controller
+      control={control}
+      name="date"
+      render={({ field: { value, onChange } }) => {
+        const date = value ? new Date(value) : today;
+
+        return (
+          <DatePicker
+            date={date}
+            onChange={(newDate) => {
+              onChange(newDate.toISOString());
+            }}
+          />
+        );
+      }}
+    />
+  );
+};
+
+export default DateController;

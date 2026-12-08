@@ -109,6 +109,9 @@ importers:
       i18next:
         specifier: ^26.0.8
         version: 26.3.1(typescript@6.0.3)
+      patine-ui:
+        specifier: ^0.4.5
+        version: 0.4.5(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.3)(react@19.3.0))(react@19.3.0)
       react:
         specifier: 19.3.0
         version: 19.3.0
@@ -6173,6 +6176,12 @@ packages:
 
   pathe@2.0.3:
     resolution: {integrity: sha512-WUjGcAqP1gQacoQe+OBJsFA7Ld4DyXuUIjZ5cc75cLHvJ7dtNsTugphxIADwspS+AraAUePCKrSVtPLFj/F88w==}
+
+  patine-ui@0.4.5:
+    resolution: {integrity: sha512-NLAGhjQt9qMLhxcgCUzxfTaaBGHssxM3deNRUFDwZm98XdDPS4qxnnydCTJR6PlymX+ksky8pAUh5cKEsB97wA==}
+    peerDependencies:
+      react: '>=19'
+      react-native: '>=0.78'
 
   pause@0.0.1:
     resolution: {integrity: sha512-KG8UEiEVkR3wGEb4m5yZkVCzigAD+cVEJck2CzYZO37ZGJfctvVptVO192MwrtPhzONn6go8ylnOdMhKqi4nfg==}
@@ -14941,6 +14950,11 @@ snapshots:
   path-type@4.0.0: {}
 
   pathe@2.0.3: {}
+
+  patine-ui@0.4.5(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.3)(react@19.3.0))(react@19.3.0):
+    dependencies:
+      react: 19.3.0
+      react-native: 0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.3)(react@19.3.0)
 
   pause@0.0.1: {}
 

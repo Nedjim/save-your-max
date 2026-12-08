@@ -49,6 +49,7 @@
     "expo-system-ui": "~58.0.7",
     "expo-web-browser": "~58.1.0",
     "i18next": "^26.0.8",
+    "patine-ui": "^0.4.5",
     "react": "19.3.0",
     "react-compiler-runtime": "1.0.0",
     "react-dom": "19.3.0",

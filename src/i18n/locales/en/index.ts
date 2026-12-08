@@ -85,6 +85,7 @@ export const en = {
     reps: 'Reps',
     reps_placeholder: 'Ex: 10 repetitions',
     date: 'Date',
+    duration: 'Duration',
     create_button: 'Add performance',
     create_success: 'Nice! Your performance is added.',
     delete_message: 'This performance is about to be deleted.',

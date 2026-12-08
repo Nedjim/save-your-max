@@ -1,10 +1,10 @@
 import { useLocalSearchParams } from 'expo-router';
+import PerformanceList from './list';
 import Error from '@/src/components/Error';
 import Loader from '@/src/components/Loader';
 import { usePerformances } from '@/src/hooks/performances';
-import ActionsBar from './ActionsBar';
-import PerformanceList from './PerformanceList';
-import EmptyState from './PerformancesEmptyState';
+import ActionsBar from './list/ActionsBar';
+import EmptyState from './states/PerformancesEmptyState';
 
 function Performances() {
   const { id } = useLocalSearchParams<{ id: string }>();

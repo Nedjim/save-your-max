@@ -31,33 +31,20 @@ import { FormError } from './ui';
 export type Performance = {
   id: string;
   date: string;
-  weight: number;
-  reps: number;
+  weight?: number;
+  reps?: number;
+  duration?: number;
+  distance?: number;
   createdAt: string;
   updatedAt: string;
   exerciseId: string;
 };
 
-/**
- * Represents the payload required to create a new performance entry.
- * 
- * This payload is used to record a workout result (e.g. weight and repetitions)
- * for a specific exercise.
- * 
- * 1. **weight** - Weight lifted for the exercise (unit depends on the system: kg, lbs, etc.)
- * 2. **reps** - Number of repetitions performed
- * 3. **date** - Date when the performance was performed (ISO 8601 string)
- * 
- * @example
- * const payload: CreatePerformancePayload = {
-      "weight": 35,
-      "reps": 12,
-      "date": "2026-03-29T08:31:06.351Z",
-    }
- */
 export type CreatePerformancePayload = {
-  weight: number;
-  reps: number;
+  weight?: number;
+  reps?: number;
+  duration?: number;
+  distance?: number;
   date: string;
 };
 
@@ -81,33 +68,15 @@ export type UpdatePerformancePayload = Partial<CreatePerformancePayload> & {
 };
 
 /**
- * Type inferred from the Zod schema
+ * Type inferred from the Zod schema.
  *
- * 1. **weight** - string
- * 2. **reps** - string
- * 3. **date** - string (ISO 8601 string)
- *
+ * 1. **weight** - String (input value)
+ * 2. **reps** - String (input value)
+ * 3. **duration** - Number (duration in seconds)
+ * 4. **distance** - Number (distance value)
+ * 5. **date** - String (ISO 8601 string)
  */
 export type EditPerformanceZodValues = z.infer<typeof editPerformanceSchema>;
-
-// /**
-//  * Represents the form values used to edit a performance for a specific exercise.
-//  *
-//  * Available performance metrics (optional):
-//  * - **weight**: string
-//  * - **reps**: string
-//  * - **duration**: string
-//  * - **distance**: string
-//  *
-//  * - **date**: string (ISO 8601 format)
-//  */
-// export type EditPerformanceFormValues = {
-//   weight?: string;
-//   reps?: string;
-//   duration?: string;
-//   distance?: string;
-//   date: string;
-// };
 
 export type UpdatePerformanceFormErrors = Partial<
   Record<keyof EditPerformanceFormValues, FormError>

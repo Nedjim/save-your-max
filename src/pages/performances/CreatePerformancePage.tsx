@@ -1,7 +1,7 @@
 import { useLocalSearchParams } from 'expo-router';
 import Error from '@/src/components/Error';
 import Loader from '@/src/components/Loader';
-import CreatePerformance from '@/src/containers/performances/CreatePerformance';
+import CreatePerformance from '@/src/containers/performances/create';
 import { useExercise } from '@/src/hooks/exercises';
 import Wrapper from '../Wrapper';
 
