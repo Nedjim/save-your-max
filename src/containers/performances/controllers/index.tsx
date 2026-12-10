@@ -16,6 +16,13 @@ type ControllersProps = {
   metrics: readonly PerformanceFieldsValue[];
 };
 
+type InputMetric = Exclude<PerformanceFieldsValue, 'duration'>;
+
+const inputsControllers: InputMetric[] = ['weight', 'reps', 'distance'];
+
+const isInputMetric = (metric: PerformanceFieldsValue): metric is InputMetric =>
+  inputsControllers.includes(metric as InputMetric);
+
 function Controllers(props: ControllersProps) {
   const { metrics, control } = props;
   const { t } = useTranslation();
@@ -28,7 +35,7 @@ function Controllers(props: ControllersProps) {
             label={t(`performances.${metric}`)}
             nativeId={`performance-${metric}`}
           />
-          {['weight', 'reps'].includes(metric) && (
+          {isInputMetric(metric) && (
             <InputController control={control} metric={metric} />
           )}
           {metric === 'duration' && <DurationController control={control} />}

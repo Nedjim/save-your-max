@@ -33,10 +33,12 @@ function CreatePerformance(props: CreatePerformanceProps) {
   const { mutateAsync: createPerformanceMutation } =
     useCreatePerformance(exerciseId);
 
-  const metrics = getPerformanceFields(prCalculations[0]);
+  const metrics = prCalculations
+    .map((metric) => getPerformanceFields(metric))
+    .flat();
 
   const defaultMetrics = Object.fromEntries(
-    metrics.map((metric) => [metric, '0']),
+    metrics.map((metric) => [metric, '']),
   );
 
   const {

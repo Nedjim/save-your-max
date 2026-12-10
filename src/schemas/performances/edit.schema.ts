@@ -32,6 +32,13 @@ export const editPerformanceSchema = z.object({
   weight: nonNegativeNumber('Weight').optional(),
   reps: nonNegativeNumber('Reps').optional(),
   duration: z.number().int().nonnegative().optional(),
-  distance: z.number().int().nonnegative().optional(),
+  distance: z
+    .string()
+    .optional()
+    .transform((value) => {
+      if (value === undefined || value.trim() === '') return undefined;
+      return Number(value.replace(',', '.'));
+    })
+    .pipe(z.number().nonnegative().optional()),
   date: z.string(),
 });
