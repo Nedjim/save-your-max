@@ -105,6 +105,7 @@ export const en = {
     add_new_set: 'Add a new set',
     set_stepper_title: 'STEPS',
     set_item_accessibility_label: 'Set {{value}}',
+    delete_set: 'Remove set'
   },
   exercises: {
     navigation_title: 'Exercises',

@@ -1,8 +1,8 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
-import AddMoreButton from '@/src/components/Buttons/AddMoreButton';
 import LoadMoreButton from '@/src/components/Buttons/LoadMoreButton';
+import PlusButton from '@/src/components/Buttons/PlusButton';
 
 type ActionsBarProps = {
   loadMore: () => void;
@@ -29,7 +29,7 @@ function ActionsBar(props: ActionsBarProps) {
       ) : (
         <View style={styles.loadMorePlaceholder} />
       )}
-      <AddMoreButton
+      <PlusButton
         onPress={() => {
           router.push({
             pathname: '/exercises/[id]/create',

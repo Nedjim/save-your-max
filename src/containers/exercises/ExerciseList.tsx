@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import DeleteExerciseModal from './Modals/DeleteModal';
-import AddMoreButton from '@/src/components/Buttons/AddMoreButton';
+import PlusButton from '@/src/components/Buttons/PlusButton';
 import { useExercises } from '@/src/hooks/exercises';
 import { Exercise } from '@/src/types';
 import ExerciseRow from './ExerciseRow';
@@ -43,7 +43,7 @@ function ExerciseList(props: ExerciseListProps) {
         extraData={exerciseId}
       />
       <View style={styles.actions}>
-        <AddMoreButton
+        <PlusButton
           onPress={() => router.push('/exercises/create')}
           accessibilityLabel="Add exercise"
         />
