@@ -12,7 +12,8 @@ import { TURQUOISE, WHITE } from '@/src/constants/colors';
 import Connector from './Connector';
 
 const DUMPING = 14;
-const DURATION = 500;
+const FADE_IN_DURATION = 500;
+const FADE_OUT_DURATION = 800;
 
 type SetItemProps = {
   value: number;
@@ -36,10 +37,13 @@ const SetItem = (props: SetItemProps) => {
   };
 
   return (
-    <View style={styles.stepContainer} onLayout={handleOnLayout}>
+    <View onLayout={handleOnLayout}>
       <Animated.View
-        entering={ZoomIn.springify().damping(DUMPING).duration(DURATION)}
-        exiting={FadeOut.duration(DURATION)}
+        entering={ZoomIn.springify()
+          .damping(DUMPING)
+          .duration(FADE_IN_DURATION)}
+        exiting={FadeOut.duration(FADE_OUT_DURATION)}
+        style={styles.container}
       >
         <Pressable
           onPress={() => onSelectSet(value)}
@@ -63,19 +67,15 @@ const SetItem = (props: SetItemProps) => {
             {value}
           </Text>
         </Pressable>
+        {shouldDisplayConnector && <Connector isCompleted={isCompleted} />}
       </Animated.View>
-
-      {shouldDisplayConnector && <Connector isCompleted={isCompleted} />}
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
-    alignItems: 'center',
-    paddingVertical: 12,
-  },
-  stepContainer: {
+    display: 'flex',
     flexDirection: 'row',
     alignItems: 'center',
   },

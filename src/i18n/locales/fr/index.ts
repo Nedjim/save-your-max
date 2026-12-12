@@ -105,7 +105,7 @@ export const fr = {
     weight_unit: 'kg',
     reps_unit: 'reps',
     distance_unit: 'm',
-    add_new_set: 'Ajouter une nouvelle série',
+    add_new_set: 'Ajouter une série',
     set_stepper_title: 'SÉRIES',
     set_item_accessibility_label: 'Série {{value}}',
     delete_set: 'Supprimer la série',
