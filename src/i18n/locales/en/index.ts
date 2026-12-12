@@ -102,6 +102,9 @@ export const en = {
     weight_unit: 'kg',
     reps_unit: 'reps',
     distance_unit: 'm',
+    add_new_set: 'Add a new set',
+    set_stepper_title: 'STEPS',
+    set_item_accessibility_label: 'Set {{value}}',
   },
   exercises: {
     navigation_title: 'Exercises',

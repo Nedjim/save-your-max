@@ -1,3 +1,4 @@
+import { ScrollView } from 'react-native';
 import * as z from 'zod';
 import { editPerformanceSchema } from '../schemas/performances/edit.schema';
 import { FormError } from './ui';
@@ -98,3 +99,10 @@ export type PerformanceFieldsValue =
   | 'reps'
   | 'duration'
   | 'distance';
+
+export type ScrollViewRef =
+  NonNullable<React.ComponentProps<typeof ScrollView>['ref']> extends React.Ref<
+    infer T
+  >
+    ? T
+    : never;
