@@ -2,11 +2,12 @@ import { useRef, useState } from 'react';
 import { Control } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
-import { Button } from 'react-native-paper';
 import Label from '../../../components/Label';
 import DateController from '../controllers/DateController';
 import DurationController from '../controllers/DurationController';
 import InputController from '../controllers/InputController';
+import AddButton from '@/src/components/Buttons/AddButton';
+import DeleteButton from '@/src/components/Buttons/DeleteButton';
 import {
   EditPerformanceFormData,
   EditPerformanceFormValues,
@@ -45,8 +46,18 @@ function Controllers(props: ControllersProps) {
     });
   };
 
+  const handleDeleteSet = () => {
+    const updatedSets = sets
+      .filter((set) => set !== activeSet)
+      .map((_, index) => index + 1);
+
+    setSets(updatedSets);
+
+    setActiveSet(Math.min(activeSet, updatedSets.length));
+  };
+
   return (
-    <View style={styles.fields}>
+    <View style={styles.controllers}>
       <Stepper
         sets={sets}
         activeSet={activeSet}
@@ -66,13 +77,17 @@ function Controllers(props: ControllersProps) {
         </View>
       ))}
 
-      <Button
-        accessibilityLabel={t('performances.add_new_set')}
-        onPress={handleAddSet}
-        mode="text"
-      >
-        {t('performances.add_new_set')}
-      </Button>
+      <View style={styles.setActions}>
+        <AddButton
+          label={t('performances.add_new_set')}
+          onPress={handleAddSet}
+        />
+        <DeleteButton
+          label={t('performances.delete_set')}
+          onPress={handleDeleteSet}
+          disabled={sets.length === 1}
+        />
+      </View>
 
       <View style={styles.datePicker}>
         <Label label={t('performances.date')} nativeId="performance-date" />
@@ -83,8 +98,13 @@ function Controllers(props: ControllersProps) {
 }
 
 const styles = StyleSheet.create({
-  fields: {
-    gap: 16,
+  controllers: {
+    gap: 32,
+  },
+  setActions: {
+    display: 'flex',
+    justifyContent: 'center',
+    gap: 32,
   },
   datePicker: {
     marginBottom: 24,

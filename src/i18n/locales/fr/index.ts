@@ -108,6 +108,7 @@ export const fr = {
     add_new_set: 'Ajouter une nouvelle série',
     set_stepper_title: 'SÉRIES',
     set_item_accessibility_label: 'Série {{value}}',
+    delete_set: 'Supprimer la série',
   },
   exercises: {
     navigation_title: 'Exercices',

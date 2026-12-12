@@ -7,7 +7,7 @@ import {
   Text,
   View,
 } from 'react-native';
-import Animated, { ZoomIn } from 'react-native-reanimated';
+import Animated, { FadeOut, ZoomIn } from 'react-native-reanimated';
 import { TURQUOISE, WHITE } from '@/src/constants/colors';
 import Connector from './Connector';
 
@@ -39,6 +39,7 @@ const SetItem = (props: SetItemProps) => {
     <View style={styles.stepContainer} onLayout={handleOnLayout}>
       <Animated.View
         entering={ZoomIn.springify().damping(DUMPING).duration(DURATION)}
+        exiting={FadeOut.duration(DURATION)}
       >
         <Pressable
           onPress={() => onSelectSet(value)}

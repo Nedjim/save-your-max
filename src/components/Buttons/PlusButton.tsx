@@ -2,17 +2,17 @@ import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { TURQUOISE, WHITE } from '@/src/constants/colors';
 
-type AddMoreButtonType = {
+type PlusButtonType = {
   onPress: () => void;
   accessibilityLabel: string;
 };
 
-function AddMoreButton(props: AddMoreButtonType) {
+function PlusButton(props: PlusButtonType) {
   const { onPress, accessibilityLabel } = props;
 
   return (
     <Pressable onPress={onPress} accessibilityLabel={accessibilityLabel}>
-      <View style={styles.addMoreButton}>
+      <View style={styles.plusButton}>
         <Ionicons name="add" size={20} color={WHITE} />
       </View>
     </Pressable>
@@ -20,10 +20,10 @@ function AddMoreButton(props: AddMoreButtonType) {
 }
 
 const styles = StyleSheet.create({
-  addMoreButton: {
+  plusButton: {
     backgroundColor: TURQUOISE,
     padding: 8,
     borderRadius: 20,
   },
 });
-export default AddMoreButton;
+export default PlusButton;
