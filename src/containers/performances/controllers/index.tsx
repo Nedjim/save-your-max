@@ -6,8 +6,7 @@ import Label from '../../../components/Label';
 import DateController from '../controllers/DateController';
 import DurationController from '../controllers/DurationController';
 import InputController from '../controllers/InputController';
-import AddButton from '@/src/components/Buttons/AddButton';
-import DeleteButton from '@/src/components/Buttons/DeleteButton';
+import SetActions from '../stepper/SetActions';
 import {
   EditPerformanceFormData,
   EditPerformanceFormValues,
@@ -58,12 +57,20 @@ function Controllers(props: ControllersProps) {
 
   return (
     <View style={styles.controllers}>
-      <Stepper
-        sets={sets}
-        activeSet={activeSet}
-        onSelectSet={setActiveSet}
-        scrollRef={scrollRef}
-      />
+      <View style={styles.setsContainer}>
+        <Stepper
+          sets={sets}
+          activeSet={activeSet}
+          onSelectSet={setActiveSet}
+          scrollRef={scrollRef}
+        />
+        <SetActions
+          onAdd={handleAddSet}
+          onDelete={handleDeleteSet}
+          deleteDisabled={sets.length === 1}
+        />
+      </View>
+
       {metrics.map((metric) => (
         <View key={metric}>
           <Label
@@ -77,18 +84,6 @@ function Controllers(props: ControllersProps) {
         </View>
       ))}
 
-      <View style={styles.setActions}>
-        <AddButton
-          label={t('performances.add_new_set')}
-          onPress={handleAddSet}
-        />
-        <DeleteButton
-          label={t('performances.delete_set')}
-          onPress={handleDeleteSet}
-          disabled={sets.length === 1}
-        />
-      </View>
-
       <View style={styles.datePicker}>
         <Label label={t('performances.date')} nativeId="performance-date" />
         <DateController control={control} />
@@ -99,12 +94,10 @@ function Controllers(props: ControllersProps) {
 
 const styles = StyleSheet.create({
   controllers: {
-    gap: 32,
+    gap: 24,
   },
-  setActions: {
-    display: 'flex',
-    justifyContent: 'center',
-    gap: 32,
+  setsContainer: {
+    gap: 8,
   },
   datePicker: {
     marginBottom: 24,

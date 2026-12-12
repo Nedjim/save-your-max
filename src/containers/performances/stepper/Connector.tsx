@@ -16,10 +16,10 @@ const Connector = (props: ConnectorProps) => {
 
 const styles = StyleSheet.create({
   connector: {
-    width: 28,
+    width: 20,
     height: 2,
+    marginHorizontal: 8,
     backgroundColor: '#526174',
-    marginHorizontal: 6,
   },
   completedConnector: {
     backgroundColor: '#20C5B5',
