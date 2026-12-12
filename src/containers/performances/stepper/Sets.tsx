@@ -4,6 +4,7 @@ import {
   NativeScrollEvent,
   NativeSyntheticEvent,
   ScrollView,
+  StyleSheet,
 } from 'react-native';
 import { ScrollViewRef } from '@/src/types';
 import SetItem from './SetItem';
@@ -92,6 +93,7 @@ export default function Sets(props: SetsProps) {
       scrollEventThrottle={16}
       onLayout={handleOnLayout}
       onContentSizeChange={handleOnContentSizeChange}
+      contentContainerStyle={styles.scrollContent}
     >
       {sets.map((value, index) => {
         const isActive = value === activeSet;
@@ -113,3 +115,11 @@ export default function Sets(props: SetsProps) {
     </ScrollView>
   );
 }
+
+const styles = StyleSheet.create({
+  scrollContent: {
+    flexGrow: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});
