@@ -11,11 +11,13 @@ import { editPerformanceSchema } from '@/src/schemas/performances/edit.schema';
 import {
   EditPerformanceFormData,
   EditPerformanceFormValues,
-  EditPerformanceZodValues,
   Exercise,
 } from '@/src/types';
 import { today } from '@/src/utils/date';
-import { getPerformanceFields } from '@/src/utils/performances';
+import {
+  getPerformanceFields,
+  hasSetMeasurements,
+} from '@/src/utils/performances';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Controllers from '../controllers';
 
@@ -26,8 +28,8 @@ type CreatePerformanceProps = {
 function CreatePerformance(props: CreatePerformanceProps) {
   const { exercise } = props;
 
-  const { t } = useTranslation();
   const router = useRouter();
+  const { t } = useTranslation();
   const { id: exerciseId, prCalculations } = exercise;
 
   const { mutateAsync: createPerformanceMutation } =
@@ -41,6 +43,8 @@ function CreatePerformance(props: CreatePerformanceProps) {
     metrics.map((metric) => [metric, '']),
   );
 
+  const defaultSet = { ...defaultMetrics };
+
   const {
     control,
     handleSubmit,
@@ -50,17 +54,18 @@ function CreatePerformance(props: CreatePerformanceProps) {
   } = useForm<EditPerformanceFormValues, unknown, EditPerformanceFormData>({
     resolver: zodResolver(editPerformanceSchema),
     defaultValues: {
-      ...defaultMetrics,
+      sets: [{ ...defaultSet }],
       date: today.toISOString(),
     },
   });
 
   const isSubmitDisabled = !isDirty || isSubmitting;
 
-  const onSubmit = async (data: EditPerformanceZodValues) => {
+  const onSubmit = async (data: EditPerformanceFormData) => {
     try {
       const payload = {
         ...data,
+        sets: data.sets.filter(hasSetMeasurements),
       };
 
       await createPerformanceMutation(payload);
@@ -80,7 +85,13 @@ function CreatePerformance(props: CreatePerformanceProps) {
 
   return (
     <View style={styles.createPerformance}>
-      <Controllers control={control} metrics={metrics} />
+      <Controllers
+        control={control}
+        metrics={metrics}
+        defaultSet={defaultSet}
+      />
+      <FormErrors control={control} />
+
       <Button
         accessibilityLabel={t('performances.create_button')}
         onPress={() => handleSubmit(onSubmit)()}
@@ -93,7 +104,6 @@ function CreatePerformance(props: CreatePerformanceProps) {
       >
         {t('performances.create_button')}
       </Button>
-      <FormErrors control={control} />
     </View>
   );
 }

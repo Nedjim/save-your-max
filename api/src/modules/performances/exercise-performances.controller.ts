@@ -1,6 +1,6 @@
 import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
-import { CreatePerformanceDto } from './dto/create-performance.dto';
 import { CursorPaginationDto } from './dto/cursor-pagination.dto';
+import { PerformanceDto } from './dto/performance.dto';
 import { PerformancesService } from './performances.service';
 
 @Controller('exercises/:exerciseId/performances')
@@ -10,9 +10,9 @@ export class ExercisePerformanceController {
   @Post()
   create(
     @Param('exerciseId') exerciseId: string,
-    @Body() data: CreatePerformanceDto,
+    @Body() data: PerformanceDto,
   ) {
-    return this.performancesService.create(exerciseId, {
+    return this.performancesService.createPerformance(exerciseId, {
       ...data,
     });
   }

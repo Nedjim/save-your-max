@@ -3,11 +3,11 @@ import {
   Controller,
   Delete,
   Param,
+  ParseUUIDPipe,
   Patch,
-  UseGuards,
+  Post,
 } from '@nestjs/common';
-import { SupabaseAuthGuard } from '../auth/jwt-auth.guard';
-import { ProfileGuard } from '../auth/profile.guard';
+import { SetDto } from './dto/performance-set.dto';
 import { UpdatePerformanceDto } from './dto/update-performance.dto';
 import { PerformancesService } from './performances.service';
 
@@ -15,17 +15,29 @@ import { PerformancesService } from './performances.service';
 export class PerformancesController {
   constructor(private readonly performancesService: PerformancesService) {}
 
-  @UseGuards(SupabaseAuthGuard, ProfileGuard)
   @Patch(':id')
-  update(@Param('id') id: string, @Body() data: UpdatePerformanceDto) {
-    return this.performancesService.update(id, {
-      ...data,
-    });
+  update(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: UpdatePerformanceDto,
+  ) {
+    return this.performancesService.updatePerformance(id, dto);
   }
 
-  @UseGuards(SupabaseAuthGuard, ProfileGuard)
   @Delete(':id')
-  delete(@Param('id') id: string) {
-    return this.performancesService.delete(id);
+  delete(@Param('id', ParseUUIDPipe) id: string) {
+    return this.performancesService.deletePerformance(id);
+  }
+
+  @Post(':id/sets')
+  createSet(@Param('id', ParseUUIDPipe) id: string, @Body() dto: SetDto) {
+    return this.performancesService.createSet(id, dto);
+  }
+
+  @Delete(':id/sets/:setId')
+  deleteSet(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Param('setId', ParseUUIDPipe) setId: string,
+  ) {
+    return this.performancesService.deleteSet(id, setId);
   }
 }

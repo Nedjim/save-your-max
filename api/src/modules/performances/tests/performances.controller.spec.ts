@@ -1,120 +1,235 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { SupabaseAuthGuard } from '../../auth/jwt-auth.guard';
-import { ProfileGuard } from '../../auth/profile.guard';
-import { UpdatePerformanceDto } from '../dto/update-performance.dto';
-import { PerformancesController } from '../performances.controller';
+import { CursorPaginationDto } from '../dto/cursor-pagination.dto';
+import { PerformanceDto } from '../dto/performance.dto';
+import { ExercisePerformanceController } from '../exercise-performances.controller';
 import { PerformancesService } from '../performances.service';
 
-describe('PerformancesController', () => {
-  let controller: PerformancesController;
+describe('ExercisePerformanceController', () => {
+  let controller: ExercisePerformanceController;
 
   const mockPerformancesService = {
-    update: jest.fn(),
-    delete: jest.fn(),
+    createPerformance: jest.fn(),
+    findAll: jest.fn(),
   };
 
-  const performanceId = 'performance-123';
+  const exerciseId = 'exercise-123';
 
   beforeEach(async () => {
     jest.clearAllMocks();
 
     const module: TestingModule = await Test.createTestingModule({
-      controllers: [PerformancesController],
+      controllers: [ExercisePerformanceController],
       providers: [
         {
           provide: PerformancesService,
           useValue: mockPerformancesService,
         },
       ],
-    })
-      .overrideGuard(SupabaseAuthGuard)
-      .useValue({ canActivate: jest.fn(() => true) })
-      .overrideGuard(ProfileGuard)
-      .useValue({ canActivate: jest.fn(() => true) })
-      .compile();
+    }).compile();
 
-    controller = module.get<PerformancesController>(PerformancesController);
+    controller = module.get<ExercisePerformanceController>(
+      ExercisePerformanceController,
+    );
   });
 
   it('should be defined', () => {
     expect(controller).toBeDefined();
   });
 
-  it('should update a performance', async () => {
-    const dto: UpdatePerformanceDto = {
-      weight: 120,
-      reps: 8,
-    };
+  describe('create', () => {
+    it('should create a performance with multiple sets', async () => {
+      const dto: PerformanceDto = {
+        date: new Date('2026-11-27T10:00:00.000Z'),
+        sets: [
+          {
+            weight: 100,
+            reps: 10,
+          },
+          {
+            weight: 110,
+            reps: 8,
+          },
+        ],
+      };
 
-    const expectedResult = {
-      count: 1,
-    };
+      const expectedResult = {
+        id: 'performance-123',
+        exerciseId,
+        date: dto.date,
+        sets: [
+          {
+            id: 'set-123',
+            weight: 100,
+            reps: 10,
+            duration: null,
+            distance: null,
+          },
+          {
+            id: 'set-456',
+            weight: 110,
+            reps: 8,
+            duration: null,
+            distance: null,
+          },
+        ],
+      };
 
-    mockPerformancesService.update.mockResolvedValue(expectedResult);
+      mockPerformancesService.createPerformance.mockResolvedValue(
+        expectedResult,
+      );
 
-    const result = await controller.update(performanceId, dto);
+      const result = await controller.create(exerciseId, dto);
 
-    expect(mockPerformancesService.update).toHaveBeenCalledTimes(1);
-    expect(mockPerformancesService.update).toHaveBeenCalledWith(performanceId, {
-      weight: 120,
-      reps: 8,
+      expect(mockPerformancesService.createPerformance).toHaveBeenCalledTimes(
+        1,
+      );
+
+      expect(mockPerformancesService.createPerformance).toHaveBeenCalledWith(
+        exerciseId,
+        { ...dto },
+      );
+
+      expect(result).toEqual(expectedResult);
     });
 
-    expect(result).toEqual(expectedResult);
-  });
+    it('should create a performance without sets', async () => {
+      const dto = {
+        date: new Date('2026-11-27T10:00:00.000Z'),
+        sets: [],
+      } as PerformanceDto;
 
-  it('should update a performance with only the weight', async () => {
-    const dto: UpdatePerformanceDto = {
-      weight: 120,
-    };
+      const expectedResult = {
+        id: 'performance-123',
+        exerciseId,
+        date: dto.date,
+        sets: [],
+      };
 
-    const expectedResult = {
-      count: 1,
-    };
+      mockPerformancesService.createPerformance.mockResolvedValue(
+        expectedResult,
+      );
 
-    mockPerformancesService.update.mockResolvedValue(expectedResult);
+      const result = await controller.create(exerciseId, dto);
 
-    const result = await controller.update(performanceId, dto);
+      expect(mockPerformancesService.createPerformance).toHaveBeenCalledTimes(
+        1,
+      );
 
-    expect(mockPerformancesService.update).toHaveBeenCalledWith(performanceId, {
-      weight: 120,
+      expect(mockPerformancesService.createPerformance).toHaveBeenCalledWith(
+        exerciseId,
+        { ...dto },
+      );
+
+      expect(result).toEqual(expectedResult);
     });
 
-    expect(result).toEqual(expectedResult);
+    it('should propagate errors from the service', async () => {
+      const dto: PerformanceDto = {
+        date: new Date('2026-11-27T10:00:00.000Z'),
+        sets: [
+          {
+            weight: 100,
+            reps: 10,
+          },
+        ],
+      };
+
+      const error = new Error('Failed to create performance');
+
+      mockPerformancesService.createPerformance.mockRejectedValue(error);
+
+      await expect(controller.create(exerciseId, dto)).rejects.toThrow(error);
+
+      expect(mockPerformancesService.createPerformance).toHaveBeenCalledWith(
+        exerciseId,
+        { ...dto },
+      );
+    });
   });
 
-  it('should propagate errors from the service', async () => {
-    const error = new Error('Performance not found');
+  describe('findAll', () => {
+    it('should return performances for an exercise', async () => {
+      const pagination: CursorPaginationDto = {
+        take: 10,
+      };
 
-    mockPerformancesService.update.mockRejectedValue(error);
+      const expectedResult = {
+        data: [
+          {
+            id: 'performance-123',
+            exerciseId,
+            date: new Date('2026-11-27T10:00:00.000Z'),
+            sets: [
+              {
+                id: 'set-123',
+                weight: 100,
+                reps: 10,
+                duration: null,
+                distance: null,
+              },
+            ],
+          },
+        ],
+        total: 1,
+        nextCursor: null,
+        hasMore: false,
+      };
 
-    await expect(
-      controller.update(performanceId, { weight: 120 }),
-    ).rejects.toThrow(error);
-  });
+      mockPerformancesService.findAll.mockResolvedValue(expectedResult);
 
-  it('should delete a performance', async () => {
-    const expectedResult = {
-      id: performanceId,
-      weight: 100,
-      reps: 10,
-    };
+      const result = await controller.findAll(exerciseId, pagination);
 
-    mockPerformancesService.delete.mockResolvedValue(expectedResult);
+      expect(mockPerformancesService.findAll).toHaveBeenCalledTimes(1);
 
-    const result = await controller.delete(performanceId);
+      expect(mockPerformancesService.findAll).toHaveBeenCalledWith(
+        exerciseId,
+        pagination,
+      );
 
-    expect(mockPerformancesService.delete).toHaveBeenCalledTimes(1);
-    expect(mockPerformancesService.delete).toHaveBeenCalledWith(performanceId);
+      expect(result).toEqual(expectedResult);
+    });
 
-    expect(result).toEqual(expectedResult);
-  });
+    it('should return an empty list when no performances exist', async () => {
+      const pagination: CursorPaginationDto = {
+        take: 10,
+      };
 
-  it('should propagate errors from the service', async () => {
-    const error = new Error('Performance not found');
+      const expectedResult = {
+        data: [],
+        total: 0,
+        nextCursor: null,
+        hasMore: false,
+      };
 
-    mockPerformancesService.delete.mockRejectedValue(error);
+      mockPerformancesService.findAll.mockResolvedValue(expectedResult);
 
-    await expect(controller.delete(performanceId)).rejects.toThrow(error);
+      const result = await controller.findAll(exerciseId, pagination);
+
+      expect(mockPerformancesService.findAll).toHaveBeenCalledWith(
+        exerciseId,
+        pagination,
+      );
+
+      expect(result).toEqual(expectedResult);
+    });
+
+    it('should propagate errors from the service', async () => {
+      const pagination: CursorPaginationDto = {
+        take: 10,
+      };
+
+      const error = new Error('Exercise not found');
+
+      mockPerformancesService.findAll.mockRejectedValue(error);
+
+      await expect(controller.findAll(exerciseId, pagination)).rejects.toThrow(
+        error,
+      );
+
+      expect(mockPerformancesService.findAll).toHaveBeenCalledWith(
+        exerciseId,
+        pagination,
+      );
+    });
   });
 });

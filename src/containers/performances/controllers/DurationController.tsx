@@ -1,5 +1,5 @@
 import { DurationPicker } from 'patine-ui';
-import { Control, Controller } from 'react-hook-form';
+import { Control, Controller, FieldPath } from 'react-hook-form';
 import { WHITE } from '@/src/constants/colors';
 import {
   EditPerformanceFormData,
@@ -15,15 +15,19 @@ const colors = {
 
 type DurationControllerProps = {
   control: Control<EditPerformanceFormValues, unknown, EditPerformanceFormData>;
+  setIndex: number;
 };
 
 const DurationController = (props: DurationControllerProps) => {
-  const { control } = props;
+  const { control, setIndex } = props;
+
+  const name =
+    `sets.${setIndex}.duration` as FieldPath<EditPerformanceFormValues>;
 
   return (
     <Controller
       control={control}
-      name="duration"
+      name={name}
       render={({ field: { value, onChange } }) => {
         return (
           <DurationPicker
@@ -33,8 +37,8 @@ const DurationController = (props: DurationControllerProps) => {
             showSeconds
             display="wheel"
             variant="flat"
-            itemHeight={44}
-            visibleItems={5}
+            itemHeight={32}
+            visibleItems={2}
             loop
             labels={{
               hours: 'h',
@@ -47,11 +51,11 @@ const DurationController = (props: DurationControllerProps) => {
               },
               itemText: {
                 color: colors.textSecondary,
-                fontSize: 18,
+                fontSize: 12,
               },
               selectedItemText: {
                 color: colors.text,
-                fontSize: 24,
+                fontSize: 14,
                 fontWeight: '700',
               },
               disabledItemText: {

@@ -1,43 +1,43 @@
 import { useRef, useState } from 'react';
-import { Control } from 'react-hook-form';
+import { Control, useFieldArray, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import Label from '../../../components/Label';
 import DateController from '../controllers/DateController';
-import DurationController from '../controllers/DurationController';
-import InputController from '../controllers/InputController';
 import SetActions from '../stepper/SetActions';
 import {
   EditPerformanceFormData,
   EditPerformanceFormValues,
   PerformanceFieldsValue,
+  PerformanceSetFormValues,
   ScrollViewRef,
 } from '@/src/types';
+import { hasSetMeasurements } from '@/src/utils/performances';
 import Stepper from '../stepper';
+import DurationController from './DurationController';
+import InputController from './InputController';
 
 type ControllersProps = {
   control: Control<EditPerformanceFormValues, unknown, EditPerformanceFormData>;
   metrics: readonly PerformanceFieldsValue[];
+  defaultSet: PerformanceSetFormValues;
 };
 
-type InputMetric = Exclude<PerformanceFieldsValue, 'duration'>;
-
-const inputsControllers: InputMetric[] = ['weight', 'reps', 'distance'];
-
-const isInputMetric = (metric: PerformanceFieldsValue): metric is InputMetric =>
-  inputsControllers.includes(metric as InputMetric);
-
 function Controllers(props: ControllersProps) {
-  const { metrics, control } = props;
+  const { metrics, control, defaultSet } = props;
   const { t } = useTranslation();
   const scrollRef = useRef<ScrollViewRef | null>(null);
-  const [sets, setSets] = useState<number[]>([1]);
   const [activeSet, setActiveSet] = useState(1);
 
-  const handleAddSet = () => {
-    const nextSet = sets.length + 1;
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: 'sets',
+  });
 
-    setSets((previousSets) => [...previousSets, nextSet]);
+  const handleAddSet = () => {
+    append({ ...defaultSet });
+
+    const nextSet = fields.length + 1;
     setActiveSet(nextSet);
 
     requestAnimationFrame(() => {
@@ -46,43 +46,93 @@ function Controllers(props: ControllersProps) {
   };
 
   const handleDeleteSet = () => {
-    const updatedSets = sets
-      .filter((set) => set !== activeSet)
-      .map((_, index) => index + 1);
+    if (fields.length <= 1) return;
 
-    setSets(updatedSets);
+    const setIndex = activeSet - 1;
 
-    setActiveSet(Math.min(activeSet, updatedSets.length));
+    remove(setIndex);
+
+    setActiveSet(Math.min(activeSet, fields.length - 1));
   };
+
+  const currentSet = useWatch({
+    control,
+    name: `sets.${activeSet - 1}`,
+  });
+
+  const isAddSetDisabled = !hasSetMeasurements(currentSet);
+  const isDeleteDisabled = fields.length === 1;
+  const setIndex = activeSet - 1;
 
   return (
     <View style={styles.controllers}>
-      <View style={styles.setsContainer}>
-        <Stepper
-          sets={sets}
-          activeSet={activeSet}
-          onSelectSet={setActiveSet}
-          scrollRef={scrollRef}
-        />
-        <SetActions
-          onAdd={handleAddSet}
-          onDelete={handleDeleteSet}
-          deleteDisabled={sets.length === 1}
-        />
+      <Stepper
+        sets={fields.map((_, index) => index + 1)}
+        activeSet={activeSet}
+        onSelectSet={setActiveSet}
+        scrollRef={scrollRef}
+      />
+
+      {metrics.includes('duration') && (
+        <View>
+          <Label
+            label={t('performances.duration_label')}
+            nativeId={'performance-duration_label'}
+          />
+          <DurationController control={control} setIndex={setIndex} />
+        </View>
+      )}
+
+      <View style={styles.inputMetrics}>
+        {metrics.includes('weight') && (
+          <View>
+            <Label
+              label={t('performances.weight_label')}
+              nativeId={'performance-weight_label'}
+            />
+            <InputController
+              control={control}
+              metric={'weight'}
+              setIndex={setIndex}
+            />
+          </View>
+        )}
+
+        {metrics.includes('reps') && (
+          <View>
+            <Label
+              label={t('performances.reps_label')}
+              nativeId={'performance-reps_label'}
+            />
+            <InputController
+              control={control}
+              metric={'reps'}
+              setIndex={setIndex}
+            />
+          </View>
+        )}
+
+        {metrics.includes('distance') && (
+          <View>
+            <Label
+              label={t('performances.distance_label')}
+              nativeId={'performance-distance_label'}
+            />
+            <InputController
+              control={control}
+              metric={'distance'}
+              setIndex={setIndex}
+            />
+          </View>
+        )}
       </View>
 
-      {metrics.map((metric) => (
-        <View key={metric}>
-          <Label
-            label={t(`performances.${metric}`)}
-            nativeId={`performance-${metric}`}
-          />
-          {isInputMetric(metric) && (
-            <InputController control={control} metric={metric} />
-          )}
-          {metric === 'duration' && <DurationController control={control} />}
-        </View>
-      ))}
+      <SetActions
+        onAdd={handleAddSet}
+        onDelete={handleDeleteSet}
+        addDisabled={isAddSetDisabled}
+        deleteDisabled={isDeleteDisabled}
+      />
 
       <View style={styles.datePicker}>
         <Label label={t('performances.date')} nativeId="performance-date" />
@@ -96,8 +146,10 @@ const styles = StyleSheet.create({
   controllers: {
     gap: 24,
   },
-  setsContainer: {
-    gap: 8,
+  inputMetrics: {
+    display: 'flex',
+    flexDirection: 'row',
+    gap: 16,
   },
   datePicker: {
     marginBottom: 24,

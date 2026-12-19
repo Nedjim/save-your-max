@@ -1,17 +1,12 @@
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Modal } from 'react-native';
-import { toast } from 'sonner-native';
 import ModalContent from '@/src/containers/modal/ModalContent';
 import { useExerciseNameParams } from '@/src/hooks/exercises';
 import { useUpdatePerformance } from '@/src/hooks/performances';
 import { editPerformanceSchema } from '@/src/schemas/performances/edit.schema';
-import {
-  EditPerformanceZodValues,
-  Performance,
-  UpdatePerformanceFormErrors,
-} from '@/src/types';
-import { toastFormFieldError } from '@/src/utils';
+import { EditPerformanceFormData, Performance } from '@/src/types';
+import { today } from '@/src/utils/date';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 type UpdatePerformanceModalProps = {
@@ -30,37 +25,34 @@ function UpdatePerformanceModal(props: UpdatePerformanceModalProps) {
   const { handleSubmit, reset } = useForm({
     resolver: zodResolver(editPerformanceSchema),
     defaultValues: {
-      weight: String(performance.weight),
-      reps: String(performance.reps),
-      date: performance.date,
+      sets: [],
+      date: today.toISOString(),
     },
   });
 
-  const onSubmit = async (data: EditPerformanceZodValues) => {
-    try {
-      const { weight, reps, date } = data;
-
-      const payload = {
-        id: performance.id,
-        weight: Number(weight),
-        reps: Number(reps),
-        date,
-      };
-
-      await updatePerformanceMutation(payload);
-      toast.success(t('performance.create_success'));
-      refetch();
-      onClose();
-    } catch {
-      toast.error(t('errors.default'));
-    }
+  const onSubmit = async (data: EditPerformanceFormData) => {
+    // try {
+    //   const { weight, reps, date } = data;
+    //   z
+    //   const payload = {
+    //     id: performance.id,
+    //     weight: Number(weight),
+    //     reps: Number(reps),
+    //     date,
+    //   };
+    //   await updatePerformanceMutation(payload);
+    //   toast.success(t('performance.create_success'));
+    //   refetch();
+    //   onClose();
+    // } catch {
+    //   toast.error(t('errors.default'));
+    // }
   };
 
-  const onError = (errors: UpdatePerformanceFormErrors) => {
-    const firstError = Object.entries(errors)[0];
-
-    toastFormFieldError(firstError);
-    reset();
+  const onError = () => {
+    // const firstError = Object.entries(errors)[0];
+    // toastFormFieldError(firstError);
+    // reset();
   };
 
   return (

@@ -1,7 +1,7 @@
 import { Type } from 'class-transformer';
-import { IsDate, IsInt, IsNumber, IsOptional, Min } from 'class-validator';
+import { IsInt, IsNumber, IsOptional, Min } from 'class-validator';
 
-export class CreatePerformanceDto {
+export class SetDto {
   @IsOptional()
   @Type(() => Number)
   @IsNumber({ maxDecimalPlaces: 2 })
@@ -17,17 +17,12 @@ export class CreatePerformanceDto {
   @IsOptional()
   @Type(() => Number)
   @IsInt()
-  @Min(1)
+  @Min(0)
   duration?: number;
 
   @IsOptional()
   @Type(() => Number)
   @IsNumber({ maxDecimalPlaces: 2 })
-  @Min(0.01)
+  @Min(0)
   distance?: number;
-
-  @IsOptional()
-  @Type(() => Date)
-  @IsDate()
-  date?: Date;
 }

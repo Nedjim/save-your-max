@@ -1,23 +1,25 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text } from 'react-native';
-import { TURQUOISE } from '@/src/constants/colors';
+import { DARK_GREY, TURQUOISE } from '@/src/constants/colors';
 
 type AddButtonProps = {
   label: string;
   onPress: () => void;
+  disabled: boolean;
 };
 
 const AddButton = (props: AddButtonProps) => {
-  const { label, onPress } = props;
+  const { label, disabled, onPress } = props;
 
   return (
     <Pressable
       style={styles.addButton}
       onPress={onPress}
       accessibilityLabel={label}
+      disabled={disabled}
     >
-      <Ionicons name="add" size={18} color={TURQUOISE} />
-      <Text style={styles.textColor}>{label}</Text>
+      <Ionicons name="add" size={18} color={disabled ? DARK_GREY : TURQUOISE} />
+      <Text style={{ color: disabled ? DARK_GREY : TURQUOISE }}>{label}</Text>
     </Pressable>
   );
 };
@@ -29,9 +31,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     gap: 8,
-  },
-  textColor: {
-    color: TURQUOISE,
   },
 });
 export default AddButton;

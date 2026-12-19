@@ -24,7 +24,7 @@ export default function Stepper(props: StepperProps) {
   const canScroll = contentWidth > containerWidth;
 
   return (
-    <View style={styles.stepper}>
+    <View>
       <Text style={styles.title}>{t('performances.set_stepper_title')}</Text>
       <View style={styles.content}>
         <Pressable style={[styles.chevron, canScroll && styles.visible]}>
@@ -50,13 +50,6 @@ export default function Stepper(props: StepperProps) {
 }
 
 const styles = StyleSheet.create({
-  stepper: {
-    padding: 12,
-    borderWidth: 1,
-    borderColor: '#263746',
-    borderRadius: 16,
-    backgroundColor: '#111D2A',
-  },
   title: {
     color: WHITE,
     marginBottom: 16,
@@ -64,7 +57,6 @@ const styles = StyleSheet.create({
   content: {
     display: 'flex',
     flexDirection: 'row',
-    alignItems: 'center',
     gap: 16,
   },
   chevron: {
