@@ -16,39 +16,39 @@ const FIELDS: PerformanceFieldsValue[] = [
 type FieldsProps = {
   performance: Performance;
 };
-
-export default function Fields(props: FieldsProps) {
+export default function Fields({ performance }: FieldsProps) {
   const { t } = useTranslation();
-  const { performance } = props;
-  const { date } = performance;
+  const { date, sets } = performance;
 
   return (
     <View style={styles.fields}>
-      {FIELDS.map((metric, key) => {
-        const value = performance[metric];
+      {sets.map((set) => (
+        <View key={set.id}>
+          {FIELDS.map((metric) => {
+            const value = set[metric];
 
-        if (!value) return null;
+            if (value == null) return null;
 
-        if (metric === 'reps') {
-          return <RepsField value={value} key={key} />;
-        }
+            if (metric === 'reps') {
+              return <RepsField value={value} key={metric} />;
+            }
 
-        let formattedValue = '';
+            const formattedValue =
+              metric === 'duration'
+                ? formatDuration(value)
+                : `${value} ${t(`performances.${metric}_unit`)}`;
 
-        if (metric === 'duration') {
-          formattedValue = formatDuration(value);
+            return (
+              <DefaultField
+                value={formattedValue}
+                metric={metric}
+                key={metric}
+              />
+            );
+          })}
+        </View>
+      ))}
 
-          return (
-            <DefaultField value={formattedValue} metric={metric} key={key} />
-          );
-        }
-
-        formattedValue = `${value} ${t(`performances.${metric}_unit`)}`;
-
-        return (
-          <DefaultField value={formattedValue} metric={metric} key={key} />
-        );
-      })}
       <DateField date={date} />
     </View>
   );

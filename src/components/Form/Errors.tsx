@@ -3,6 +3,7 @@ import { Control, FieldValues, useFormState } from 'react-hook-form';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { ERROR } from '@/src/constants/colors';
+import { getErrorMessages } from '@/src/utils/form';
 
 /**
  * FormErrors component
@@ -45,14 +46,7 @@ function FormErrors<
   const { control } = props;
   const { errors } = useFormState({ control });
 
-  const rootError = errors.root?.message;
-
-  const displayedErrors = Array.from(
-    new Set([
-      ...Object.values(errors).map((err: any) => err.message),
-      rootError,
-    ]),
-  ).filter((e) => e !== undefined);
+  const displayedErrors = Array.from(new Set(getErrorMessages(errors)));
 
   if (!displayedErrors.length) return null;
 

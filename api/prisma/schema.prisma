@@ -36,16 +36,29 @@ model Exercise {
   profileId String  @db.Uuid
   profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
 
-  performances    Performance[]
-  exerciseRecords ExerciseRecord[]
+  performances Performance[]
 
   @@unique([title, profileId])
   @@index([profileId])
 }
 
 model Performance {
-  id   String   @id @default(uuid()) @db.Uuid
-  date DateTime @default(now())
+  id        String   @id @default(uuid()) @db.Uuid
+  date      DateTime @default(now())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  exerciseId String   @db.Uuid
+  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+
+  sets PerformanceSet[]
+
+  @@index([exerciseId])
+  @@index([exerciseId, date])
+}
+
+model PerformanceSet {
+  id String @id @default(uuid()) @db.Uuid
 
   weight   Decimal? @db.Decimal(7, 2)
   reps     Int?
@@ -55,34 +68,8 @@ model Performance {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  exerciseId String   @db.Uuid
-  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
-
-  records ExerciseRecord[]
-
-  @@index([exerciseId])
-  @@index([exerciseId, date])
-}
-
-model ExerciseRecord {
-  id    String        @id @default(uuid()) @db.Uuid
-  type  PRCalculation
-  value Decimal       @db.Decimal(12, 2)
-
-  comparisonKey      String   @default("GLOBAL")
-  comparisonDistance Decimal? @db.Decimal(10, 2)
-  achievedAt         DateTime
-
-  exerciseId String   @db.Uuid
-  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
-
   performanceId String      @db.Uuid
   performance   Performance @relation(fields: [performanceId], references: [id], onDelete: Cascade)
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@unique([exerciseId, type, comparisonKey])
   @@index([performanceId])
-  @@index([exerciseId, type])
 }

@@ -6,16 +6,21 @@ import DeleteButton from '@/src/components/Buttons/DeleteButton';
 type SetActionsProps = {
   onAdd: () => void;
   onDelete: () => void;
+  addDisabled: boolean;
   deleteDisabled: boolean;
 };
 export default function SetActions(props: SetActionsProps) {
-  const { onAdd, onDelete, deleteDisabled } = props;
+  const { onAdd, onDelete, deleteDisabled, addDisabled } = props;
 
   const { t } = useTranslation();
 
   return (
     <View style={styles.setActions}>
-      <AddButton label={t('performances.add_new_set')} onPress={onAdd} />
+      <AddButton
+        label={t('performances.add_new_set')}
+        onPress={onAdd}
+        disabled={addDisabled}
+      />
       <View style={styles.separator} />
       <DeleteButton
         label={t('performances.delete_set')}

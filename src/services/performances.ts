@@ -24,7 +24,7 @@ export async function getPerformances(
 
 export async function createPerformance(
   payload: CreatePerformancePayload,
-  exerciseId: string
+  exerciseId: string,
 ) {
   return await apiFetch<Performance, CreatePerformancePayload>({
     endpoint: `exercises/${exerciseId}/performances`,
@@ -34,15 +34,14 @@ export async function createPerformance(
 }
 
 export async function updatePerformance(payload: UpdatePerformancePayload) {
-  const { id, ...rest } = payload;
-
-  return await apiFetch<Performance>({
-    endpoint: `performances/${id}`,
-    method: 'PATCH',
-    body: {
-      ...rest,
-    },
-  });
+  // const { id, ...rest } = payload;
+  // return await apiFetch<Performance>({
+  //   endpoint: `performances/${id}`,
+  //   method: 'PATCH',
+  //   body: {
+  //     ...rest,
+  //   },
+  // });
 }
 
 export async function deletePerformance(id: string) {
