@@ -106,6 +106,12 @@ export const fr = {
     set_stepper_title: 'SÉRIES',
     set_item_accessibility_label: 'Série {{value}}',
     delete_set: 'Supprimer la série',
+    edit_page_title: 'Modifier la performance',
+    edit_success: 'Votre performance a été mise à jour.',
+    load_error: 'Impossible de charger cette performance.',
+    not_found: "Cette performance est introuvable ou n'existe plus.",
+    exercise_load_error: 'Impossible de charger cet exercice.',
+    exercise_not_found: "Cet exercice est introuvable ou n'existe plus.",
   },
   exercises: {
     navigation_title: 'Exercices',

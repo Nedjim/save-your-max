@@ -103,6 +103,12 @@ export const en = {
     set_stepper_title: 'STEPS',
     set_item_accessibility_label: 'Set {{value}}',
     delete_set: 'Remove set',
+    edit_page_title: 'Edit performance',
+    edit_success: 'Your performance is updated.',
+    load_error: 'Unable to load this performance.',
+    not_found: 'This performance could not be found or no longer exists.',
+    exercise_load_error: 'Unable to load this exercise.',
+    exercise_not_found: 'This exercise could not be found or no longer exists.',
   },
   exercises: {
     navigation_title: 'Exercises',

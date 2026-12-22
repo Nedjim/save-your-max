@@ -1,11 +1,13 @@
 import {
   useInfiniteQuery,
   useMutation,
+  useQuery,
   useQueryClient,
 } from '@tanstack/react-query';
 import {
   createPerformance,
   deletePerformance,
+  getPerformance,
   getPerformances,
   updatePerformance,
 } from '../services/performances';
@@ -27,6 +29,14 @@ export function usePerformances(exerciseId: string) {
   });
 }
 
+export function usePerformance(exerciseId: string, performanceId: string) {
+  return useQuery({
+    queryKey: ['exercises', 'performances', exerciseId, performanceId],
+    queryFn: () => getPerformance(exerciseId, performanceId),
+    enabled: !!exerciseId && !!performanceId,
+  });
+}
+
 export function useCreatePerformance(exerciseId: string) {
   const queryClient = useQueryClient();
 
@@ -41,10 +51,20 @@ export function useCreatePerformance(exerciseId: string) {
   });
 }
 
-export function useUpdatePerformance() {
+export function useUpdatePerformance(
+  exerciseId: string,
+  performanceId: string,
+) {
+  const queryClient = useQueryClient();
+
   return useMutation({
     mutationFn: (payload: UpdatePerformancePayload) =>
-      updatePerformance(payload),
+      updatePerformance(performanceId, payload),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ['exercises', 'performances', exerciseId],
+      });
+    },
   });
 }
 

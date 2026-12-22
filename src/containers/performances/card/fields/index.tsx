@@ -1,55 +1,20 @@
-import { formatDuration } from 'patine-ui';
-import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
-import { Performance, PerformanceFieldsValue } from '@/src/types';
+import { StyleSheet, Text, View } from 'react-native';
+import { WHITE } from '@/src/constants/colors';
+import { Performance } from '@/src/types';
 import DateField from './DateField';
-import DefaultField from './DefaultField';
-import RepsField from './RepsField';
-
-const FIELDS: PerformanceFieldsValue[] = [
-  'distance',
-  'duration',
-  'weight',
-  'reps',
-];
 
 type FieldsProps = {
   performance: Performance;
 };
-export default function Fields({ performance }: FieldsProps) {
-  const { t } = useTranslation();
-  const { date, sets } = performance;
+
+export default function Fields(props: FieldsProps) {
+  const { performance } = props;
+  const { date } = performance;
 
   return (
     <View style={styles.fields}>
-      {sets.map((set) => (
-        <View key={set.id}>
-          {FIELDS.map((metric) => {
-            const value = set[metric];
-
-            if (value == null) return null;
-
-            if (metric === 'reps') {
-              return <RepsField value={value} key={metric} />;
-            }
-
-            const formattedValue =
-              metric === 'duration'
-                ? formatDuration(value)
-                : `${value} ${t(`performances.${metric}_unit`)}`;
-
-            return (
-              <DefaultField
-                value={formattedValue}
-                metric={metric}
-                key={metric}
-              />
-            );
-          })}
-        </View>
-      ))}
-
       <DateField date={date} />
+      <Text style={styles.text}>{performance.sets.length} sets</Text>
     </View>
   );
 }
@@ -58,5 +23,8 @@ const styles = StyleSheet.create({
   fields: {
     display: 'flex',
     gap: 12,
+  },
+  text: {
+    color: WHITE,
   },
 });

@@ -1,14 +1,28 @@
-import { Stack } from 'expo-router';
+import { Stack, useSegments } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import {
   CHILD_SCREEN_OPTIONS,
   DEFAULT_SCREEN_OPTIONS,
 } from '@/src/constants/screen';
 
-export const unstable_settings = {
-  anchor: 'index',
-};
-
 export default function PerformancesLayout() {
+  const { t } = useTranslation();
+
+  const segments = useSegments();
+
+  const isEditPerformance = segments.some((s) => s === 'edit');
+  const isCreatePerformance = segments.some((s) => s === 'create');
+
+  let title = '';
+
+  if (isEditPerformance) {
+    title = t('performances.edit_page_title');
+  }
+
+  if (isCreatePerformance) {
+    title = t('performances.create_page_title');
+  }
+
   return (
     <Stack
       screenOptions={{
@@ -25,10 +39,10 @@ export default function PerformancesLayout() {
         }}
       />
       <Stack.Screen
-        name="create"
+        name="performances"
         options={{
           ...CHILD_SCREEN_OPTIONS,
-          headerTitle: 'Ajouter une performance',
+          title,
         }}
       />
     </Stack>

@@ -43,7 +43,10 @@ function CreatePerformance(props: CreatePerformanceProps) {
     metrics.map((metric) => [metric, '']),
   );
 
-  const defaultSet = { ...defaultMetrics };
+  const defaultValues = {
+    sets: [{ ...defaultMetrics }],
+    date: today.toISOString(),
+  };
 
   const {
     control,
@@ -53,10 +56,7 @@ function CreatePerformance(props: CreatePerformanceProps) {
     formState: { isSubmitting, isDirty },
   } = useForm<EditPerformanceFormValues, unknown, EditPerformanceFormData>({
     resolver: zodResolver(editPerformanceSchema),
-    defaultValues: {
-      sets: [{ ...defaultSet }],
-      date: today.toISOString(),
-    },
+    defaultValues,
   });
 
   const isSubmitDisabled = !isDirty || isSubmitting;
@@ -85,11 +85,7 @@ function CreatePerformance(props: CreatePerformanceProps) {
 
   return (
     <View style={styles.createPerformance}>
-      <Controllers
-        control={control}
-        metrics={metrics}
-        defaultSet={defaultSet}
-      />
+      <Controllers control={control} metrics={metrics} />
       <FormErrors control={control} />
 
       <Button

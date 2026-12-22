@@ -32,7 +32,7 @@ function ActionsBar(props: ActionsBarProps) {
       <PlusButton
         onPress={() => {
           router.push({
-            pathname: '/exercises/[id]/create',
+            pathname: '/exercises/[id]/performances/create',
             params: { id: exerciseId },
           });
         }}
