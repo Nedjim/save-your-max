@@ -17,7 +17,7 @@ export const en = {
     loading: 'Loading...',
   },
   modal: {
-    confirm_message: 'Are you sure ?',
+    delete_warning: 'This action cannot be undone.',
   },
   success: {
     saved: 'Your changes have been saved.',
@@ -77,6 +77,9 @@ export const en = {
     pseudo: 'Pseudo',
     pseudo_placeholder: 'Ex: Mimi Siku',
     date_of_birth: 'Date of birth',
+    delete_title: 'Delete profile',
+    delete_message:
+      'This will permanently delete your profile and all associated data.',
   },
   performances: {
     create_page_title: 'Add Performance',
@@ -90,7 +93,9 @@ export const en = {
     distance_placeholder: 'ex. 250',
     create_button: 'Add performance',
     create_success: 'Nice! Your performance is added.',
-    delete_message: 'This performance is about to be deleted.',
+    delete_title: 'Delete performance?',
+    delete_message:
+      'This will permanently delete this performance and all its associated sets.',
     empty_state_description:
       'You don’t have any performances yet. Create your first one to get started.',
     best_estimated_one_rm: 'Best Estimated 1RM',
@@ -120,7 +125,9 @@ export const en = {
       'Select the metrics for which you want to calculate personal records (PRs).',
     create_button: 'Add exercise',
     create_success: 'Exercise {{title}} was created successfully 🎉',
-    delete_message: 'This exercise is about to be deleted.',
+    delete_title: 'Delete exercise ?',
+    delete_message:
+      'This exercise and all associated performances will be permanently deleted.',
     empty_state_description:
       'You don’t have any exercises yet. Create your first one to get started.',
     empty_state_button: 'Add your first exercise',

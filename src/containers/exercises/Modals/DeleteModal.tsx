@@ -38,13 +38,14 @@ function DeleteExerciseModal(props: ExerciseModalProps) {
       <ModalContent
         onClose={closeModal}
         onSubmit={handleDelete}
-        submitButtonLabel={t('actions.yes')}
-        title={t('actions.delete')}
+        submitButtonLabel={t('actions.delete')}
+        title={t('exercises.delete_title')}
         isPending={isPending}
+        type="error"
       >
         <View style={styles.main}>
           <Text style={styles.text}>{t('exercises.delete_message')}</Text>
-          <Text style={styles.text}>{t('modal.confirm_message')}</Text>
+          <Text style={styles.text}>{t('modal.delete_warning')}</Text>
         </View>
       </ModalContent>
     </Modal>

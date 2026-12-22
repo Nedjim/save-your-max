@@ -3,7 +3,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
-import DeletePerformanceModal from '../Modals/DeleteModal';
+import DeletePerformanceModal from '../modals/DeleteModal';
 import { DEFAULT_TEXT_COLOR, TURQUOISE, WHITE } from '@/src/constants/colors';
 import { Performance } from '@/src/types';
 import PerformanceCard from '../card';

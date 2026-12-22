@@ -7,7 +7,7 @@ export const fr = {
     save: 'Sauvegarder',
     send: 'Envoyer',
     delete: 'Supprimer',
-    cancel: 'Fermer',
+    cancel: 'Annuler',
     logout: 'Déconnexion',
     loadMore: 'Charger plus de résultats',
     ok: 'Ok',
@@ -17,7 +17,7 @@ export const fr = {
     loading: 'Chargement...',
   },
   modal: {
-    confirm_message: 'Êtes-vous sûr ?',
+    delete_warning: 'Cette action est irréversible.',
   },
   success: {
     saved: 'Vos modifications ont été enregistrées.',
@@ -80,6 +80,9 @@ export const fr = {
     pseudo: 'Pseudo',
     pseudo_placeholder: 'Ex: Mimi Siku',
     date_of_birth: 'Date de naissance',
+    delete_title: 'Supprimer votre profile',
+    delete_message:
+      'Cette action supprimera définitivement votre profil ainsi que toutes les données qui lui sont associées.',
   },
   performances: {
     create_page_title: 'Ajouter une performance',
@@ -93,7 +96,9 @@ export const fr = {
     distance_placeholder: 'ex. 250',
     create_button: 'Ajouter la performance',
     create_success: 'Parfait! Votre performance a été ajouté.',
-    delete_message: 'Vous êtes sur le point de supprimer cette performance.',
+    delete_title: 'Supprimer la performance ?',
+    delete_message:
+      'Cette action supprimera définitivement cette performance et toutes ses séries associées.',
     empty_state_description:
       'Aucune performance pour le moment. Créez la première pour commencer.',
     best_estimated_one_rm: 'Meilleur 1RM estimé',
@@ -123,7 +128,9 @@ export const fr = {
       'Sélectionne les métriques pour lesquelles tu souhaites calculer des records personnels (PR).',
     create_button: "Ajouter l'exercice",
     create_success: 'Votre exercice: {{title}} a été créé avec succès!',
-    delete_message: 'Vous êtes sur le point de supprimer cet exercice.',
+    delete_title: "Supprimer l'exercice ?",
+    delete_message:
+      'Cet exercice et toutes les performances associées seront définitivement supprimés.',
     empty_state_description:
       'Aucun exercice pour le moment. Créez le premier pour commencer.',
     empty_state_button: 'Ajouter votre premier exercice',
