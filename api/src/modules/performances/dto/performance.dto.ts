@@ -1,5 +1,12 @@
-import { Type } from 'class-transformer';
-import { IsArray, IsDate, IsOptional, ValidateNested } from 'class-validator';
+import { Transform, Type } from 'class-transformer';
+import {
+  IsArray,
+  IsDate,
+  IsInt,
+  IsOptional,
+  Min,
+  ValidateNested,
+} from 'class-validator';
 import { SetDto } from './performance-set.dto';
 
 export class PerformanceDto {
@@ -12,4 +19,12 @@ export class PerformanceDto {
   @ValidateNested({ each: true })
   @Type(() => SetDto)
   sets: SetDto[];
+
+  @IsOptional()
+  @Transform(({ value }) =>
+    value === null || value === undefined ? value : Number(value),
+  )
+  @IsInt()
+  @Min(0)
+  restBetweenSets?: number | null;
 }

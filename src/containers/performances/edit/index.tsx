@@ -26,7 +26,14 @@ type EditPerformanceProps = {
 
 function EditPerformance(props: EditPerformanceProps) {
   const { performance } = props;
-  const { id: performanceId, sets, exercise, date, exerciseId } = performance;
+  const {
+    id: performanceId,
+    sets,
+    exercise,
+    date,
+    exerciseId,
+    restBetweenSets,
+  } = performance;
 
   const router = useRouter();
   const { t } = useTranslation();
@@ -48,6 +55,7 @@ function EditPerformance(props: EditPerformanceProps) {
         metrics.map((metric) => [metric, set[metric]?.toString() ?? '']),
       ),
     ),
+    restBetweenSets: restBetweenSets?.toString() ?? '',
     date,
   };
 
@@ -69,7 +77,9 @@ function EditPerformance(props: EditPerformanceProps) {
       const payload = {
         ...data,
         sets: data.sets.filter(hasSetMeasurements),
+        restBetweenSets: data.restBetweenSets ?? null,
       };
+
       await updatePerformanceMutation(payload);
       toast.success(t('performances.edit_success'));
       router.back();

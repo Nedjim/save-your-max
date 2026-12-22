@@ -46,6 +46,7 @@ function CreatePerformance(props: CreatePerformanceProps) {
   const defaultValues = {
     sets: [{ ...defaultMetrics }],
     date: today.toISOString(),
+    restBetweenSets: '',
   };
 
   const {
@@ -70,7 +71,6 @@ function CreatePerformance(props: CreatePerformanceProps) {
 
       await createPerformanceMutation(payload);
       toast.success(t('performances.create_success'));
-
       router.back();
       reset();
     } catch (error) {
@@ -87,7 +87,6 @@ function CreatePerformance(props: CreatePerformanceProps) {
     <View style={styles.createPerformance}>
       <Controllers control={control} metrics={metrics} />
       <FormErrors control={control} />
-
       <Button
         accessibilityLabel={t('performances.create_button')}
         onPress={() => handleSubmit(onSubmit)()}

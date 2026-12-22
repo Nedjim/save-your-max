@@ -42,6 +42,7 @@ export type Performance = {
   exerciseId: string;
   createdAt: string;
   updatedAt: string;
+  restBetweenSets: number;
 };
 
 /**
@@ -99,23 +100,8 @@ export type CreateSetPayload = {
 export type CreatePerformancePayload = {
   date: string;
   sets: CreateSetPayload[];
+  restBetweenSets?: number | null;
 };
-
-/**
- * Represents the payload required to update an existing performance.
- * 
- * This payload combines:
- * - a partial version of `CreatePerformancePayload` (only the fields to update are required)
- * - a required `id` to identify the performance to update
- * 
- * @example
- * const payload: UpdatePerformancePayload = {
-      "id": "uuid-58",
-      "weight": 35,
-      "reps": 12,
-      "date": "2026-03-29T08:31:06.351Z",
-    }
- */
 
 export type UpdateSetPayload = PerformanceMeasurements & {
   weight?: number;
@@ -127,6 +113,7 @@ export type UpdateSetPayload = PerformanceMeasurements & {
 export type UpdatePerformancePayload = {
   date?: string;
   sets?: UpdateSetPayload[];
+  restBetweenSets?: number | null;
 };
 
 /**
