@@ -1,6 +1,7 @@
 import { ScrollView } from 'react-native';
 import * as z from 'zod';
 import { editPerformanceSchema } from '../schemas/performances/edit.schema';
+import { Exercise } from './exercise';
 
 /**
  * Represents a performance entry for a specific exercise.
@@ -37,10 +38,10 @@ import { editPerformanceSchema } from '../schemas/performances/edit.schema';
 export type Performance = {
   id: string;
   date: string;
+  sets: PerformanceSet[];
+  exerciseId: string;
   createdAt: string;
   updatedAt: string;
-  exerciseId: string;
-  sets: PerformanceSet[];
 };
 
 /**
@@ -78,17 +79,21 @@ export type PerformanceSet = {
   createdAt: string;
   updatedAt: string;
   performanceId: string;
+} & PerformanceMeasurements;
+
+export type PerformanceMeasurements = {
   weight?: number | null;
   reps?: number | null;
   duration?: number | null;
   distance?: number | null;
 };
 
+export type PerformanceFieldsValue = keyof PerformanceMeasurements;
+
 export type CreateSetPayload = {
-  weight?: number;
-  reps?: number;
-  duration?: number;
-  distance?: number;
+  [K in keyof PerformanceMeasurements]?: NonNullable<
+    PerformanceMeasurements[K]
+  >;
 };
 
 export type CreatePerformancePayload = {
@@ -112,8 +117,7 @@ export type CreatePerformancePayload = {
     }
  */
 
-export type UpdateSetPayload = {
-  id?: string;
+export type UpdateSetPayload = PerformanceMeasurements & {
   weight?: number;
   reps?: number;
   duration?: number;
@@ -145,17 +149,19 @@ export type PerformanceSetFormValues =
 
 export type PerformanceSetFormData = EditPerformanceFormData['sets'][number];
 
-export type FetchPerformancesResponse = {
+export type GetPerformancesResponse = {
   data: Performance[];
   total: number;
   nextCursor: string | null;
   hasMore: boolean;
 };
 
-export type PerformanceFieldsValue = Exclude<
-  keyof PerformanceSet,
-  'id' | 'createdAt' | 'updatedAt' | 'performanceId'
->;
+export type GetPerformance = Performance & {
+  exerciseId: string;
+  exercise: {
+    prCalculations: Exercise['prCalculations'];
+  };
+};
 
 export type ScrollViewRef =
   NonNullable<React.ComponentProps<typeof ScrollView>['ref']> extends React.Ref<

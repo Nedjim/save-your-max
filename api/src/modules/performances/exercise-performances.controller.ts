@@ -24,4 +24,12 @@ export class ExercisePerformanceController {
   ) {
     return this.performancesService.findAll(exerciseId, pagination);
   }
+
+  @Get(':performanceId')
+  findOne(
+    @Param('exerciseId') exerciseId: string,
+    @Param('performanceId') performanceId: string,
+  ) {
+    return this.performancesService.findOne(exerciseId, performanceId);
+  }
 }

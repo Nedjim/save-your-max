@@ -227,6 +227,29 @@ export class PerformancesService {
     };
   }
 
+  async findOne(exerciseId: string, performanceId: string) {
+    const performance = await this.prisma.performance.findFirst({
+      where: {
+        id: performanceId,
+        exerciseId,
+      },
+      include: {
+        sets: true,
+        exercise: {
+          select: {
+            prCalculations: true,
+          },
+        },
+      },
+    });
+
+    if (!performance) {
+      throw new NotFoundException('Performance not found or not authorized');
+    }
+
+    return performance;
+  }
+
   async createSet(performanceId: string, dto: SetDto) {
     const performance = await this.prisma.performance.findUnique({
       where: { id: performanceId },

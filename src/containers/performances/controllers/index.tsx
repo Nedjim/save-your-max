@@ -9,7 +9,6 @@ import {
   EditPerformanceFormData,
   EditPerformanceFormValues,
   PerformanceFieldsValue,
-  PerformanceSetFormValues,
   ScrollViewRef,
 } from '@/src/types';
 import { hasSetMeasurements } from '@/src/utils/performances';
@@ -20,11 +19,10 @@ import InputController from './InputController';
 type ControllersProps = {
   control: Control<EditPerformanceFormValues, unknown, EditPerformanceFormData>;
   metrics: readonly PerformanceFieldsValue[];
-  defaultSet: PerformanceSetFormValues;
 };
 
 function Controllers(props: ControllersProps) {
-  const { metrics, control, defaultSet } = props;
+  const { metrics, control } = props;
   const { t } = useTranslation();
   const scrollRef = useRef<ScrollViewRef | null>(null);
   const [activeSet, setActiveSet] = useState(1);
@@ -59,6 +57,8 @@ function Controllers(props: ControllersProps) {
     control,
     name: `sets.${activeSet - 1}`,
   });
+
+  const defaultSet = Object.fromEntries(metrics.map((metric) => [metric, '']));
 
   const isAddSetDisabled = !hasSetMeasurements(currentSet);
   const isDeleteDisabled = fields.length === 1;

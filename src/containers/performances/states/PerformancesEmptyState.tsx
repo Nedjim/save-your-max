@@ -20,7 +20,7 @@ function PerformancesEmptyState() {
         buttonTitle={t('actions.create')}
         onPressButton={() => {
           router.push({
-            pathname: '/exercises/[id]/create',
+            pathname: '/exercises/[id]/performances/create',
             params: { id },
           });
         }}

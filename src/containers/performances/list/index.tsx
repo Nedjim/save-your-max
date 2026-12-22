@@ -1,9 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
+import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import DeletePerformanceModal from '../Modals/DeleteModal';
-import UpdatePerformanceModal from '../Modals/UpdateModal';
 import { DEFAULT_TEXT_COLOR, TURQUOISE, WHITE } from '@/src/constants/colors';
 import { Performance } from '@/src/types';
 import PerformanceCard from '../card';
@@ -16,17 +16,12 @@ type PerformanceListProps = {
 
 const PerformanceList = (props: PerformanceListProps) => {
   const { performances, refetch, total } = props;
+  const { id: exerciceId } = useLocalSearchParams<{ id: string }>();
 
   const { t } = useTranslation();
   const [deletePerformanceId, setDeletePerformanceId] = useState<string | null>(
     null,
   );
-  const [updatedPerformance, setUpdatePerformance] =
-    useState<Performance | null>(null);
-
-  const onUpdate = (performance: Performance) => {
-    setUpdatePerformance(performance);
-  };
 
   const onDelete = (id: string) => {
     setDeletePerformanceId(id);
@@ -54,24 +49,14 @@ const PerformanceList = (props: PerformanceListProps) => {
         renderItem={({ item }) => {
           return (
             <PerformanceCard
+              exerciceId={exerciceId}
               performance={item}
-              onUpdate={onUpdate}
               onDelete={onDelete}
             />
           );
         }}
         keyExtractor={(performance) => performance.id}
       />
-
-      {updatedPerformance && (
-        <UpdatePerformanceModal
-          performance={updatedPerformance}
-          onClose={() => {
-            setUpdatePerformance(null);
-          }}
-          refetch={refetch}
-        />
-      )}
 
       {deletePerformanceId && (
         <DeletePerformanceModal

@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import EditListButton from '../../../components/Buttons/EditListButton';
@@ -7,18 +8,28 @@ import Fields from './fields';
 
 type PerformanceCardProps = {
   performance: Performance;
-  onUpdate: (performance: Performance) => void;
+  exerciceId: string;
   onDelete: (id: string) => void;
 };
 
 export default function PerformanceCard(props: PerformanceCardProps) {
-  const { performance, onUpdate, onDelete } = props;
+  const { performance, exerciceId, onDelete } = props;
+
+  const router = useRouter();
 
   return (
     <Animated.View entering={FadeIn} exiting={FadeOut} style={styles.card}>
       <Fields performance={performance} />
       <View style={styles.actions}>
-        <EditListButton name="pencil" onPress={() => onUpdate(performance)} />
+        <EditListButton
+          name="pencil"
+          onPress={() =>
+            router.push({
+              pathname: '/exercises/[id]/performances/[performanceId]/edit',
+              params: { id: exerciceId, performanceId: performance.id },
+            })
+          }
+        />
         <EditListButton name="trash" onPress={() => onDelete(performance.id)} />
       </View>
     </Animated.View>

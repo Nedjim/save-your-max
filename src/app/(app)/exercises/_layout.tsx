@@ -10,6 +10,8 @@ export const unstable_settings = {
   anchor: 'index',
 };
 
+const EDIT_ROUTES = ['create', 'edit'];
+
 export default function ExercisesLayout() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { data: exercise } = useExercise(id);
@@ -17,7 +19,7 @@ export default function ExercisesLayout() {
 
   const segments = useSegments();
 
-  const isCreatingPerformance = segments.some((s) => s === 'create');
+  const isEditPerformance = segments.some((s) => EDIT_ROUTES.includes(s));
 
   return (
     <Stack
@@ -44,8 +46,8 @@ export default function ExercisesLayout() {
         options={{
           ...CHILD_SCREEN_OPTIONS,
           title: exercise?.title,
-          headerBackVisible: !isCreatingPerformance,
-          headerBackTitle: isCreatingPerformance
+          headerBackVisible: !isEditPerformance,
+          headerBackTitle: isEditPerformance
             ? ''
             : t('exercises.navigation_title'),
           headerBackTitleStyle: {
