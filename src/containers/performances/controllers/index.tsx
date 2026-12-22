@@ -1,8 +1,6 @@
 import { useRef, useState } from 'react';
 import { Control, useFieldArray, useWatch } from 'react-hook-form';
-import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
-import Label from '../../../components/Label';
 import DateController from '../controllers/DateController';
 import SetActions from '../stepper/SetActions';
 import {
@@ -15,6 +13,7 @@ import { hasSetMeasurements } from '@/src/utils/performances';
 import Stepper from '../stepper';
 import DurationController from './DurationController';
 import InputController from './InputController';
+import RestController from './RestController';
 
 type ControllersProps = {
   control: Control<EditPerformanceFormValues, unknown, EditPerformanceFormData>;
@@ -23,7 +22,6 @@ type ControllersProps = {
 
 function Controllers(props: ControllersProps) {
   const { metrics, control } = props;
-  const { t } = useTranslation();
   const scrollRef = useRef<ScrollViewRef | null>(null);
   const [activeSet, setActiveSet] = useState(1);
 
@@ -59,74 +57,48 @@ function Controllers(props: ControllersProps) {
   });
 
   const defaultSet = Object.fromEntries(metrics.map((metric) => [metric, '']));
-
   const isAddSetDisabled = !hasSetMeasurements(currentSet);
   const isDeleteDisabled = fields.length === 1;
   const setIndex = activeSet - 1;
 
   return (
     <View style={styles.controllers}>
+      <DateController control={control} />
       <Stepper
         sets={fields.map((_, index) => index + 1)}
         activeSet={activeSet}
         onSelectSet={setActiveSet}
         scrollRef={scrollRef}
       />
-
       {metrics.includes('duration') && (
-        <View>
-          <Label
-            label={t('performances.duration_label')}
-            nativeId={'performance-duration_label'}
-          />
-          <DurationController control={control} setIndex={setIndex} />
-        </View>
+        <DurationController control={control} setIndex={setIndex} />
       )}
-
       <View style={styles.inputMetrics}>
         {metrics.includes('weight') && (
-          <View>
-            <Label
-              label={t('performances.weight_label')}
-              nativeId={'performance-weight_label'}
-            />
-            <InputController
-              control={control}
-              metric={'weight'}
-              setIndex={setIndex}
-            />
-          </View>
+          <InputController
+            control={control}
+            metric="weight"
+            setIndex={setIndex}
+            decimal
+          />
         )}
-
         {metrics.includes('reps') && (
-          <View>
-            <Label
-              label={t('performances.reps_label')}
-              nativeId={'performance-reps_label'}
-            />
-            <InputController
-              control={control}
-              metric={'reps'}
-              setIndex={setIndex}
-            />
-          </View>
+          <InputController
+            control={control}
+            metric="reps"
+            setIndex={setIndex}
+            numericOnly
+          />
         )}
-
         {metrics.includes('distance') && (
-          <View>
-            <Label
-              label={t('performances.distance_label')}
-              nativeId={'performance-distance_label'}
-            />
-            <InputController
-              control={control}
-              metric={'distance'}
-              setIndex={setIndex}
-            />
-          </View>
+          <InputController
+            control={control}
+            metric="distance"
+            setIndex={setIndex}
+            decimal
+          />
         )}
       </View>
-
       <SetActions
         onAdd={handleAddSet}
         onDelete={handleDeleteSet}
@@ -134,10 +106,7 @@ function Controllers(props: ControllersProps) {
         deleteDisabled={isDeleteDisabled}
       />
 
-      <View style={styles.datePicker}>
-        <Label label={t('performances.date')} nativeId="performance-date" />
-        <DateController control={control} />
-      </View>
+      <RestController control={control} />
     </View>
   );
 }
@@ -150,9 +119,6 @@ const styles = StyleSheet.create({
     display: 'flex',
     flexDirection: 'row',
     gap: 16,
-  },
-  datePicker: {
-    marginBottom: 24,
   },
 });
 

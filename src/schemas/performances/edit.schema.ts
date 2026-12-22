@@ -12,6 +12,16 @@ const nonNegativeNumber = (field: string) =>
       message: `${field} must not be lower than 0`,
     });
 
+const optionalNonNegativeNumber = (field: string) =>
+  z
+    .string()
+    .trim()
+    .transform((value) => {
+      if (value === '') return undefined;
+      return Number(value);
+    })
+    .pipe(z.number().nonnegative().optional());
+
 const nonNegativeDecimal = (field: string) =>
   z
     .string()
@@ -61,15 +71,18 @@ const performanceSetSchema = z.object({
  * This schema validates and transforms the fields of a performance form:
  *
  * 1. **sets** - Required array of performance sets. Each set contains its own
- *    optional measurements. The array can be empty.
+ *    optional measurements.
  * 2. **date** - String representing the performance date.
+ * 3. **restBetweenSets** - String representing the recovery time in seconds
+ *    between each set. This value is shared across all sets.
  *
  * The schema is intended for use with zodResolver in React Hook Form to ensure:
  * 1. Client-side validation of the performance data.
  * 2. Validation and transformation of each set's measurements.
- * 3. Support for performances containing zero, one, or multiple sets.
+ * 3. Management of a shared recovery time between sets.
  */
 export const editPerformanceSchema = z.object({
   sets: z.array(performanceSetSchema),
   date: z.string(),
+  restBetweenSets: optionalNonNegativeNumber('restBetweenSets'),
 });

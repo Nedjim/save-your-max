@@ -20,6 +20,8 @@ export type InputProps = {
   maxLength?: number;
   placeholder?: string;
   editable?: boolean;
+  numericOnly?: boolean;
+  decimal?: boolean;
   id: string;
 };
 
@@ -31,9 +33,38 @@ const Input = (props: InputProps) => {
     secureTextEntry = false,
     textContentType = 'none',
     editable = true,
+    numericOnly = false,
+    decimal = false,
     ...rest
   } = props;
   const [passewordVisible, setPasswordVisible] = useState(secureTextEntry);
+
+  const handleChange = (text: string) => {
+    if (numericOnly) {
+      onChange?.(text.replace(/[^0-9]/g, ''));
+      return;
+    }
+
+    if (decimal) {
+      let formatted = text.replace(/[^0-9.,]/g, '');
+
+      const separatorIndex = formatted.search(/[.,]/);
+
+      if (separatorIndex !== -1) {
+        const integer = formatted.slice(0, separatorIndex);
+        const decimals = formatted
+          .slice(separatorIndex + 1)
+          .replace(/[.,]/g, '');
+
+        formatted = `${integer}${formatted[separatorIndex]}${decimals}`;
+      }
+
+      onChange?.(formatted);
+      return;
+    }
+
+    onChange?.(text);
+  };
 
   const clearValue = () => {
     onChange?.('');
@@ -49,7 +80,8 @@ const Input = (props: InputProps) => {
         id={id}
         style={styles.input}
         accessibilityLabelledBy={id}
-        onChangeText={onChange}
+        onChangeText={handleChange}
+        keyboardType={numericOnly || decimal ? 'numeric' : rest.keyboardType}
         value={value}
         textContentType={textContentType}
         secureTextEntry={passewordVisible}

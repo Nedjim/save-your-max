@@ -1,7 +1,7 @@
-import { deviceLanguage } from '@/src/i18n';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { deviceLanguage } from '@/src/i18n';
 import { DatePickerProps } from '.';
 
 const IOSDatePicker = (props: DatePickerProps) => {
@@ -19,7 +19,7 @@ const IOSDatePicker = (props: DatePickerProps) => {
         mode="date"
         is24Hour={true}
         themeVariant="dark"
-        onChange={(_, newDate) => {
+        onValueChange={(_, newDate) => {
           if (newDate) {
             setSelectedDate(newDate);
             onChange(newDate);

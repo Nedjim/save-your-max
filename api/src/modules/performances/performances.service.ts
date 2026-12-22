@@ -47,6 +47,7 @@ export class PerformancesService {
       data: {
         exerciseId,
         date: dto.date,
+        restBetweenSets: dto.restBetweenSets,
         sets: {
           create: dto.sets,
         },
@@ -130,6 +131,9 @@ export class PerformancesService {
         where: { id: performanceId },
         data: {
           ...(dto.date !== undefined && { date: dto.date }),
+          ...(dto.restBetweenSets !== undefined && {
+            restBetweenSets: dto.restBetweenSets,
+          }),
         },
         include: {
           sets: true,

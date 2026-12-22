@@ -35,15 +35,13 @@ const styles = StyleSheet.create({
   setActions: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 12,
+    justifyContent: 'space-around',
     padding: 12,
     borderWidth: 1,
     borderColor: '#263746',
     borderRadius: 16,
     backgroundColor: '#111D2A',
   },
-
   separator: {
     width: 1,
     height: 28,

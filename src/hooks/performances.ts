@@ -64,6 +64,9 @@ export function useUpdatePerformance(
       await queryClient.invalidateQueries({
         queryKey: ['exercises', 'performances', exerciseId],
       });
+      await queryClient.invalidateQueries({
+        queryKey: ['exercises', 'performances', exerciseId, performanceId],
+      });
     },
   });
 }
