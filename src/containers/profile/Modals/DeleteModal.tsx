@@ -39,15 +39,14 @@ function DeleteProfileModal(props: DeleteProfileModalProps) {
       <ModalContent
         onClose={closeModal}
         onSubmit={handleDelete}
-        submitButtonLabel={t('actions.yes')}
-        title={t('actions.delete')}
+        submitButtonLabel={t('actions.delete')}
+        title={t('profile.delete_title')}
         isPending={isPending}
+        type="error"
       >
         <View style={styles.main}>
-          <Text style={styles.text}>
-            {t('auth.delete_account_description')}
-          </Text>
-          <Text style={styles.text}>{t('modal.confirm_message')}</Text>
+          <Text style={styles.text}>{t('profile.delete_message')}</Text>
+          <Text style={styles.text}>{t('modal.delete_warning')}</Text>
         </View>
       </ModalContent>
     </Modal>

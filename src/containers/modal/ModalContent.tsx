@@ -6,6 +6,7 @@ import { Button } from 'react-native-paper';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import {
   DARK_GREY,
+  ERROR,
   MODAL_OPACITY,
   TURQUOISE,
   WHITE,
@@ -13,6 +14,7 @@ import {
 
 type ModalContentProps = {
   children: ReactNode;
+  type?: 'error' | 'default';
   title?: string;
   onClose: () => void;
   submitButtonLabel?: string;
@@ -29,6 +31,7 @@ const ModalContent = (props: ModalContentProps) => {
     onSubmit,
     submitButtonLabel = t('actions.ok'),
     isPending = false,
+    type = 'default',
   } = props;
 
   return (
@@ -49,8 +52,17 @@ const ModalContent = (props: ModalContentProps) => {
           <View style={styles.modalFooter}>
             <Button
               mode="contained"
+              onPress={onClose}
+              style={{ backgroundColor: DARK_GREY }}
+              labelStyle={{ color: WHITE }}
+              uppercase={false}
+            >
+              {t('actions.cancel')}
+            </Button>
+            <Button
+              mode="contained"
               onPress={onSubmit}
-              style={{ backgroundColor: TURQUOISE }}
+              style={{ backgroundColor: type === 'error' ? ERROR : TURQUOISE }}
               labelStyle={{ color: WHITE }}
               uppercase={false}
               loading={isPending}
@@ -94,7 +106,8 @@ const styles = StyleSheet.create({
     color: WHITE,
     textAlign: 'center',
     fontSize: 16,
-    paddingBottom: 16,
+    padding: 16,
+    fontWeight: 'bold',
   },
   main: {
     borderColor: '#2F3945',

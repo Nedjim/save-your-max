@@ -38,13 +38,14 @@ function DeletePerformanceModal(props: DeletePerformanceModalProps) {
       <ModalContent
         onClose={closeModal}
         onSubmit={handleDelete}
-        submitButtonLabel={t('actions.yes')}
-        title={t('actions.delete')}
+        submitButtonLabel={t('actions.delete')}
+        title={t('performances.delete_title')}
         isPending={isPending}
+        type="error"
       >
         <View style={styles.main}>
-          <Text style={styles.text}>{t('performance.delete_message')}</Text>
-          <Text style={styles.text}>{t('modal.confirm_message')}</Text>
+          <Text style={styles.text}>{t('performances.delete_message')}</Text>
+          <Text style={styles.text}>{t('modal.delete_warning')}</Text>
         </View>
       </ModalContent>
     </Modal>
