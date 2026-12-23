@@ -15,6 +15,13 @@ import DurationController from './DurationController';
 import InputController from './InputController';
 import RestController from './RestController';
 
+const DEFAULT_SET: EditPerformanceFormValues['sets'][number] = {
+  weight: '',
+  reps: '',
+  duration: '',
+  distance: '',
+};
+
 type ControllersProps = {
   control: Control<EditPerformanceFormValues, unknown, EditPerformanceFormData>;
   metrics: readonly PerformanceFieldsValue[];
@@ -31,7 +38,7 @@ function Controllers(props: ControllersProps) {
   });
 
   const handleAddSet = () => {
-    append({ ...defaultSet });
+    append({ ...DEFAULT_SET });
 
     const nextSet = fields.length + 1;
     setActiveSet(nextSet);
@@ -47,7 +54,6 @@ function Controllers(props: ControllersProps) {
     const setIndex = activeSet - 1;
 
     remove(setIndex);
-
     setActiveSet(Math.min(activeSet, fields.length - 1));
   };
 
@@ -56,7 +62,6 @@ function Controllers(props: ControllersProps) {
     name: `sets.${activeSet - 1}`,
   });
 
-  const defaultSet = Object.fromEntries(metrics.map((metric) => [metric, '']));
   const isAddSetDisabled = !hasSetMeasurements(currentSet);
   const isDeleteDisabled = fields.length === 1;
   const setIndex = activeSet - 1;

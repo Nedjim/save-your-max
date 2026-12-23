@@ -6,40 +6,36 @@ import ModalContent from '@/src/containers/modal/ModalContent';
 import { useDeletePerformance } from '@/src/hooks/performances';
 
 type DeletePerformanceModalProps = {
-  id: string;
-  refetch: () => void;
+  exerciseId: string;
+  performanceId: string;
   closeModal: () => void;
+  onDeleted: () => void;
 };
 
 function DeletePerformanceModal(props: DeletePerformanceModalProps) {
-  const { id, refetch, closeModal } = props;
+  const { exerciseId, performanceId, closeModal, onDeleted } = props;
+
   const { mutateAsync: deletePerformanceMutation, isPending } =
-    useDeletePerformance();
+    useDeletePerformance(exerciseId, performanceId);
+
   const { t } = useTranslation();
 
   const handleDelete = async () => {
     try {
-      await deletePerformanceMutation(id);
-      refetch();
-      closeModal();
+      await deletePerformanceMutation();
+      onDeleted();
     } catch {
       toast.error(t('errors.default'));
     }
   };
 
   return (
-    <Modal
-      animationType="slide"
-      transparent={true}
-      onRequestClose={() => {
-        closeModal();
-      }}
-    >
+    <Modal animationType="slide" transparent onRequestClose={closeModal}>
       <ModalContent
         onClose={closeModal}
         onSubmit={handleDelete}
         submitButtonLabel={t('actions.delete')}
-        title={t('performances.delete_title')}
+        title={t('performances.delete_modale_title')}
         isPending={isPending}
         type="error"
       >

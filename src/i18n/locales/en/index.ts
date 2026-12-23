@@ -94,7 +94,8 @@ export const en = {
     create_success: 'Nice! Your performance is added.',
     rest_between_sets_label: 'Rest time between sets (seconds)',
     rest_between_sets_placeholder: 'e.g. 90 sec',
-    delete_title: 'Delete performance?',
+    delete_title: 'Delete performance',
+    delete_modale_title: 'Delete performance ?',
     delete_message:
       'This will permanently delete this performance and all its associated sets.',
     empty_state_description:
@@ -115,6 +116,8 @@ export const en = {
     not_found: 'This performance could not be found or no longer exists.',
     exercise_load_error: 'Unable to load this exercise.',
     exercise_not_found: 'This exercise could not be found or no longer exists.',
+    card_rest_field_one: 'Rest: {{count}} seconde',
+    card_rest_field_other: 'Rest: {{count}} secondes',
   },
   exercises: {
     navigation_title: 'Exercises',

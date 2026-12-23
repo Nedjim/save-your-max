@@ -6,10 +6,13 @@ type DeleteButtonProps = {
   label: string;
   onPress: () => void;
   disabled?: boolean;
+  type?: 'ghost' | 'default';
 };
 
 const DeleteButton = (props: DeleteButtonProps) => {
-  const { label, onPress, disabled } = props;
+  const { label, onPress, disabled, type = 'default' } = props;
+
+  const isDisabledColor = disabled || type === 'ghost';
 
   return (
     <Pressable
@@ -21,9 +24,11 @@ const DeleteButton = (props: DeleteButtonProps) => {
       <Ionicons
         name="trash-outline"
         size={18}
-        color={disabled ? DARK_GREY : ERROR}
+        color={isDisabledColor ? DARK_GREY : ERROR}
       />
-      <Text style={{ color: disabled ? DARK_GREY : ERROR }}>{label}</Text>
+      <Text style={{ color: isDisabledColor ? DARK_GREY : ERROR }}>
+        {label}
+      </Text>
     </Pressable>
   );
 };

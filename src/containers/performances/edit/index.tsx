@@ -1,10 +1,13 @@
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 import { Button } from 'react-native-paper';
 import { toast } from 'sonner-native';
 import FormErrors from '../../../components/Form/Errors';
+import DeletePerformanceModal from '../modals/DeleteModal';
+import DeleteButton from '@/src/components/Buttons/DeleteButton';
 import { DARK_GREY, TURQUOISE, WHITE } from '@/src/constants/colors';
 import { useUpdatePerformance } from '@/src/hooks/performances';
 import { editPerformanceSchema } from '@/src/schemas/performances/edit.schema';
@@ -37,6 +40,7 @@ function EditPerformance(props: EditPerformanceProps) {
 
   const router = useRouter();
   const { t } = useTranslation();
+  const [deletePerformance, setDeletePerformance] = useState(false);
 
   const { mutateAsync: updatePerformanceMutation } = useUpdatePerformance(
     exerciseId,
@@ -49,12 +53,15 @@ function EditPerformance(props: EditPerformanceProps) {
     getPerformanceFields(metric),
   );
 
+  const defaultSets = sets.map((set) => ({
+    weight: set.weight?.toString() ?? '',
+    reps: set.reps?.toString() ?? '',
+    duration: set.duration?.toString() ?? '',
+    distance: set.distance?.toString() ?? '',
+  }));
+
   const defaultValues: EditPerformanceFormValues = {
-    sets: sets.map((set) =>
-      Object.fromEntries(
-        metrics.map((metric) => [metric, set[metric]?.toString() ?? '']),
-      ),
-    ),
+    sets: defaultSets,
     restBetweenSets: restBetweenSets?.toString() ?? '',
     date,
   };
@@ -95,10 +102,14 @@ function EditPerformance(props: EditPerformanceProps) {
   };
 
   return (
-    <View style={styles.editPerformance}>
+    <ScrollView
+      style={styles.scrollView}
+      contentContainerStyle={styles.editPerformance}
+      showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
+    >
       <Controllers control={control} metrics={metrics} />
       <FormErrors control={control} />
-
       <Button
         accessibilityLabel={t('actions.update')}
         onPress={() => handleSubmit(onSubmit)()}
@@ -111,11 +122,30 @@ function EditPerformance(props: EditPerformanceProps) {
       >
         {t('actions.update')}
       </Button>
-    </View>
+      <DeleteButton
+        label={t('performances.delete_title')}
+        onPress={() => setDeletePerformance(true)}
+        type="ghost"
+      />
+      {deletePerformance && (
+        <DeletePerformanceModal
+          performanceId={performanceId}
+          exerciseId={exerciseId}
+          closeModal={() => setDeletePerformance(false)}
+          onDeleted={() => {
+            setDeletePerformance(false);
+            router.back();
+          }}
+        />
+      )}
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
+  scrollView: {
+    flex: 1,
+  },
   editPerformance: {
     display: 'flex',
     gap: 24,

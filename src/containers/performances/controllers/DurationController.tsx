@@ -41,7 +41,7 @@ const DurationController = (props: DurationControllerProps) => {
           return (
             <DurationPicker
               value={Number(value)}
-              onValueChange={onChange}
+              onValueChange={(duration) => onChange(String(duration))}
               showHours
               showSeconds
               display="wheel"

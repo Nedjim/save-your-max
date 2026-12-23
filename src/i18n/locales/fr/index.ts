@@ -97,7 +97,8 @@ export const fr = {
     create_success: 'Parfait! Votre performance a été ajouté.',
     rest_between_sets_label: 'Temps de récupération (secondes)',
     rest_between_sets_placeholder: 'Ex: 90 s',
-    delete_title: 'Supprimer la performance ?',
+    delete_title: 'Supprimer la performance',
+    delete_modale_title: 'Supprimer la performance ?',
     delete_message:
       'Cette action supprimera définitivement cette performance et toutes ses séries associées.',
     empty_state_description:
@@ -118,6 +119,10 @@ export const fr = {
     not_found: "Cette performance est introuvable ou n'existe plus.",
     exercise_load_error: 'Impossible de charger cet exercice.',
     exercise_not_found: "Cet exercice est introuvable ou n'existe plus.",
+    card_sets_field_one: '{{count}} serie',
+    card_sets_field_other: '{{count}} series',
+    card_rest_field_one: 'Repos: {{count}} seconde',
+    card_rest_field_other: 'Repos: {{count}} secondes',
   },
   exercises: {
     navigation_title: 'Exercices',

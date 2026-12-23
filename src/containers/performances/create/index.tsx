@@ -39,12 +39,10 @@ function CreatePerformance(props: CreatePerformanceProps) {
     .map((metric) => getPerformanceFields(metric))
     .flat();
 
-  const defaultMetrics = Object.fromEntries(
-    metrics.map((metric) => [metric, '']),
-  );
+  const defaultSets = Object.fromEntries(metrics.map((metric) => [metric, '']));
 
   const defaultValues = {
-    sets: [{ ...defaultMetrics }],
+    sets: [{ ...defaultSets }],
     date: today.toISOString(),
     restBetweenSets: '',
   };
