@@ -1,10 +1,10 @@
 import { useLocalSearchParams } from 'expo-router';
-import PerformanceList from './list';
+import ActionsBar from './list/ActionsBar';
+import EmptyState from './states/PerformancesEmptyState';
 import Error from '@/src/components/Error';
 import Loader from '@/src/components/Loader';
 import { usePerformances } from '@/src/hooks/performances';
-import ActionsBar from './list/ActionsBar';
-import EmptyState from './states/PerformancesEmptyState';
+import PerformanceList from './list';
 
 function Performances() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -14,7 +14,6 @@ function Performances() {
     isLoading,
     isError,
     error,
-    refetch,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
@@ -44,11 +43,7 @@ function Performances() {
   ) : (
     <>
       {/* <PersonalRecord performances={performances} /> */}
-      <PerformanceList
-        performances={performances}
-        refetch={refetch}
-        total={total}
-      />
+      <PerformanceList performances={performances} total={total} />
       <ActionsBar
         loadMore={() => fetchNextPage()}
         isLoadMoreDisabled={isFetchingNextPage}

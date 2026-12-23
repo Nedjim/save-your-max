@@ -20,6 +20,7 @@ export function useExercise(id: string) {
   const query = useQuery({
     queryKey: ['exercise', id],
     queryFn: () => getExercise(id),
+    enabled: !!id,
   });
 
   return query;

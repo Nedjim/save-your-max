@@ -1,7 +1,9 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { WHITE } from '@/src/constants/colors';
+import { GREY } from '@/src/constants/colors';
 import { Performance } from '@/src/types';
 import DateField from './DateField';
+import RestField from './RestField';
+import SetsField from './SetsField';
 
 type FieldsProps = {
   performance: Performance;
@@ -9,12 +11,20 @@ type FieldsProps = {
 
 export default function Fields(props: FieldsProps) {
   const { performance } = props;
-  const { date } = performance;
+  const { date, sets, restBetweenSets } = performance;
 
   return (
     <View style={styles.fields}>
       <DateField date={date} />
-      <Text style={styles.text}>{performance.sets.length} sets</Text>
+      <View style={styles.setsDetails}>
+        <SetsField value={sets.length} />
+        {restBetweenSets && (
+          <>
+            <Text style={styles.separator}>-</Text>
+            <RestField value={restBetweenSets} />
+          </>
+        )}
+      </View>
     </View>
   );
 }
@@ -24,7 +34,13 @@ const styles = StyleSheet.create({
     display: 'flex',
     gap: 12,
   },
-  text: {
-    color: WHITE,
+  setsDetails: {
+    display: 'flex',
+    flexDirection: 'row',
+    gap: 8,
+  },
+  separator: {
+    color: GREY,
+    marginHorizontal: 8,
   },
 });

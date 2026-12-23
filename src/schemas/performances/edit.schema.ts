@@ -61,7 +61,7 @@ const nonNegativeDecimal = (field: string) =>
 const performanceSetSchema = z.object({
   weight: nonNegativeDecimal('Weight').optional(),
   reps: nonNegativeNumber('Reps').optional(),
-  duration: z.number().int().nonnegative().optional(),
+  duration: nonNegativeNumber('Duration').optional(),
   distance: nonNegativeDecimal('Distance').optional(),
 });
 

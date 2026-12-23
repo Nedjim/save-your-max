@@ -71,8 +71,23 @@ export function useUpdatePerformance(
   });
 }
 
-export function useDeletePerformance() {
+export function useDeletePerformance(
+  exerciseId: string,
+  performanceId: string,
+) {
+  const queryClient = useQueryClient();
+
   return useMutation({
-    mutationFn: (performanceId: string) => deletePerformance(performanceId),
+    mutationFn: () => deletePerformance(performanceId),
+    onSuccess: async () => {
+      queryClient.removeQueries({
+        queryKey: ['exercises', 'performances', exerciseId, performanceId],
+        exact: true,
+      });
+
+      await queryClient.invalidateQueries({
+        queryKey: ['exercises', 'performances', exerciseId],
+      });
+    },
   });
 }

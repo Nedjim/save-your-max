@@ -1,31 +1,21 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
-import DeletePerformanceModal from '../modals/DeleteModal';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { DEFAULT_TEXT_COLOR, TURQUOISE, WHITE } from '@/src/constants/colors';
 import { Performance } from '@/src/types';
 import PerformanceCard from '../card';
 
 type PerformanceListProps = {
   performances: Performance[];
-  refetch: () => void;
   total: number;
 };
 
 const PerformanceList = (props: PerformanceListProps) => {
-  const { performances, refetch, total } = props;
+  const { performances, total } = props;
   const { id: exerciceId } = useLocalSearchParams<{ id: string }>();
-
+  const router = useRouter();
   const { t } = useTranslation();
-  const [deletePerformanceId, setDeletePerformanceId] = useState<string | null>(
-    null,
-  );
-
-  const onDelete = (id: string) => {
-    setDeletePerformanceId(id);
-  };
 
   return (
     <View style={styles.performanceContent}>
@@ -48,25 +38,20 @@ const PerformanceList = (props: PerformanceListProps) => {
         style={styles.performanceList}
         renderItem={({ item }) => {
           return (
-            <PerformanceCard
-              exerciceId={exerciceId}
-              performance={item}
-              onDelete={onDelete}
-            />
+            <Pressable
+              onPress={() =>
+                router.push({
+                  pathname: '/exercises/[id]/performances/[performanceId]/edit',
+                  params: { id: exerciceId, performanceId: item.id },
+                })
+              }
+            >
+              <PerformanceCard performance={item} />
+            </Pressable>
           );
         }}
         keyExtractor={(performance) => performance.id}
       />
-
-      {deletePerformanceId && (
-        <DeletePerformanceModal
-          id={deletePerformanceId}
-          refetch={refetch}
-          closeModal={() => {
-            setDeletePerformanceId(null);
-          }}
-        />
-      )}
     </View>
   );
 };

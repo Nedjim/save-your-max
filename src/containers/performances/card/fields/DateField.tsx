@@ -1,6 +1,7 @@
+import { Ionicons } from '@expo/vector-icons';
 import dayjs from 'dayjs';
-import { StyleSheet, Text } from 'react-native';
-import { GREY } from '@/src/constants/colors';
+import { StyleSheet, Text, View } from 'react-native';
+import { GREY, WHITE } from '@/src/constants/colors';
 import { DATE_FORMAT } from '@/src/utils/date';
 
 type DateFieldProps = {
@@ -12,12 +13,24 @@ const DateField = (props: DateFieldProps) => {
 
   const formattedDate = dayjs(date).format(DATE_FORMAT);
 
-  return <Text style={styles.text}>{formattedDate}</Text>;
+  return (
+    <View style={styles.date}>
+      <Ionicons name="calendar-outline" size={16} color={WHITE} />
+      <Text style={styles.text}>{formattedDate}</Text>
+    </View>
+  );
 };
 
 const styles = StyleSheet.create({
+  date: {
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
   text: {
     color: GREY,
+    fontSize: 16,
   },
 });
 
