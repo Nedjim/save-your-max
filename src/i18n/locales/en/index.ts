@@ -141,6 +141,7 @@ export const en = {
   },
   exercises: {
     navigation_title: 'Exercises',
+    add_new: 'Add exercise',
     create_page_title: 'Create Exercise',
     create_title_label: 'Name',
     create_title_placeholder: 'Squat, bench press...',
@@ -155,5 +156,16 @@ export const en = {
     empty_state_description:
       'You don’t have any exercises yet. Create your first one to get started.',
     empty_state_button: 'Add your first exercise',
+    search_placeholder: 'Search for an exercise...',
+    search_clear: 'Clear search',
+    filters_metrics_all: 'All',
+    count_one: '{{count}} exercise',
+    count_other: '{{count}} exercises',
+    filters_sort_label: 'Sort exercises',
+    filters_sort_hint: 'Opens sorting options',
+    filters_sort_nameAsc: 'Name (A-Z)',
+    filters_sort_nameDesc: 'Name (Z-A)',
+    filters_sort_dateDesc: 'Newest first',
+    filters_sort_dateAsc: 'Oldest first',
   },
 } as const;

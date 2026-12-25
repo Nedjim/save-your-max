@@ -22,7 +22,8 @@ export default function ExercisesLayout() {
       <Stack.Screen
         name="index"
         options={{
-          headerTitle: '',
+          ...CHILD_SCREEN_OPTIONS,
+          title: t('exercises.navigation_title'),
         }}
       />
 
