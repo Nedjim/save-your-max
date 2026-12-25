@@ -50,7 +50,6 @@ function FormErrors<
 
   if (!displayedErrors.length) return null;
 
-  console.log({ errors });
   return (
     <Animated.View entering={FadeIn} exiting={FadeOut} style={styles.formError}>
       {displayedErrors.map((error) => {

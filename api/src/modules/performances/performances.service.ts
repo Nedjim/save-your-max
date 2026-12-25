@@ -242,6 +242,7 @@ export class PerformancesService {
         exercise: {
           select: {
             prCalculations: true,
+            title: true,
           },
         },
       },

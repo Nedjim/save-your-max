@@ -17,3 +17,9 @@ export const ERROR = '#FF6B6B';
 export const BACKGROUND = '#001117';
 
 export const DEFAULT_TEXT_COLOR = '#86a7a7';
+
+export const CARD = DEFAULT_CONTAINER_BACKGROUND;
+export const CARD_SECONDARY = '#254650';
+export const ACCENT = '#20C5B5';
+export const MUTED = '#AABBC1';
+export const BORDER = '#294953';

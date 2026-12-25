@@ -1,7 +1,7 @@
 import { Stack } from 'expo-router';
 import { DEFAULT_SCREEN_OPTIONS } from '@/src/constants/screen';
 
-export default function PerformanceLayout() {
+export default function PerformancesLayout() {
   return (
     <Stack
       screenOptions={{
@@ -9,6 +9,9 @@ export default function PerformanceLayout() {
         animation: 'none',
         headerShown: false,
       }}
-    ></Stack>
+    >
+      <Stack.Screen name="create" />
+      <Stack.Screen name="[performanceId]" />
+    </Stack>
   );
 }

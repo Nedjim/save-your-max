@@ -1,14 +1,12 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet } from 'react-native';
-import { Button } from 'react-native-paper';
 import { toast } from 'sonner-native';
 import FormErrors from '../../../components/Form/Errors';
-import DeletePerformanceModal from '../modals/DeleteModal';
-import DeleteButton from '@/src/components/Buttons/DeleteButton';
-import { DARK_GREY, TURQUOISE, WHITE } from '@/src/constants/colors';
+import DeletePerformanceButton from './Actions/DeleteButton';
+import EditPerformanceButton from './Actions/EditButton';
+import { TURQUOISE } from '@/src/constants/colors';
 import { useUpdatePerformance } from '@/src/hooks/performances';
 import { editPerformanceSchema } from '@/src/schemas/performances/edit.schema';
 import {
@@ -40,7 +38,6 @@ function EditPerformance(props: EditPerformanceProps) {
 
   const router = useRouter();
   const { t } = useTranslation();
-  const [deletePerformance, setDeletePerformance] = useState(false);
 
   const { mutateAsync: updatePerformanceMutation } = useUpdatePerformance(
     exerciseId,
@@ -110,34 +107,12 @@ function EditPerformance(props: EditPerformanceProps) {
     >
       <Controllers control={control} metrics={metrics} />
       <FormErrors control={control} />
-      <Button
-        accessibilityLabel={t('actions.update')}
-        onPress={() => handleSubmit(onSubmit)()}
-        style={{
-          backgroundColor: isSubmitDisabled ? DARK_GREY : TURQUOISE,
-        }}
-        labelStyle={{ color: WHITE }}
-        disabled={isSubmitDisabled}
+      <EditPerformanceButton
+        onEdit={() => handleSubmit(onSubmit)()}
         loading={isSubmitting}
-      >
-        {t('actions.update')}
-      </Button>
-      <DeleteButton
-        label={t('performances.delete_title')}
-        onPress={() => setDeletePerformance(true)}
-        type="ghost"
+        editDisabled={isSubmitDisabled}
       />
-      {deletePerformance && (
-        <DeletePerformanceModal
-          performanceId={performanceId}
-          exerciseId={exerciseId}
-          closeModal={() => setDeletePerformance(false)}
-          onDeleted={() => {
-            setDeletePerformance(false);
-            router.back();
-          }}
-        />
-      )}
+      <DeletePerformanceButton />
     </ScrollView>
   );
 }
