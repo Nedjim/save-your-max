@@ -23,3 +23,4 @@ export const CARD_SECONDARY = '#254650';
 export const ACCENT = '#20C5B5';
 export const MUTED = '#AABBC1';
 export const BORDER = '#294953';
+export const CONNECTOR = '#526174';

@@ -86,7 +86,7 @@ export const fr = {
       'Cette action supprimera définitivement votre profil ainsi que toutes les données qui lui sont associées.',
   },
   metrics: {
-    weight: 'Poids',
+    charge: 'Charge',
     reps: 'Reps',
     duration: 'Durée',
     distance: 'Distance',
@@ -146,6 +146,7 @@ export const fr = {
   },
   exercises: {
     navigation_title: 'Exercices',
+    add_new: 'Ajouter un exercice',
     create_page_title: 'Créer un exercice',
     create_title_label: "Nom de l'exercice",
     create_title_placeholder: 'Ex: Squat, développé couché...',
@@ -160,5 +161,16 @@ export const fr = {
     empty_state_description:
       'Aucun exercice pour le moment. Créez le premier pour commencer.',
     empty_state_button: 'Ajouter votre premier exercice',
+    search_placeholder: 'Rechercher un exercice...',
+    search_clear: 'Effacer la recherche',
+    filters_metrics_all: 'Tout',
+    count_one: '{{count}} exercice',
+    count_other: '{{count}} exercices',
+    filters_sort_label: 'Trier les exercices',
+    filters_sort_hint: 'Ouvre les options de tri',
+    filters_sort_nameAsc: 'Nom (A-Z)',
+    filters_sort_nameDesc: 'Nom (Z-A)',
+    filters_sort_dateDesc: 'Plus récents',
+    filters_sort_dateAsc: 'Plus anciens',
   },
 } as const;
