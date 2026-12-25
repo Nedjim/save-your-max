@@ -1,26 +1,71 @@
-import { Stack, useSegments } from 'expo-router';
+import dayjs from 'dayjs';
+import { router, Stack, useLocalSearchParams, useSegments } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import {
-  CHILD_SCREEN_OPTIONS,
-  DEFAULT_SCREEN_OPTIONS,
-} from '@/src/constants/screen';
+import { Link } from '@/src/components/Navigation/Breadcrumb';
+import TopNavigation from '@/src/components/Navigation/TopNavigation';
+import { DEFAULT_SCREEN_OPTIONS } from '@/src/constants/screen';
+import { useExercise } from '@/src/hooks/exercises';
+import { usePerformance } from '@/src/hooks/performances';
+import { DATE_FORMAT } from '@/src/utils/date';
 
-export default function PerformancesLayout() {
+export default function ExerciseLayout() {
   const { t } = useTranslation();
-
   const segments = useSegments();
 
-  const isEditPerformance = segments.some((s) => s === 'edit');
-  const isCreatePerformance = segments.some((s) => s === 'create');
+  const { id, performanceId } = useLocalSearchParams<{
+    id: string;
+    performanceId: string;
+  }>();
 
-  let title = '';
+  const { data: exercise } = useExercise(id);
+  const { data: performance } = usePerformance(id, performanceId);
 
-  if (isEditPerformance) {
-    title = t('performances.edit_page_title');
+  const isCreate = segments.some((segment) => segment === 'create');
+  const isEdit = segments.some((segment) => segment === 'edit');
+
+  const exerciseTitle = exercise?.title ?? '';
+
+  let title = exerciseTitle;
+
+  const links: Link[] = [
+    {
+      label: t('exercises.navigation_title'),
+      onPress: () => router.dismissTo('/exercises'),
+    },
+    {
+      label: exerciseTitle,
+    },
+  ];
+
+  if (isEdit) {
+    title = t('performances.route_edit_title');
   }
 
-  if (isCreatePerformance) {
-    title = t('performances.create_page_title');
+  if (isCreate) {
+    title = t('performances.route_add_new_title');
+  }
+
+  if (performanceId) {
+    links[1] = {
+      label: exerciseTitle,
+      onPress: () =>
+        router.dismissTo({
+          pathname: '/exercises/[id]',
+          params: { id },
+        }),
+    };
+
+    if (performance?.date) {
+      title = dayjs(performance.date).format(DATE_FORMAT);
+    }
+
+    if (isEdit) {
+      title = t('performances.route_edit_title');
+    }
+
+    links.push({
+      label: title,
+    });
   }
 
   return (
@@ -28,23 +73,18 @@ export default function PerformancesLayout() {
       screenOptions={{
         ...DEFAULT_SCREEN_OPTIONS,
         animation: 'none',
+        header: ({ navigation }) => (
+          <TopNavigation
+            title={title}
+            showBack={navigation.canGoBack()}
+            onBack={() => navigation.goBack()}
+            links={links}
+          />
+        ),
       }}
     >
-      <Stack.Screen
-        name="index"
-        options={{
-          ...CHILD_SCREEN_OPTIONS,
-          headerTitle: '',
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="performances"
-        options={{
-          ...CHILD_SCREEN_OPTIONS,
-          title,
-        }}
-      />
+      <Stack.Screen name="index" />
+      <Stack.Screen name="performance" />
     </Stack>
   );
 }

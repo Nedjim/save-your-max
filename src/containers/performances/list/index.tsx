@@ -41,7 +41,7 @@ const PerformanceList = (props: PerformanceListProps) => {
             <Pressable
               onPress={() =>
                 router.push({
-                  pathname: '/exercises/[id]/performances/[performanceId]/edit',
+                  pathname: '/exercises/[id]/performances/[performanceId]',
                   params: { id: exerciceId, performanceId: item.id },
                 })
               }
