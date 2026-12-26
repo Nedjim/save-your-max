@@ -8,7 +8,12 @@ import {
   View,
 } from 'react-native';
 import Animated, { FadeOut, ZoomIn } from 'react-native-reanimated';
-import { TURQUOISE, WHITE } from '@/src/constants/colors';
+import {
+  ACCENT_TURQUOISE,
+  TEXT_TERTIARY,
+  TURQUOISE,
+  WHITE,
+} from '@/src/constants/colors';
 import Connector from './Connector';
 
 const DUMPING = 14;
@@ -90,13 +95,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   activeStep: {
-    backgroundColor: '#12AFA0',
+    backgroundColor: ACCENT_TURQUOISE,
   },
   completedStep: {
     backgroundColor: 'transparent',
   },
   stepText: {
-    color: '#AAB5C4',
+    color: TEXT_TERTIARY,
     fontSize: 14,
     fontWeight: '600',
   },

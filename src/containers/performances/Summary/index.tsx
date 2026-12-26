@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { BORDER, CARD } from '@/src/constants/colors';
+import { BORDER, BORDER_SUBTLE, CARD, ICE_WHITE } from '@/src/constants/colors';
 import { GetPerformancesResponse, Performance } from '@/src/types';
 import ExerciseIcon from './ExerciseIcon';
 import MetricTag from './MetricTag';
@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
   exerciseTitle: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#F1F7FA',
+    color: ICE_WHITE,
   },
   metrics: {
     flexDirection: 'row',
@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
   },
   separator: {
     height: 1,
-    backgroundColor: '#203943',
+    backgroundColor: BORDER_SUBTLE,
     marginVertical: 16,
   },
 });

@@ -3,18 +3,11 @@ import { Control, Controller, FieldPath } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import Label from '@/src/components/Label';
-import { WHITE } from '@/src/constants/colors';
+import { ACCENT_PURPLE, TEXT_DISABLED, WHITE } from '@/src/constants/colors';
 import {
   EditPerformanceFormData,
   EditPerformanceFormValues,
 } from '@/src/types';
-
-const colors = {
-  text: WHITE,
-  textSecondary: '#9CA3AF',
-  primary: '#6366F1',
-  background: '#111827',
-};
 
 type DurationControllerProps = {
   control: Control<EditPerformanceFormValues, unknown, EditPerformanceFormData>;
@@ -59,11 +52,11 @@ const DurationController = (props: DurationControllerProps) => {
                   backgroundColor: 'transparent',
                 },
                 itemText: {
-                  color: colors.textSecondary,
+                  color: TEXT_DISABLED,
                   fontSize: 12,
                 },
                 selectedItemText: {
-                  color: colors.text,
+                  color: WHITE,
                   fontSize: 14,
                   fontWeight: '700',
                 },
@@ -71,11 +64,11 @@ const DurationController = (props: DurationControllerProps) => {
                   opacity: 0.3,
                 },
                 indicator: {
-                  backgroundColor: colors.primary + '12',
+                  backgroundColor: ACCENT_PURPLE + '12',
                   borderRadius: 12,
                 },
                 separator: {
-                  color: colors.textSecondary,
+                  color: TEXT_DISABLED,
                 },
               }}
             />

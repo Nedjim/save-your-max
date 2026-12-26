@@ -1,17 +1,11 @@
 import { formatDate } from 'patine-ui';
 import { StyleSheet, Text, View } from 'react-native';
+import {
+  BORDER_SUBTLE,
+  ICE_WHITE,
+  TEXT_SECONDARY,
+} from '@/src/constants/colors';
 import { Performance } from '@/src/types';
-import { ACCENT } from '@/src/constants/colors';
-
-const COLORS = {
-  background: '#03171C',
-  card: '#14262F',
-  cardBorder: '#203943',
-  primary: ACCENT,
-  primaryBackground: '#123A40',
-  text: '#F1F7FA',
-  secondary: '#91A5AE',
-};
 
 type StatisticProps = {
   total: number;
@@ -61,21 +55,21 @@ const styles = StyleSheet.create({
   statisticDivider: {
     width: 1,
     height: 42,
-    backgroundColor: COLORS.cardBorder,
+    backgroundColor: BORDER_SUBTLE,
     marginHorizontal: 16,
   },
   statisticLabel: {
     fontSize: 12,
-    color: COLORS.secondary,
+    color: TEXT_SECONDARY,
   },
   statisticValue: {
     fontSize: 26,
     fontWeight: '700',
-    color: COLORS.text,
+    color: ICE_WHITE,
   },
   lastDate: {
     fontSize: 17,
     fontWeight: '600',
-    color: COLORS.text,
+    color: ICE_WHITE,
   },
 });

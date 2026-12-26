@@ -1,4 +1,12 @@
 import { Toaster } from 'sonner-native';
+import {
+  DANGER,
+  DANGER_LIGHT,
+  INFO,
+  INFO_LIGHT,
+  SUCCESS,
+  SUCCESS_LIGHT,
+} from '../constants/colors';
 
 const ToasterComponent = () => {
   return (
@@ -7,23 +15,23 @@ const ToasterComponent = () => {
       richColors
       toastOptions={{
         success: {
-          backgroundColor: '#F0FDF4',
-          borderColor: '#22C55E',
-          borderLeftColor: '#22C55E',
+          backgroundColor: SUCCESS_LIGHT,
+          borderColor: SUCCESS,
+          borderLeftColor: SUCCESS,
         },
 
         error: {
-          backgroundColor: '#FEF2F2',
-          borderColor: '#EF4444',
+          backgroundColor: DANGER_LIGHT,
+          borderColor: DANGER,
           borderLeftWidth: 4,
-          borderLeftColor: '#EF4444',
+          borderLeftColor: DANGER,
         },
 
         info: {
-          backgroundColor: '#EFF6FF',
-          borderColor: '#3B82F6',
+          backgroundColor: INFO_LIGHT,
+          borderColor: INFO,
           borderLeftWidth: 4,
-          borderLeftColor: '#3B82F6',
+          borderLeftColor: INFO,
         },
       }}
     />

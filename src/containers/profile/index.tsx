@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import DeleteUserProfileButton from './Buttons/DeleteUserProfileButton';
 import SignOutButton from './Buttons/SignOutButton';
-import { DEFAULT_CONTAINER_BACKGROUND } from '@/src/constants/colors';
+import { CARD } from '@/src/constants/colors';
 import UserProfileHeader from './Header';
 import UserProfileInformations from './Informations.tsx';
 
@@ -20,7 +20,7 @@ const ProfilePage = () => {
 
 const styles = StyleSheet.create({
   profile: {
-    backgroundColor: DEFAULT_CONTAINER_BACKGROUND,
+    backgroundColor: CARD,
     padding: 8,
     borderRadius: 8,
   },

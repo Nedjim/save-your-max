@@ -1,10 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet } from 'react-native';
 import { Chip } from 'react-native-paper';
-import { ACCENT, BORDER, GREY } from '@/src/constants/colors';
+import { ACCENT, BORDER, GREY, SURFACE_DARK } from '@/src/constants/colors';
 import FilterLabel from './Label';
-
-const SURFACE = '#111F28';
 
 type ChipProps = {
   label: string;
@@ -16,8 +14,8 @@ type ChipProps = {
 export default function ChipFilters(props: ChipProps) {
   const { label, selected, onPress, icon } = props;
 
-  const color = selected ? SURFACE : GREY;
-  const iconColor = selected ? SURFACE : ACCENT;
+  const color = selected ? SURFACE_DARK : GREY;
+  const iconColor = selected ? SURFACE_DARK : ACCENT;
 
   return (
     <Chip
@@ -43,7 +41,7 @@ const styles = StyleSheet.create({
   chip: {
     height: 36,
     justifyContent: 'center',
-    backgroundColor: SURFACE,
+    backgroundColor: SURFACE_DARK,
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 20,

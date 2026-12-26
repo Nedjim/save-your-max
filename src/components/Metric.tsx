@@ -1,6 +1,13 @@
 import { AntDesign } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { BLACK, TURQUOISE, WHITE } from '../constants/colors';
+import {
+  BLACK,
+  SURFACE_ALT,
+  SURFACE_DARK_ALT,
+  SURFACE_SLATE,
+  TURQUOISE,
+  WHITE,
+} from '../constants/colors';
 
 type MetricProps = {
   label: string;
@@ -33,8 +40,8 @@ const styles = StyleSheet.create({
     gap: 8,
     borderWidth: 1,
     borderRadius: 14,
-    backgroundColor: '#111C27',
-    borderColor: '#1C2A38',
+    backgroundColor: SURFACE_DARK_ALT,
+    borderColor: SURFACE_ALT,
   },
 
   label: {
@@ -49,7 +56,7 @@ const styles = StyleSheet.create({
     height: 21,
     borderRadius: 11,
     borderWidth: 1.5,
-    borderColor: '#344454',
+    borderColor: SURFACE_SLATE,
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -3,14 +3,13 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import SortMenu from '../../SortMenu';
 import { SortType } from '../../SortMenu/options';
+import { TEXT_MUTED } from '@/src/constants/colors';
 
 type ExercisesToolbarProps = {
   count: number;
   sort: SortType;
   onSortChange: (sort: SortType) => void;
 };
-
-const GREY_COLOR = '#82969D';
 
 export default function ExercisesToolbar(props: ExercisesToolbarProps) {
   const { count, sort, onSortChange } = props;
@@ -52,7 +51,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   count: {
-    color: GREY_COLOR,
+    color: TEXT_MUTED,
     fontSize: 14,
     fontWeight: '600',
   },

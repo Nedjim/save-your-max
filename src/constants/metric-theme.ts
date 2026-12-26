@@ -1,6 +1,17 @@
 import { Ionicons } from '@expo/vector-icons';
 import { PRCalculation } from '@/src/types';
-import { ACCENT } from './colors';
+import {
+  ACCENT,
+  ACCENT_BLUE,
+  ACCENT_ORANGE,
+  ACCENT_VIOLET,
+  SURFACE_ACCENT,
+  SURFACE_ELEVATED,
+  SURFACE_ORANGE,
+  SURFACE_PURPLE,
+  SURFACE_SECONDARY,
+  TEXT_MUTED,
+} from './colors';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -14,42 +25,42 @@ const APPEARANCES = {
   charge: {
     icon: 'barbell-outline',
     color: ACCENT,
-    backgroundColor: '#143B3D',
+    backgroundColor: SURFACE_ACCENT,
   },
   duration: {
     icon: 'timer-outline',
-    color: '#F5B968',
-    backgroundColor: '#3C3025',
+    color: ACCENT_ORANGE,
+    backgroundColor: SURFACE_ORANGE,
   },
   distance: {
     icon: 'navigate-outline',
-    color: '#48B8F4',
-    backgroundColor: '#15364B',
+    color: ACCENT_BLUE,
+    backgroundColor: SURFACE_SECONDARY,
   },
   chargeDuration: {
     icon: 'hourglass-outline',
     color: ACCENT,
-    backgroundColor: '#143B3D',
+    backgroundColor: SURFACE_ACCENT,
   },
   chargeDistance: {
     icon: 'speedometer-outline',
-    color: '#48B8F4',
-    backgroundColor: '#15364B',
+    color: ACCENT_BLUE,
+    backgroundColor: SURFACE_SECONDARY,
   },
   endurance: {
     icon: 'walk-outline',
-    color: '#48B8F4',
-    backgroundColor: '#15364B',
+    color: ACCENT_BLUE,
+    backgroundColor: SURFACE_SECONDARY,
   },
   hybrid: {
     icon: 'pulse-outline',
-    color: '#A78BFA',
-    backgroundColor: '#302749',
+    color: ACCENT_VIOLET,
+    backgroundColor: SURFACE_PURPLE,
   },
   default: {
     icon: 'fitness-outline',
-    color: '#82969D',
-    backgroundColor: '#263943',
+    color: TEXT_MUTED,
+    backgroundColor: SURFACE_ELEVATED,
   },
 } satisfies Record<string, ExerciseAppearance>;
 
@@ -106,18 +117,18 @@ export const METRIC_CONFIG: Record<
     label: 'Charge',
     icon: 'barbell-outline',
     color: ACCENT,
-    backgroundColor: '#143B3D',
+    backgroundColor: SURFACE_ACCENT,
   },
   DURATION: {
     label: 'Durée',
     icon: 'timer-outline',
-    color: '#F5B968',
-    backgroundColor: '#3C3025',
+    color: ACCENT_ORANGE,
+    backgroundColor: SURFACE_ORANGE,
   },
   DISTANCE: {
     label: 'Distance',
     icon: 'navigate-outline',
-    color: '#48B8F4',
-    backgroundColor: '#15364B',
+    color: ACCENT_BLUE,
+    backgroundColor: SURFACE_SECONDARY,
   },
 };

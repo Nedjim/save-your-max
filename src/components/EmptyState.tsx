@@ -1,10 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { Button } from 'react-native-paper';
-import {
-  DEFAULT_CONTAINER_BACKGROUND,
-  TURQUOISE,
-  WHITE,
-} from '../constants/colors';
+import { CARD, TURQUOISE, WHITE } from '../constants/colors';
 
 type EmptyStateType = {
   description: string;
@@ -35,7 +31,7 @@ function EmptyState(props: EmptyStateType) {
 
 const styles = StyleSheet.create({
   emptyState: {
-    backgroundColor: DEFAULT_CONTAINER_BACKGROUND,
+    backgroundColor: CARD,
     padding: 24,
     borderRadius: 4,
     gap: 42,
