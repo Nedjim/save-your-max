@@ -4,7 +4,7 @@ import { ScrollView, StyleSheet } from 'react-native';
 import { PRCalculation } from '@/src/types';
 import ChipFilters from './Chip';
 
-type ExercisesFiltersProps = {
+type MetricsFiltersProps = {
   value: PRCalculation[];
   onChange: (value: PRCalculation[]) => void;
 };
@@ -15,7 +15,7 @@ type MetricFilter = {
   icon: keyof typeof Ionicons.glyphMap;
 };
 
-export default function ExercisesFilters(props: ExercisesFiltersProps) {
+export default function MetricsFilters(props: MetricsFiltersProps) {
   const { value, onChange } = props;
   const { t } = useTranslation();
 

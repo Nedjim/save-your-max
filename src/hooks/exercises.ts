@@ -1,4 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query';
 import { useLocalSearchParams } from 'expo-router';
 import {
   createExercise,
@@ -7,13 +12,22 @@ import {
   getExercises,
 } from '../services/exercises';
 
-export function useExercises() {
-  const query = useQuery({
-    queryKey: ['exercises'],
-    queryFn: getExercises,
-  });
+export const DEFAULT_TAKE = 10;
 
-  return query;
+export function useExercises() {
+  return useInfiniteQuery({
+    queryKey: ['exercises'],
+
+    queryFn: ({ pageParam }) =>
+      getExercises({
+        cursor: pageParam,
+        take: DEFAULT_TAKE,
+      }),
+
+    initialPageParam: undefined as string | undefined,
+
+    getNextPageParam: (lastPage) => lastPage.nextCursor ?? undefined,
+  });
 }
 
 export function useExercise(id: string) {

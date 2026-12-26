@@ -1,7 +1,5 @@
 import { PerformanceFieldsValue, PRCalculation } from '../types';
 
-export const DEFAULT_TAKE = 10;
-
 export const PERFORMANCE_FIELDS: Record<
   PRCalculation,
   readonly PerformanceFieldsValue[]

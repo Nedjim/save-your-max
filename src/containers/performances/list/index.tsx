@@ -12,7 +12,7 @@ type PerformanceListProps = {
   onLoadMore: () => void;
 };
 
-const PerformanceList = (props: PerformanceListProps) => {
+export default function PerformanceList(props: PerformanceListProps) {
   const {
     performances,
     exercise,
@@ -63,7 +63,7 @@ const PerformanceList = (props: PerformanceListProps) => {
       />
     </View>
   );
-};
+}
 
 const styles = StyleSheet.create({
   performanceContent: {
@@ -77,5 +77,3 @@ const styles = StyleSheet.create({
     paddingBottom: 16,
   },
 });
-
-export default PerformanceList;

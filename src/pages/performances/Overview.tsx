@@ -9,10 +9,10 @@ import Error from '@/src/components/Error';
 import Loader from '@/src/components/Loader';
 import Search from '@/src/components/Search';
 import { TURQUOISE } from '@/src/constants/colors';
-import PerformanceList from '@/src/containers/performances/List';
 import PerformancesEmptyState from '@/src/containers/performances/EmptyState';
+import PerformanceList from '@/src/containers/performances/List';
 import PerformanceSummary from '@/src/containers/performances/Summary';
-import PerformancesToolbar from '@/src/containers/performances/Toolbar';
+import SortToolbar from '@/src/containers/SortToolbar';
 import { usePerformances } from '@/src/hooks/performances';
 
 export default function PerformancesOverviewPage() {
@@ -24,7 +24,6 @@ export default function PerformancesOverviewPage() {
     data: performancesData,
     isLoading,
     isError,
-    error,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
@@ -33,13 +32,13 @@ export default function PerformancesOverviewPage() {
   if (isLoading) return <Loader />;
 
   if (isError) {
-    return <Error message={error.message} />;
+    return <Error message={t('performances.load_error')} />;
   }
 
   const firstPage = performancesData?.pages[0];
 
   if (!firstPage) {
-    return <Error message="Impossible de charger les performances." />;
+    return <Error message={t('performances.load_error')} />;
   }
 
   const { exercise, total } = firstPage;
@@ -67,20 +66,18 @@ export default function PerformancesOverviewPage() {
           placeholder={t('performances.search_placeholder')}
           onChange={() => {}}
         />
-        <PerformancesToolbar results={performances.length} total={total} />
-        {exercise && (
-          <PerformanceList
-            performances={performances}
-            exercise={exercise}
-            hasNextPage={!!hasNextPage}
-            isFetchingNextPage={isFetchingNextPage}
-            onLoadMore={() => {
-              if (!isFetchingNextPage && hasNextPage) {
-                fetchNextPage();
-              }
-            }}
-          />
-        )}
+        <SortToolbar results={performances.length} total={total} />
+        <PerformanceList
+          performances={performances}
+          exercise={exercise}
+          hasNextPage={!!hasNextPage}
+          isFetchingNextPage={isFetchingNextPage}
+          onLoadMore={() => {
+            if (!isFetchingNextPage && hasNextPage) {
+              fetchNextPage();
+            }
+          }}
+        />
         <AddMoreButton
           label={t('performances.add_more_button')}
           onPress={() => {
@@ -98,7 +95,7 @@ export default function PerformancesOverviewPage() {
 const styles = StyleSheet.create({
   overview: {
     flex: 1,
-    gap: 24,
+    gap: 16,
   },
   history: {
     display: 'flex',

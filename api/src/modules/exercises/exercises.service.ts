@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateExercisesDto } from './dto/create-exercise.dto';
+import { CursorPaginationDto, DEFAULT_TAKE } from './dto/cursor-paginatin.dto';
 
 @Injectable()
 export class ExercisesService {
@@ -62,10 +63,73 @@ export class ExercisesService {
     return exercise;
   }
 
-  async findAll(profileId: string) {
-    return this.prisma.exercise.findMany({
-      where: { profileId },
-      orderBy: { title: 'asc' },
-    });
+  async findAll(profileId: string, cursorPagination: CursorPaginationDto) {
+    const { cursor, take = DEFAULT_TAKE } = cursorPagination;
+
+    let cursorTitle: string | undefined;
+    let cursorId: string | undefined;
+
+    if (cursor) {
+      const cursorExercise = await this.prisma.exercise.findFirst({
+        where: {
+          id: cursor,
+          profileId,
+        },
+        select: {
+          id: true,
+          title: true,
+        },
+      });
+
+      if (!cursorExercise) {
+        throw new NotFoundException('Cursor not found');
+      }
+
+      cursorTitle = cursorExercise.title;
+      cursorId = cursorExercise.id;
+    }
+
+    const cursorFilter =
+      cursorTitle !== undefined && cursorId !== undefined
+        ? {
+            OR: [
+              {
+                title: {
+                  gt: cursorTitle,
+                },
+              },
+              {
+                title: cursorTitle,
+                id: {
+                  gt: cursorId,
+                },
+              },
+            ],
+          }
+        : {};
+
+    const [results, total] = await Promise.all([
+      this.prisma.exercise.findMany({
+        where: {
+          profileId,
+          ...cursorFilter,
+        },
+        orderBy: [{ title: 'asc' }, { id: 'asc' }],
+        take: take + 1,
+      }),
+      this.prisma.exercise.count({
+        where: { profileId },
+      }),
+    ]);
+
+    const hasMore = results.length > take;
+    const data = hasMore ? results.slice(0, take) : results;
+
+    return {
+      data,
+      total,
+      nextCursor: hasMore ? data.at(-1)?.id : null,
+      hasMore,
+    };
   }
 }

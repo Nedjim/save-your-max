@@ -1,8 +1,14 @@
-import { CreateExercisePayload, Exercise } from '../types';
+import { CreateExercisePayload, CursorPaginationParams, Exercise, GetExercisesResponse } from '../types';
 import { apiFetch } from './supabase';
 
-export async function getExercises() {
-  return await apiFetch<Exercise[]>({ endpoint: 'exercises', method: 'GET' });
+export async function getExercises(
+  params: CursorPaginationParams,
+) {
+  return await apiFetch<GetExercisesResponse>({
+    endpoint: 'exercises',
+    method: 'GET',
+    params,
+  });
 }
 
 export const getExercise = async (id: string) => {
