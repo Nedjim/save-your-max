@@ -2,11 +2,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';
 import { Menu } from 'react-native-paper';
-import { ACCENT } from '@/src/constants/colors';
+import { ACCENT, SURFACE_ALT, TEXT_PRIMARY } from '@/src/constants/colors';
 import SORT_OPTIONS, { SortType } from './options';
 import SortButton from './SortButton';
-
-const TEXT_COLOR = '#F1F5F5';
 
 type SortMenuProps = {
   visible: boolean;
@@ -60,7 +58,7 @@ const styles = StyleSheet.create({
     marginTop: -16,
   },
   menu: {
-    backgroundColor: '#1B2B35',
+    backgroundColor: SURFACE_ALT,
     borderRadius: 12,
     minWidth: 180,
     paddingVertical: 4,
@@ -69,7 +67,7 @@ const styles = StyleSheet.create({
     height: 40,
   },
   menuItemTitle: {
-    color: TEXT_COLOR,
+    color: TEXT_PRIMARY,
     fontSize: 13,
   },
   selectedTitle: {

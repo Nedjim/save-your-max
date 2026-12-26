@@ -1,6 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, TextInput, View } from 'react-native';
-import { ACCENT, CONNECTOR } from '@/src/constants/colors';
+import {
+  ACCENT,
+  CONNECTOR,
+  SURFACE_DARK,
+  TEXT_MUTED,
+  TEXT_PRIMARY,
+} from '@/src/constants/colors';
 import ClearButton from './ClearButton';
 
 type SearchProps = {
@@ -14,13 +20,13 @@ export default function Search(props: SearchProps) {
 
   return (
     <View style={styles.search}>
-      <Ionicons name="search-outline" size={22} color="#82969D" />
+      <Ionicons name="search-outline" size={22} color={TEXT_MUTED} />
 
       <TextInput
         value={value}
         onChangeText={onChange}
         placeholder={placeholder}
-        placeholderTextColor="#82969D"
+        placeholderTextColor={TEXT_MUTED}
         selectionColor={ACCENT}
         style={styles.input}
         autoCapitalize="none"
@@ -42,7 +48,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 12,
     gap: 12,
-    backgroundColor: '#111F28',
+    backgroundColor: SURFACE_DARK,
     borderWidth: 1,
     borderColor: CONNECTOR,
     borderRadius: 24,
@@ -51,7 +57,7 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     padding: 0,
-    color: '#F1F5F5',
+    color: TEXT_PRIMARY,
     fontSize: 14,
   },
 });

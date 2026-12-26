@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
-import { DARK_GREY } from '@/src/constants/colors';
+import { DARK_GREY, TEXT_SECONDARY } from '@/src/constants/colors';
 import { useSupabaseSession } from '@/src/hooks/auth';
 
 function UserProfileHeader() {
@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   email: {
-    color: '#B6C2CF',
+    color: TEXT_SECONDARY,
     textAlign: 'center',
   },
 });

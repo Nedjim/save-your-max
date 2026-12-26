@@ -1,11 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text } from 'react-native';
+import {
+  ACCENT,
+  SURFACE_ALT,
+  TEXT_MUTED,
+  TEXT_PRIMARY,
+} from '@/src/constants/colors';
 import SORT_OPTIONS, { SortType } from './options';
-import { ACCENT } from '@/src/constants/colors';
-
-const GREY_COLOR = '#82969D';
-const TEXT_COLOR = '#F1F5F5';
 
 type SortButtonProps = {
   visible: boolean;
@@ -40,7 +42,7 @@ export default function SortButton(props: SortButtonProps) {
       <Ionicons
         name={visible ? 'chevron-up' : 'chevron-down'}
         size={14}
-        color={GREY_COLOR}
+        color={TEXT_MUTED}
       />
     </Pressable>
   );
@@ -48,10 +50,10 @@ export default function SortButton(props: SortButtonProps) {
 
 const styles = StyleSheet.create({
   sortButtonPressed: {
-    backgroundColor: '#1B2B35',
+    backgroundColor: SURFACE_ALT,
   },
   sortLabel: {
-    color: TEXT_COLOR,
+    color: TEXT_PRIMARY,
     fontSize: 13,
     fontWeight: '500',
   },

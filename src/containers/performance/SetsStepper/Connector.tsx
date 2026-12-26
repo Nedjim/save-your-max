@@ -1,4 +1,4 @@
-import { ACCENT } from '@/src/constants/colors';
+import { ACCENT, CONNECTOR } from '@/src/constants/colors';
 import { StyleSheet, View } from 'react-native';
 
 type ConnectorProps = {
@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
     width: 20,
     height: 2,
     marginHorizontal: 8,
-    backgroundColor: '#526174',
+    backgroundColor: CONNECTOR,
   },
   completedConnector: {
     backgroundColor: ACCENT,

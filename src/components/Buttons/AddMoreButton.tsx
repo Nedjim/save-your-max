@@ -1,6 +1,6 @@
-import { ACCENT } from '@/src/constants/colors';
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text } from 'react-native';
+import { ACCENT, BLACK, SURFACE_DEEP } from '@/src/constants/colors';
 
 type AddMoreButtonProps = {
   label: string;
@@ -17,7 +17,7 @@ export default function AddMoreButton(props: AddMoreButtonProps) {
       onPress={onPress}
       style={({ pressed }) => [styles.button, pressed && styles.pressed]}
     >
-      <Ionicons name="add" size={24} color="#0B141B" />
+      <Ionicons name="add" size={24} color={SURFACE_DEEP} />
       <Text style={styles.label}>{label}</Text>
     </Pressable>
   );
@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     backgroundColor: ACCENT,
     borderRadius: 28,
-    shadowColor: '#000',
+    shadowColor: BLACK,
     shadowOffset: {
       width: 0,
       height: 4,
@@ -47,8 +47,8 @@ const styles = StyleSheet.create({
     transform: [{ scale: 0.97 }],
   },
   label: {
-    color: '#0B141B',
+    color: SURFACE_DEEP,
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: '500',
   },
 });

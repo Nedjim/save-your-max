@@ -5,6 +5,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Button } from 'react-native-paper';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import {
+  BORDER_SLATE,
   DARK_GREY,
   ERROR,
   MODAL_OPACITY,
@@ -110,7 +111,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   main: {
-    borderColor: '#2F3945',
+    borderColor: BORDER_SLATE,
     paddingVertical: 16,
     borderBottomWidth: 1,
     borderTopWidth: 1,

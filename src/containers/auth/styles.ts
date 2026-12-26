@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { WHITE } from '@/src/constants/colors';
+import { GREY_LIGHT, WHITE } from '@/src/constants/colors';
 
 const styles = StyleSheet.create({
   title: {
@@ -8,7 +8,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   description: {
-    color: '#ccc',
+    color: GREY_LIGHT,
     marginVertical: 16,
   },
   fields: {

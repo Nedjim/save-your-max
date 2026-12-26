@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet } from 'react-native';
-import { ACCENT } from '@/src/constants/colors';
+import { ACCENT, CARD_SECONDARY } from '@/src/constants/colors';
 
 export default function EditSetsButton() {
   const { t } = useTranslation();
@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 6,
-    backgroundColor: '#254650',
+    backgroundColor: CARD_SECONDARY,
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -1,7 +1,16 @@
 import { Ionicons } from '@expo/vector-icons';
 import dayjs from 'dayjs';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { ACCENT, DEFAULT_CONTAINER_BACKGROUND } from '@/src/constants/colors';
+import {
+  ACCENT,
+  ACCENT_BLUE,
+  ACCENT_ORANGE,
+  BORDER_SUBTLE,
+  CARD,
+  CONNECTOR,
+  ICE_WHITE,
+  TEXT_SECONDARY,
+} from '@/src/constants/colors';
 import { Performance, PRCalculation } from '@/src/types';
 
 type IconName = keyof typeof Ionicons.glyphMap;
@@ -10,15 +19,6 @@ type PerformanceCardProps = {
   performance: Performance;
   metrics: PRCalculation[];
   onPress: () => void;
-};
-
-const COLORS = {
-  card: '#14262F',
-  border: '#203943',
-  text: '#F1F7FA',
-  secondary: '#91A5AE',
-  primary: ACCENT,
-  chevron: '#526174',
 };
 
 const METRIC_CONFIG: Record<
@@ -36,12 +36,12 @@ const METRIC_CONFIG: Record<
   },
   DURATION: {
     icon: 'timer-outline',
-    color: '#F5B968',
+    color: ACCENT_ORANGE,
     unit: '',
   },
   DISTANCE: {
     icon: 'navigate-outline',
-    color: '#48B8F4',
+    color: ACCENT_BLUE,
     unit: 'm',
   },
 };
@@ -160,7 +160,7 @@ export default function PerformanceCard({
         </View>
       </View>
 
-      <Ionicons name="chevron-forward" size={17} color={COLORS.chevron} />
+      <Ionicons name="chevron-forward" size={17} color={CONNECTOR} />
     </Pressable>
   );
 }
@@ -170,9 +170,9 @@ const styles = StyleSheet.create({
     width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: DEFAULT_CONTAINER_BACKGROUND,
+    backgroundColor: CARD,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: BORDER_SUBTLE,
     borderRadius: 12,
     paddingHorizontal: 12,
     paddingVertical: 10,
@@ -193,21 +193,21 @@ const styles = StyleSheet.create({
     fontSize: 22,
     lineHeight: 25,
     fontWeight: '700',
-    color: COLORS.text,
+    color: ICE_WHITE,
     fontVariant: ['tabular-nums'],
   },
 
   month: {
     fontSize: 11,
     fontWeight: '600',
-    color: COLORS.primary,
+    color: ACCENT,
     textTransform: 'uppercase',
   },
 
   dateSeparator: {
     width: 1,
     height: 38,
-    backgroundColor: COLORS.border,
+    backgroundColor: BORDER_SUBTLE,
   },
 
   content: {
@@ -224,17 +224,17 @@ const styles = StyleSheet.create({
 
   year: {
     fontSize: 11,
-    color: COLORS.secondary,
+    color: TEXT_SECONDARY,
   },
 
   metadataText: {
     fontSize: 11,
-    color: COLORS.secondary,
+    color: TEXT_SECONDARY,
   },
 
   dot: {
     fontSize: 11,
-    color: COLORS.chevron,
+    color: CONNECTOR,
   },
 
   metrics: {
@@ -253,6 +253,6 @@ const styles = StyleSheet.create({
   metricValue: {
     fontSize: 13,
     fontWeight: '600',
-    color: COLORS.text,
+    color: ICE_WHITE,
   },
 });

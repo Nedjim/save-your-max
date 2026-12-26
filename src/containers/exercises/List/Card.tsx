@@ -2,7 +2,15 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import getExerciseAppearance from '../../../constants/metric-theme';
-import { ACCENT, DEFAULT_CONTAINER_BACKGROUND } from '@/src/constants/colors';
+import {
+  ACCENT,
+  CARD,
+  CONNECTOR,
+  SURFACE_RAISED,
+  SURFACE_VARIANT,
+  TEXT_MUTED,
+  TEXT_PRIMARY,
+} from '@/src/constants/colors';
 import { PRCalculation } from '@/src/types';
 
 type ExerciseCardProps = {
@@ -32,9 +40,6 @@ const METRICS: Record<PRCalculation, MetricConfig> = {
     label: 'metrics.distance',
   },
 };
-
-const TEXT_COLOR = '#F1F5F5';
-const GREY_COLOR = '#82969D';
 
 export default function ExerciseCard(props: ExerciseCardProps) {
   const { title, metrics, onPress } = props;
@@ -71,7 +76,7 @@ export default function ExerciseCard(props: ExerciseCardProps) {
 
               return (
                 <View key={metric} style={styles.metric}>
-                  <Ionicons name={icon} size={13} color={GREY_COLOR} />
+                  <Ionicons name={icon} size={13} color={TEXT_MUTED} />
 
                   <Text style={styles.metricLabel}>{t(label)}</Text>
                 </View>
@@ -81,7 +86,7 @@ export default function ExerciseCard(props: ExerciseCardProps) {
         )}
       </View>
 
-      <Ionicons name="chevron-forward" size={20} color="#526174" />
+      <Ionicons name="chevron-forward" size={20} color={CONNECTOR} />
     </Pressable>
   );
 }
@@ -94,14 +99,14 @@ const styles = StyleSheet.create({
     gap: 12,
     paddingHorizontal: 12,
     paddingVertical: 12,
-    backgroundColor: DEFAULT_CONTAINER_BACKGROUND,
+    backgroundColor: CARD,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#1D303B',
+    borderColor: SURFACE_RAISED,
   },
 
   cardPressed: {
-    backgroundColor: '#1B3039',
+    backgroundColor: SURFACE_VARIANT,
     borderColor: ACCENT,
   },
 
@@ -119,7 +124,7 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    color: TEXT_COLOR,
+    color: TEXT_PRIMARY,
     fontSize: 15,
     fontWeight: '600',
   },
@@ -138,7 +143,7 @@ const styles = StyleSheet.create({
   },
 
   metricLabel: {
-    color: GREY_COLOR,
+    color: TEXT_MUTED,
     fontSize: 11,
     fontWeight: '400',
   },

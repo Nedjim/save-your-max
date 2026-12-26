@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';
 import { IconButton } from 'react-native-paper';
+import { TEXT_MUTED } from '@/src/constants/colors';
 
 export default function ClearButton() {
   const { t } = useTranslation();
@@ -9,7 +10,7 @@ export default function ClearButton() {
     <IconButton
       icon="close"
       size={18}
-      iconColor="#82969D"
+      iconColor={TEXT_MUTED}
       onPress={() => {
         // onChange('');
       }}

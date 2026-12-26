@@ -1,7 +1,5 @@
 import { StyleSheet, Text } from 'react-native';
-import { WHITE } from '@/src/constants/colors';
-
-const SURFACE = '#111F28';
+import { SURFACE_DARK, WHITE } from '@/src/constants/colors';
 
 type FilterLabelProps = {
   label: string;
@@ -29,7 +27,7 @@ const styles = StyleSheet.create({
     marginVertical: 0,
   },
   selectedChipText: {
-    color: SURFACE,
+    color: SURFACE_DARK,
     fontWeight: '600',
   },
 });

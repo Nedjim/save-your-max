@@ -7,7 +7,7 @@ import {
   Text,
   View,
 } from 'react-native';
-import { ACCENT } from '@/src/constants/colors';
+import { ACCENT, BORDER_STRONG, TEXT_SECONDARY } from '@/src/constants/colors';
 
 type HistoryIndicatorProps = {
   variant: 'end' | 'load-more';
@@ -84,10 +84,10 @@ const styles = StyleSheet.create({
   line: {
     flex: 1,
     height: StyleSheet.hairlineWidth,
-    backgroundColor: '#29414B',
+    backgroundColor: BORDER_STRONG,
   },
   label: {
-    color: '#91A5AE',
+    color: TEXT_SECONDARY,
     fontSize: 12,
     fontWeight: '500',
   },

@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { DEFAULT_CONTAINER_BACKGROUND, WHITE } from '../constants/colors';
+import { CARD, WHITE } from '../constants/colors';
 
 type ErrorProps = {
   message: string;
@@ -19,7 +19,7 @@ const Error = (props: ErrorProps) => {
 
 const styles = StyleSheet.create({
   error: {
-    backgroundColor: DEFAULT_CONTAINER_BACKGROUND,
+    backgroundColor: CARD,
     padding: 40,
     marginTop: 40,
   },

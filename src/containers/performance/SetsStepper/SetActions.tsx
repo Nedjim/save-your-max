@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import AddButton from '@/src/components/Buttons/AddButton';
 import DeleteButton from '@/src/components/Buttons/DeleteButton';
+import { BORDER_MUTED, SURFACE_DARK_ALT } from '@/src/constants/colors';
 
 type SetActionsProps = {
   onAdd: () => void;
@@ -38,14 +39,14 @@ const styles = StyleSheet.create({
     justifyContent: 'space-around',
     padding: 12,
     borderWidth: 1,
-    borderColor: '#263746',
+    borderColor: BORDER_MUTED,
     borderRadius: 16,
-    backgroundColor: '#111D2A',
+    backgroundColor: SURFACE_DARK_ALT,
   },
   separator: {
     width: 1,
     height: 28,
-    backgroundColor: '#263746',
+    backgroundColor: BORDER_MUTED,
     marginHorizontal: 4,
   },
 });
