@@ -141,6 +141,7 @@ export type PerformanceSetFormValues =
 export type PerformanceSetFormData = EditPerformanceFormData['sets'][number];
 
 export type GetPerformancesResponse = {
+  exercise: Pick<Exercise, 'id' | 'title' | 'prCalculations'>;
   data: Performance[];
   total: number;
   nextCursor: string | null;

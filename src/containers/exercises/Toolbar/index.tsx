@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
-import ToolbarMenu from './Menu';
-import { ExerciseSort } from './options';
+import SortMenu from '../../SortMenu';
+import { SortType } from '../../SortMenu/options';
 
 type ExercisesToolbarProps = {
   count: number;
-  sort: ExerciseSort;
-  onSortChange: (sort: ExerciseSort) => void;
+  sort: SortType;
+  onSortChange: (sort: SortType) => void;
 };
 
 const GREY_COLOR = '#82969D';
@@ -21,7 +21,7 @@ export default function ExercisesToolbar(props: ExercisesToolbarProps) {
   const openMenu = () => setVisible(true);
   const closeMenu = () => setVisible(false);
 
-  const handleSortChange = (value: ExerciseSort) => {
+  const handleSortChange = (value: SortType) => {
     closeMenu();
 
     if (value !== sort) {
@@ -33,7 +33,7 @@ export default function ExercisesToolbar(props: ExercisesToolbarProps) {
     <View style={styles.toolbar}>
       <Text style={styles.count}>{t('exercises.count', { count })}</Text>
 
-      <ToolbarMenu
+      <SortMenu
         sort={sort}
         visible={visible}
         onSortChange={handleSortChange}

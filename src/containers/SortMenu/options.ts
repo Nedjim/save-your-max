@@ -1,7 +1,7 @@
-export type ExerciseSort = 'name-asc' | 'name-desc' | 'date-desc' | 'date-asc';
+export type SortType = 'name-asc' | 'name-desc' | 'date-desc' | 'date-asc';
 
 const SORT_OPTIONS: {
-  value: ExerciseSort;
+  value: SortType;
   label: string;
 }[] = [
   {

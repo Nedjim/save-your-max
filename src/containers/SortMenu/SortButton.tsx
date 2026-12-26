@@ -1,15 +1,15 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text } from 'react-native';
-import SORT_OPTIONS, { ExerciseSort } from './options';
+import SORT_OPTIONS, { SortType } from './options';
+import { ACCENT } from '@/src/constants/colors';
 
-const ACTIVE_COLOR = '#20C5B5';
 const GREY_COLOR = '#82969D';
 const TEXT_COLOR = '#F1F5F5';
 
 type SortButtonProps = {
   visible: boolean;
-  sort: ExerciseSort;
+  sort: SortType;
   onPress: () => void;
 };
 
@@ -31,7 +31,7 @@ export default function SortButton(props: SortButtonProps) {
         pressed && styles.sortButtonPressed,
       ]}
     >
-      <Ionicons name="swap-vertical" size={17} color={ACTIVE_COLOR} />
+      <Ionicons name="swap-vertical" size={17} color={ACCENT} />
 
       <Text style={styles.sortLabel} numberOfLines={1}>
         {selectedOption && t(selectedOption.label)}

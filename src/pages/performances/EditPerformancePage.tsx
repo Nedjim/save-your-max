@@ -2,7 +2,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import Error from '@/src/components/Error';
 import Loader from '@/src/components/Loader';
-import EditPerformance from '@/src/containers/performances/edit';
+import EditPerformance from '@/src/containers/performances/Edit';
 import { usePerformance } from '@/src/hooks/performances';
 import Wrapper from '../Wrapper';
 

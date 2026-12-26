@@ -49,8 +49,8 @@ const styles = StyleSheet.create({
   title: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
     marginBottom: 4,
+    gap: 8,
   },
   icon: {
     width: 36,

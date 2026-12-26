@@ -1,21 +1,24 @@
+import { ACCENT } from '@/src/constants/colors';
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
-import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
-export default function AddExerciseButton() {
-  const { t } = useTranslation();
+type AddMoreButtonProps = {
+  label: string;
+  onPress: () => void;
+};
+
+export default function AddMoreButton(props: AddMoreButtonProps) {
+  const { label, onPress } = props;
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={t('exercises.add_new')}
-      onPress={() => router.push('/exercises/create')}
+      accessibilityLabel={label}
+      onPress={onPress}
       style={({ pressed }) => [styles.button, pressed && styles.pressed]}
     >
       <Ionicons name="add" size={24} color="#0B141B" />
-
-      <Text style={styles.label}>{t('exercises.add_new')}</Text>
+      <Text style={styles.label}>{label}</Text>
     </Pressable>
   );
 }
@@ -26,9 +29,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    minHeight: 52,
+    minHeight: 40,
     paddingHorizontal: 20,
-    backgroundColor: '#20C5B5',
+    backgroundColor: ACCENT,
     borderRadius: 28,
     shadowColor: '#000',
     shadowOffset: {

@@ -15,7 +15,9 @@ export const en = {
     yes: 'Yes',
   },
   states: {
-    loading: 'Loading...',
+    history_end: 'End of history',
+    load_more: 'Load more',
+    loading_more: 'Loading...',
   },
   modal: {
     delete_warning: 'This action cannot be undone.',
@@ -138,6 +140,7 @@ export const en = {
     detail_empty_sets: 'No sets recorded',
     detail_table_set_header_title: 'Set',
     detail_last_update: 'Updated on {{date}}',
+    search_placeholder: 'Search for a performance...',
   },
   exercises: {
     navigation_title: 'Exercises',
