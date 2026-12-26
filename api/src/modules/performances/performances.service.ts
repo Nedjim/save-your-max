@@ -161,6 +161,11 @@ export class PerformancesService {
 
     const exercise = await this.prisma.exercise.findUnique({
       where: { id: exerciseId },
+      select: {
+        id: true,
+        title: true,
+        prCalculations: true,
+      },
     });
 
     if (!exercise) {
@@ -224,6 +229,7 @@ export class PerformancesService {
     const data = hasMore ? results.slice(0, take) : results;
 
     return {
+      exercise,
       data,
       total,
       nextCursor: hasMore ? data.at(-1)?.id : null,

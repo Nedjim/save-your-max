@@ -15,7 +15,9 @@ export const fr = {
     yes: 'Oui',
   },
   states: {
-    loading: 'Chargement...',
+    history_end: "Fin de l'historique",
+    load_more: 'Charger la suite',
+    loading_more: 'Chargement...',
   },
   modal: {
     delete_warning: 'Cette action est irréversible.',
@@ -94,6 +96,7 @@ export const fr = {
   performances: {
     route_edit_title: 'Modifier',
     route_add_new_title: 'Ajouter',
+    add_more_button: 'Ajouter une performance',
     success_deleted: 'Performance supprimée avec succès',
     create_page_title: 'Ajouter une performance',
     weight_label: 'Poids (kg)',
@@ -143,6 +146,7 @@ export const fr = {
     detail_empty_sets: 'Aucune série enregistrée',
     detail_table_set_header_title: 'Séries',
     detail_last_update: 'Mis à jour le {{date}}',
+    search_placeholder: 'Rechercher une performance...',
   },
   exercises: {
     navigation_title: 'Exercices',

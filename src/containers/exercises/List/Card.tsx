@@ -1,8 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import getExerciseAppearance from '../../../constants/metric-theme';
+import { ACCENT, DEFAULT_CONTAINER_BACKGROUND } from '@/src/constants/colors';
 import { PRCalculation } from '@/src/types';
-import getExerciseAppearance from './theme';
 
 type ExerciseCardProps = {
   title: string;
@@ -34,7 +35,6 @@ const METRICS: Record<PRCalculation, MetricConfig> = {
 
 const TEXT_COLOR = '#F1F5F5';
 const GREY_COLOR = '#82969D';
-const ACTIVE_COLOR = '#20C5B5';
 
 export default function ExerciseCard(props: ExerciseCardProps) {
   const { title, metrics, onPress } = props;
@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
     gap: 12,
     paddingHorizontal: 12,
     paddingVertical: 12,
-    backgroundColor: '#15242E',
+    backgroundColor: DEFAULT_CONTAINER_BACKGROUND,
     borderRadius: 12,
     borderWidth: 1,
     borderColor: '#1D303B',
@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
 
   cardPressed: {
     backgroundColor: '#1B3039',
-    borderColor: ACTIVE_COLOR,
+    borderColor: ACCENT,
   },
 
   iconContainer: {

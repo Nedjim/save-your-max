@@ -637,6 +637,11 @@ describe('PerformancesService', () => {
 
       expect(mockPrismaService.exercise.findUnique).toHaveBeenCalledWith({
         where: { id: exerciseId },
+        select: {
+          id: true,
+          title: true,
+          prCalculations: true,
+        },
       });
 
       expect(mockPrismaService.performance.findMany).toHaveBeenCalledWith({
@@ -652,6 +657,10 @@ describe('PerformancesService', () => {
 
       expect(result).toEqual({
         data: expectedPerformances,
+        exercise: {
+          id: 'exercise-123',
+          title: 'Bench Press',
+        },
         total: 2,
         nextCursor: null,
         hasMore: false,
@@ -666,6 +675,10 @@ describe('PerformancesService', () => {
 
       expect(result).toEqual({
         data: [],
+        exercise: {
+          id: 'exercise-123',
+          title: 'Bench Press',
+        },
         total: 0,
         nextCursor: null,
         hasMore: false,
@@ -706,6 +719,10 @@ describe('PerformancesService', () => {
 
       expect(result).toEqual({
         data: performances.slice(0, 2),
+        exercise: {
+          id: 'exercise-123',
+          title: 'Bench Press',
+        },
         total: 3,
         nextCursor: 'performance-1',
         hasMore: true,
@@ -767,6 +784,10 @@ describe('PerformancesService', () => {
 
       expect(result).toEqual({
         data: [nextPerformance],
+        exercise: {
+          id: 'exercise-123',
+          title: 'Bench Press',
+        },
         total: 3,
         nextCursor: null,
         hasMore: false,

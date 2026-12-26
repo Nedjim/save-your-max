@@ -1,14 +1,24 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { FlatList, StyleSheet, View } from 'react-native';
+import HistoryIndicator from '@/src/components/HistoryIndicator';
 import { Exercise } from '@/src/types';
 import ExerciseCard from './Card';
 
 type ExerciseListProps = {
   exercises: Exercise[];
+  hasNextPage?: boolean;
+  isFetchingNextPage?: boolean;
+  onLoadMore?: () => void;
 };
 
 function ExerciseList(props: ExerciseListProps) {
-  const { exercises } = props;
+  const {
+    exercises,
+    hasNextPage = false,
+    isFetchingNextPage = false,
+    onLoadMore,
+  } = props;
+
   const router = useRouter();
   const { exerciseId } = useLocalSearchParams();
 
@@ -35,6 +45,15 @@ function ExerciseList(props: ExerciseListProps) {
           );
         }}
         extraData={exerciseId}
+        ListFooterComponent={
+          exercises.length > 0 ? (
+            <HistoryIndicator
+              variant={hasNextPage ? 'load-more' : 'end'}
+              loading={hasNextPage && isFetchingNextPage}
+              onPress={hasNextPage ? onLoadMore : undefined}
+            />
+          ) : undefined
+        }
       />
     </View>
   );
@@ -46,6 +65,7 @@ const styles = StyleSheet.create({
   },
   list: {
     gap: 10,
+    paddingBottom: 16,
   },
 });
 

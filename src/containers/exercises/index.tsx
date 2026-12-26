@@ -1,19 +1,24 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
+import Search from '../../components/Search';
 import { useExercises } from '../../hooks/exercises';
-import AddExerciseButton from './Actions/AddButton';
-import { ExerciseSort } from './Toolbar/options';
+import { SortType } from '../SortMenu/options';
+import AddMoreButton from '@/src/components/Buttons/AddMoreButton';
 import Error from '@/src/components/Error';
 import Loader from '@/src/components/Loader';
 import EmptyState from './ExercisesEmptyState';
 import ExercisesFilters from './Filters';
 import ExerciseList from './List';
-import ExercisesSearch from './Search';
 import ExercisesToolbar from './Toolbar';
 
 function Exercises() {
   const { data: exercises = [], isLoading, isError, error } = useExercises();
-  const [sort, setSort] = useState<ExerciseSort>('name-asc');
+  const { t } = useTranslation();
+  const router = useRouter();
+
+  const [sort, setSort] = useState<SortType>('name-asc');
 
   let content = null;
 
@@ -33,7 +38,11 @@ function Exercises() {
     content
   ) : (
     <View style={styles.exercises}>
-      <ExercisesSearch value="" onChange={() => {}} />
+      <Search
+        value=""
+        placeholder={t('exercises.search_placeholder')}
+        onChange={() => {}}
+      />
       <ExercisesFilters value={[]} onChange={() => {}} />
       <ExercisesToolbar
         count={exercises.length}
@@ -41,7 +50,10 @@ function Exercises() {
         onSortChange={setSort}
       />
       <ExerciseList exercises={exercises} />
-      <AddExerciseButton />
+      <AddMoreButton
+        label={t('exercises.add_new')}
+        onPress={() => router.push('/exercises/create')}
+      />
     </View>
   );
 }

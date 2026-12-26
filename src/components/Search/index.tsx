@@ -1,34 +1,33 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useTranslation } from 'react-i18next';
 import { StyleSheet, TextInput, View } from 'react-native';
-import { CONNECTOR } from '@/src/constants/colors';
+import { ACCENT, CONNECTOR } from '@/src/constants/colors';
 import ClearButton from './ClearButton';
 
-type ExercisesSearchProps = {
+type SearchProps = {
   value: string;
+  placeholder: string;
   onChange: (value: string) => void;
 };
 
-export default function ExercisesSearch(props: ExercisesSearchProps) {
-  const { value, onChange } = props;
-  const { t } = useTranslation();
+export default function Search(props: SearchProps) {
+  const { value, placeholder, onChange } = props;
 
   return (
-    <View style={styles.container}>
+    <View style={styles.search}>
       <Ionicons name="search-outline" size={22} color="#82969D" />
 
       <TextInput
         value={value}
         onChangeText={onChange}
-        placeholder={t('exercises.search_placeholder')}
+        placeholder={placeholder}
         placeholderTextColor="#82969D"
-        selectionColor="#20C5B5"
+        selectionColor={ACCENT}
         style={styles.input}
         autoCapitalize="none"
         autoCorrect={false}
         returnKeyType="search"
         clearButtonMode="never"
-        accessibilityLabel={t('exercises.search_placeholder')}
+        accessibilityLabel={placeholder}
       />
 
       {value.length > 0 && <ClearButton />}
@@ -37,7 +36,7 @@ export default function ExercisesSearch(props: ExercisesSearchProps) {
 }
 
 const styles = StyleSheet.create({
-  container: {
+  search: {
     height: 48,
     flexDirection: 'row',
     alignItems: 'center',

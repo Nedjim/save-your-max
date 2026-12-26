@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { PRCalculation } from '@/src/types';
+import { ACCENT } from './colors';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -12,7 +13,7 @@ type ExerciseAppearance = {
 const APPEARANCES = {
   charge: {
     icon: 'barbell-outline',
-    color: '#20C5B5',
+    color: ACCENT,
     backgroundColor: '#143B3D',
   },
   duration: {
@@ -27,7 +28,7 @@ const APPEARANCES = {
   },
   chargeDuration: {
     icon: 'hourglass-outline',
-    color: '#20C5B5',
+    color: ACCENT,
     backgroundColor: '#143B3D',
   },
   chargeDistance: {
@@ -91,3 +92,32 @@ const getExerciseAppearance = (
 };
 
 export default getExerciseAppearance;
+
+export const METRIC_CONFIG: Record<
+  PRCalculation,
+  {
+    label: string;
+    icon: IconName;
+    color: string;
+    backgroundColor: string;
+  }
+> = {
+  CHARGE: {
+    label: 'Charge',
+    icon: 'barbell-outline',
+    color: ACCENT,
+    backgroundColor: '#143B3D',
+  },
+  DURATION: {
+    label: 'Durée',
+    icon: 'timer-outline',
+    color: '#F5B968',
+    backgroundColor: '#3C3025',
+  },
+  DISTANCE: {
+    label: 'Distance',
+    icon: 'navigate-outline',
+    color: '#48B8F4',
+    backgroundColor: '#15364B',
+  },
+};

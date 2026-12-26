@@ -2,21 +2,21 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';
 import { Menu } from 'react-native-paper';
-import SORT_OPTIONS, { ExerciseSort } from './options';
+import { ACCENT } from '@/src/constants/colors';
+import SORT_OPTIONS, { SortType } from './options';
 import SortButton from './SortButton';
 
-const ACTIVE_COLOR = '#20C5B5';
 const TEXT_COLOR = '#F1F5F5';
 
-type ToolbarMenuProps = {
+type SortMenuProps = {
   visible: boolean;
-  sort: ExerciseSort;
-  onSortChange: (value: ExerciseSort) => void;
+  sort: SortType;
+  onSortChange: (value: SortType) => void;
   onPress: () => void;
   onClose: () => void;
 };
 
-export default function ToolbarMenu(props: ToolbarMenuProps) {
+export default function SortMenu(props: SortMenuProps) {
   const { visible, sort, onSortChange, onPress, onClose } = props;
   const { t } = useTranslation();
 
@@ -45,9 +45,7 @@ export default function ToolbarMenu(props: ToolbarMenuProps) {
             ]}
             trailingIcon={
               selected
-                ? () => (
-                    <Ionicons name="checkmark" size={18} color={ACTIVE_COLOR} />
-                  )
+                ? () => <Ionicons name="checkmark" size={18} color={ACCENT} />
                 : undefined
             }
           />
@@ -75,7 +73,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   selectedTitle: {
-    color: ACTIVE_COLOR,
+    color: ACCENT,
     fontWeight: '600',
   },
 });
