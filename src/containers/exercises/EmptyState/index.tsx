@@ -4,7 +4,7 @@ import { StyleSheet } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import EmptyState from '@/src/components/EmptyState';
 
-function ExercisesEmptyState() {
+export default function ExercisesEmptyState() {
   const { t } = useTranslation();
   const router = useRouter();
 
@@ -30,5 +30,3 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 });
-
-export default ExercisesEmptyState;

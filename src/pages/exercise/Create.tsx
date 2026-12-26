@@ -1,10 +1,10 @@
 import Wrapper from '../../components/Wrapper';
-import CreateExercise from '@/src/containers/exercises/CreateExercise';
+import CreateExerciseForm from '@/src/containers/exercise/CreateForm';
 
 const CreateExercisePage = () => {
   return (
     <Wrapper>
-      <CreateExercise />
+      <CreateExerciseForm />
     </Wrapper>
   );
 };

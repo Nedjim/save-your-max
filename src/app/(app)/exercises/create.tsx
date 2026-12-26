@@ -1,4 +1,4 @@
-import CreateExercisePage from '@/src/pages/exercices/CreateExercisePage';
+import CreateExercisePage from '@/src/pages/exercise/Create';
 
 const CreateExercise = () => {
   return <CreateExercisePage />;
