@@ -6,7 +6,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Button } from 'react-native-paper';
 import { toast } from 'sonner-native';
 import * as z from 'zod';
-import Input from '../../components/Input';
+import Input from '../../../components/Input';
 import FormErrors from '@/src/components/Form/Errors';
 import Label from '@/src/components/Label';
 import Metric from '@/src/components/Metric';
@@ -28,7 +28,7 @@ const METRICS: {
 
 type CreateExerciseFormValues = z.infer<typeof createExerciseSchema>;
 
-function CreateExercise() {
+export default function CreateExerciseForm() {
   const router = useRouter();
   const { t } = useTranslation();
   const { mutateAsync: createExerciseMutation } = useCreateExercise();
@@ -163,5 +163,3 @@ const styles = StyleSheet.create({
     marginTop: 16,
   },
 });
-
-export default CreateExercise;

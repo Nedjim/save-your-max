@@ -145,6 +145,7 @@ export const en = {
   exercises: {
     navigation_title: 'Exercises',
     add_new: 'Add exercise',
+    load_error: 'Unable to load exercises.',
     create_page_title: 'Create Exercise',
     create_title_label: 'Name',
     create_title_placeholder: 'Squat, bench press...',

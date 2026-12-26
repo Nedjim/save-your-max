@@ -151,6 +151,7 @@ export const fr = {
   exercises: {
     navigation_title: 'Exercices',
     add_new: 'Ajouter un exercice',
+    load_error: 'Impossible de charger les exercices.',
     create_page_title: 'Créer un exercice',
     create_title_label: "Nom de l'exercice",
     create_title_placeholder: 'Ex: Squat, développé couché...',

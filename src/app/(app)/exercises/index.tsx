@@ -1,7 +1,7 @@
-import HomePage from '@/src/pages/exercices/HomePage';
+import ExercisesOverviewPage from '@/src/pages/exercises/Overview';
 
 const Exercices = () => {
-  return <HomePage />;
+  return <ExercisesOverviewPage />;
 };
 
 export default Exercices;
