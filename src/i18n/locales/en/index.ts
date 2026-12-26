@@ -25,6 +25,11 @@ export const en = {
   filters: {
     result_one: '{{results}} / {{count}} result',
     result_other: '{{results}} / {{count}} results',
+    no_results_title: 'No results found',
+    no_results_description:
+      "We couldn't find any exercises matching your search or filters.",
+    reset_filters: 'Reset filters',
+    clear_search: 'Clear search',
   },
   success: {
     saved: 'Your changes have been saved.',
@@ -146,8 +151,13 @@ export const en = {
   },
   exercises: {
     navigation_title: 'Exercises',
+    add_first: 'Add my first exercise',
     add_new: 'Add exercise',
     load_error: 'Unable to load exercises.',
+    empty_title: 'It all starts here!',
+    empty_description:
+      'Every journey starts with a first rep. Add your first exercise and start building your next personal bests.',
+    empty_tagline: 'Your only competition is your former self.',
     create_page_title: 'Create Exercise',
     create_title_label: 'Name',
     create_title_placeholder: 'Squat, bench press...',

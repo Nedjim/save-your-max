@@ -21,7 +21,6 @@ export default function Search(props: SearchProps) {
   return (
     <View style={styles.search}>
       <Ionicons name="search-outline" size={22} color={TEXT_MUTED} />
-
       <TextInput
         value={value}
         onChangeText={onChange}
@@ -36,7 +35,7 @@ export default function Search(props: SearchProps) {
         accessibilityLabel={placeholder}
       />
 
-      {value.length > 0 && <ClearButton />}
+      {value.length > 0 && <ClearButton onPress={() => onChange('')} />}
     </View>
   );
 }

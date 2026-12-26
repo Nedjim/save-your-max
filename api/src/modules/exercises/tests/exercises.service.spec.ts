@@ -1,4 +1,3 @@
-
 import { NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { PrismaService } from 'src/prisma/prisma.service';
@@ -101,162 +100,468 @@ describe('ExercisesService', () => {
       },
     });
   });
-
   describe('findAll', () => {
-    it('should return the first page of exercises with more results available', async () => {
-      const profileId = 'profile-id';
-      const take = 2;
+    const profileId = 'profile-id';
 
-      const expectedExercises = [
-        { id: 'exercise-123', profileId, title: 'Deadlift' },
-        { id: 'exercise-456', profileId, title: 'Squat' },
-      ];
+    describe('without search', () => {
+      it('should return the first page of exercises with more results available', async () => {
+        const take = 2;
 
-      prismaServiceMock.exercise.findMany.mockResolvedValue([
-        ...expectedExercises,
-        { id: 'exercise-789', profileId, title: 'Thruster' },
-      ]);
+        const expectedExercises = [
+          { id: 'exercise-123', profileId, title: 'Deadlift' },
+          { id: 'exercise-456', profileId, title: 'Squat' },
+        ];
 
-      prismaServiceMock.exercise.count.mockResolvedValue(3);
+        prismaServiceMock.exercise.findMany.mockResolvedValue([
+          ...expectedExercises,
+          { id: 'exercise-789', profileId, title: 'Thruster' },
+        ]);
 
-      await expect(
-        service.findAll(profileId, { take }),
-      ).resolves.toEqual({
-        data: expectedExercises,
-        total: 3,
-        nextCursor: 'exercise-456',
-        hasMore: true,
+        prismaServiceMock.exercise.count
+          .mockResolvedValueOnce(3)
+          .mockResolvedValueOnce(3);
+
+        await expect(service.findAll(profileId, { take })).resolves.toEqual({
+          data: expectedExercises,
+          total: 3,
+          totalCount: 3,
+          nextCursor: 'exercise-456',
+          hasMore: true,
+        });
+
+        expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith({
+          where: { profileId },
+          orderBy: [{ title: 'asc' }, { id: 'asc' }],
+          take: take + 1,
+        });
+
+        expect(prismaServiceMock.exercise.count).toHaveBeenNthCalledWith(1, {
+          where: { profileId },
+        });
+
+        expect(prismaServiceMock.exercise.count).toHaveBeenNthCalledWith(2, {
+          where: { profileId },
+        });
       });
 
-      expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith({
-        where: { profileId },
-        orderBy: [{ title: 'asc' }, { id: 'asc' }],
-        take: take + 1,
-      });
+      it('should return the next page of exercises', async () => {
+        const take = 2;
+        const cursor = 'exercise-123';
 
-      expect(prismaServiceMock.exercise.count).toHaveBeenCalledWith({
-        where: { profileId },
-      });
-    });
-
-    it('should return the next page of exercises', async () => {
-      const profileId = 'profile-id';
-      const take = 2;
-      const cursor = 'exercise-123';
-
-      const cursorExercise = {
-        id: cursor,
-        title: 'Deadlift',
-      };
-
-      const expectedExercises = [
-        { id: 'exercise-456', profileId, title: 'Squat' },
-        { id: 'exercise-789', profileId, title: 'Thruster' },
-      ];
-
-      prismaServiceMock.exercise.findFirst.mockResolvedValue(cursorExercise);
-
-      prismaServiceMock.exercise.findMany.mockResolvedValue([
-        ...expectedExercises,
-        { id: 'exercise-999', profileId, title: 'Wall Ball' },
-      ]);
-
-      prismaServiceMock.exercise.count.mockResolvedValue(10);
-
-      await expect(
-        service.findAll(profileId, { cursor, take }),
-      ).resolves.toEqual({
-        data: expectedExercises,
-        total: 10,
-        nextCursor: 'exercise-789',
-        hasMore: true,
-      });
-
-      expect(prismaServiceMock.exercise.findFirst).toHaveBeenCalledWith({
-        where: {
+        const cursorExercise = {
           id: cursor,
-          profileId,
-        },
-        select: {
-          id: true,
-          title: true,
-        },
+          title: 'Deadlift',
+        };
+
+        const expectedExercises = [
+          { id: 'exercise-456', profileId, title: 'Squat' },
+          { id: 'exercise-789', profileId, title: 'Thruster' },
+        ];
+
+        prismaServiceMock.exercise.findFirst.mockResolvedValue(cursorExercise);
+
+        prismaServiceMock.exercise.findMany.mockResolvedValue([
+          ...expectedExercises,
+          { id: 'exercise-999', profileId, title: 'Wall Ball' },
+        ]);
+
+        prismaServiceMock.exercise.count
+          .mockResolvedValueOnce(10)
+          .mockResolvedValueOnce(10);
+
+        await expect(
+          service.findAll(profileId, { cursor, take }),
+        ).resolves.toEqual({
+          data: expectedExercises,
+          total: 10,
+          totalCount: 10,
+          nextCursor: 'exercise-789',
+          hasMore: true,
+        });
+
+        expect(prismaServiceMock.exercise.findFirst).toHaveBeenCalledWith({
+          where: {
+            id: cursor,
+            profileId,
+          },
+          select: {
+            id: true,
+            title: true,
+          },
+        });
+
+        expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith({
+          where: {
+            profileId,
+            OR: [
+              { title: { gt: 'Deadlift' } },
+              {
+                title: 'Deadlift',
+                id: { gt: cursor },
+              },
+            ],
+          },
+          orderBy: [{ title: 'asc' }, { id: 'asc' }],
+          take: take + 1,
+        });
       });
 
-      expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith({
-        where: {
-          profileId,
-          OR: [
-            { title: { gt: 'Deadlift' } },
-            {
-              title: 'Deadlift',
-              id: { gt: cursor },
+      it('should throw NotFoundException if cursor does not exist', async () => {
+        const cursor = 'invalid-cursor';
+
+        prismaServiceMock.exercise.findFirst.mockResolvedValue(null);
+
+        await expect(service.findAll(profileId, { cursor })).rejects.toThrow(
+          NotFoundException,
+        );
+
+        expect(prismaServiceMock.exercise.findMany).not.toHaveBeenCalled();
+
+        expect(prismaServiceMock.exercise.count).not.toHaveBeenCalled();
+      });
+
+      it('should return an empty page if the profile has no exercises', async () => {
+        prismaServiceMock.exercise.findMany.mockResolvedValue([]);
+
+        prismaServiceMock.exercise.count
+          .mockResolvedValueOnce(0)
+          .mockResolvedValueOnce(0);
+
+        await expect(service.findAll(profileId, {})).resolves.toEqual({
+          data: [],
+          total: 0,
+          totalCount: 0,
+          nextCursor: null,
+          hasMore: false,
+        });
+
+        expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith(
+          expect.objectContaining({
+            where: { profileId },
+          }),
+        );
+      });
+
+      it('should return the last page of exercises', async () => {
+        const take = 2;
+
+        const expectedExercises = [
+          { id: 'exercise-123', profileId, title: 'Deadlift' },
+          { id: 'exercise-456', profileId, title: 'Squat' },
+        ];
+
+        prismaServiceMock.exercise.findMany.mockResolvedValue(
+          expectedExercises,
+        );
+
+        prismaServiceMock.exercise.count
+          .mockResolvedValueOnce(2)
+          .mockResolvedValueOnce(2);
+
+        await expect(service.findAll(profileId, { take })).resolves.toEqual({
+          data: expectedExercises,
+          total: 2,
+          totalCount: 2,
+          nextCursor: null,
+          hasMore: false,
+        });
+
+        expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith({
+          where: { profileId },
+          orderBy: [{ title: 'asc' }, { id: 'asc' }],
+          take: take + 1,
+        });
+      });
+    });
+
+    describe('with search', () => {
+      it('should return exercises matching the search', async () => {
+        const search = 'squat';
+        const take = 10;
+
+        const expectedExercises = [
+          { id: 'exercise-123', profileId, title: 'Back Squat' },
+          { id: 'exercise-456', profileId, title: 'Front Squat' },
+          { id: 'exercise-789', profileId, title: 'Overhead Squat' },
+        ];
+
+        prismaServiceMock.exercise.findMany.mockResolvedValue(
+          expectedExercises,
+        );
+
+        prismaServiceMock.exercise.count
+          .mockResolvedValueOnce(3)
+          .mockResolvedValueOnce(10);
+
+        await expect(
+          service.findAll(profileId, { search, take }),
+        ).resolves.toEqual({
+          data: expectedExercises,
+          total: 3,
+          totalCount: 10,
+          nextCursor: null,
+          hasMore: false,
+        });
+
+        expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith({
+          where: {
+            profileId,
+            title: {
+              contains: search,
+              mode: 'insensitive',
             },
-          ],
-        },
-        orderBy: [{ title: 'asc' }, { id: 'asc' }],
-        take: take + 1,
-      });
-    });
+          },
+          orderBy: [{ title: 'asc' }, { id: 'asc' }],
+          take: take + 1,
+        });
 
-    it('should throw NotFoundException if cursor does not exist', async () => {
-      const profileId = 'profile-id';
-      const cursor = 'invalid-cursor';
+        expect(prismaServiceMock.exercise.count).toHaveBeenNthCalledWith(1, {
+          where: {
+            profileId,
+            title: {
+              contains: search,
+              mode: 'insensitive',
+            },
+          },
+        });
 
-      prismaServiceMock.exercise.findFirst.mockResolvedValue(null);
-
-      await expect(
-        service.findAll(profileId, { cursor }),
-      ).rejects.toThrow(NotFoundException);
-
-      expect(prismaServiceMock.exercise.findMany).not.toHaveBeenCalled();
-      expect(prismaServiceMock.exercise.count).not.toHaveBeenCalled();
-    });
-
-    it('should return an empty page if the profile has no exercises', async () => {
-      const profileId = 'profile-id';
-
-      prismaServiceMock.exercise.findMany.mockResolvedValue([]);
-      prismaServiceMock.exercise.count.mockResolvedValue(0);
-
-      await expect(
-        service.findAll(profileId, {}),
-      ).resolves.toEqual({
-        data: [],
-        total: 0,
-        nextCursor: null,
-        hasMore: false,
-      });
-    });
-
-    it('should return the last page of exercises', async () => {
-      const profileId = 'profile-id';
-      const take = 2;
-
-      const expectedExercises = [
-        { id: 'exercise-123', profileId, title: 'Deadlift' },
-        { id: 'exercise-456', profileId, title: 'Squat' },
-      ];
-
-      prismaServiceMock.exercise.findMany.mockResolvedValue(
-        expectedExercises,
-      );
-
-      prismaServiceMock.exercise.count.mockResolvedValue(2);
-
-      await expect(
-        service.findAll(profileId, { take }),
-      ).resolves.toEqual({
-        data: expectedExercises,
-        total: 2,
-        nextCursor: null,
-        hasMore: false,
+        expect(prismaServiceMock.exercise.count).toHaveBeenNthCalledWith(2, {
+          where: { profileId },
+        });
       });
 
-      expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith({
-        where: { profileId },
-        orderBy: [{ title: 'asc' }, { id: 'asc' }],
-        take: take + 1,
+      it('should search exercises regardless of the case', async () => {
+        const search = 'SQUAT';
+
+        const expectedExercises = [
+          { id: 'exercise-123', profileId, title: 'Back Squat' },
+        ];
+
+        prismaServiceMock.exercise.findMany.mockResolvedValue(
+          expectedExercises,
+        );
+
+        prismaServiceMock.exercise.count
+          .mockResolvedValueOnce(1)
+          .mockResolvedValueOnce(5);
+
+        await expect(service.findAll(profileId, { search })).resolves.toEqual({
+          data: expectedExercises,
+          total: 1,
+          totalCount: 5,
+          nextCursor: null,
+          hasMore: false,
+        });
+
+        expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith(
+          expect.objectContaining({
+            where: {
+              profileId,
+              title: {
+                contains: 'SQUAT',
+                mode: 'insensitive',
+              },
+            },
+          }),
+        );
+      });
+
+      it('should return an empty page when no exercise matches the search', async () => {
+        const search = 'unknown';
+
+        prismaServiceMock.exercise.findMany.mockResolvedValue([]);
+
+        prismaServiceMock.exercise.count
+          .mockResolvedValueOnce(0)
+          .mockResolvedValueOnce(10);
+
+        await expect(service.findAll(profileId, { search })).resolves.toEqual({
+          data: [],
+          total: 0,
+          totalCount: 10,
+          nextCursor: null,
+          hasMore: false,
+        });
+
+        expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith(
+          expect.objectContaining({
+            where: {
+              profileId,
+              title: {
+                contains: search,
+                mode: 'insensitive',
+              },
+            },
+          }),
+        );
+
+        expect(prismaServiceMock.exercise.count).toHaveBeenNthCalledWith(1, {
+          where: {
+            profileId,
+            title: {
+              contains: search,
+              mode: 'insensitive',
+            },
+          },
+        });
+
+        expect(prismaServiceMock.exercise.count).toHaveBeenNthCalledWith(2, {
+          where: { profileId },
+        });
+      });
+
+      it('should return the first page of matching exercises with more results available', async () => {
+        const search = 'squat';
+        const take = 2;
+
+        const expectedExercises = [
+          { id: 'exercise-123', profileId, title: 'Back Squat' },
+          { id: 'exercise-456', profileId, title: 'Front Squat' },
+        ];
+
+        prismaServiceMock.exercise.findMany.mockResolvedValue([
+          ...expectedExercises,
+          { id: 'exercise-789', profileId, title: 'Overhead Squat' },
+        ]);
+
+        prismaServiceMock.exercise.count
+          .mockResolvedValueOnce(3)
+          .mockResolvedValueOnce(10);
+
+        await expect(
+          service.findAll(profileId, { search, take }),
+        ).resolves.toEqual({
+          data: expectedExercises,
+          total: 3,
+          totalCount: 10,
+          nextCursor: 'exercise-456',
+          hasMore: true,
+        });
+
+        expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith({
+          where: {
+            profileId,
+            title: {
+              contains: search,
+              mode: 'insensitive',
+            },
+          },
+          orderBy: [{ title: 'asc' }, { id: 'asc' }],
+          take: take + 1,
+        });
+      });
+
+      it('should return the next page of matching exercises', async () => {
+        const search = 'squat';
+        const take = 2;
+        const cursor = 'exercise-123';
+
+        prismaServiceMock.exercise.findFirst.mockResolvedValue({
+          id: cursor,
+          title: 'Back Squat',
+        });
+
+        const expectedExercises = [
+          { id: 'exercise-456', profileId, title: 'Front Squat' },
+          { id: 'exercise-789', profileId, title: 'Overhead Squat' },
+        ];
+
+        prismaServiceMock.exercise.findMany.mockResolvedValue(
+          expectedExercises,
+        );
+
+        prismaServiceMock.exercise.count
+          .mockResolvedValueOnce(4)
+          .mockResolvedValueOnce(10);
+
+        await expect(
+          service.findAll(profileId, { search, cursor, take }),
+        ).resolves.toEqual({
+          data: expectedExercises,
+          total: 4,
+          totalCount: 10,
+          nextCursor: null,
+          hasMore: false,
+        });
+
+        expect(prismaServiceMock.exercise.findFirst).toHaveBeenCalledWith({
+          where: {
+            id: cursor,
+            profileId,
+          },
+          select: {
+            id: true,
+            title: true,
+          },
+        });
+
+        expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith({
+          where: {
+            profileId,
+            title: {
+              contains: search,
+              mode: 'insensitive',
+            },
+            OR: [
+              { title: { gt: 'Back Squat' } },
+              {
+                title: 'Back Squat',
+                id: { gt: cursor },
+              },
+            ],
+          },
+          orderBy: [{ title: 'asc' }, { id: 'asc' }],
+          take: take + 1,
+        });
+      });
+
+      it('should return all exercises when the search is an empty string', async () => {
+        const search = '';
+        const take = 10;
+
+        const expectedExercises = [
+          { id: 'exercise-123', profileId, title: 'Deadlift' },
+          { id: 'exercise-456', profileId, title: 'Squat' },
+        ];
+
+        prismaServiceMock.exercise.findMany.mockResolvedValue(
+          expectedExercises,
+        );
+
+        prismaServiceMock.exercise.count
+          .mockResolvedValueOnce(2)
+          .mockResolvedValueOnce(2);
+
+        await expect(
+          service.findAll(profileId, { search, take }),
+        ).resolves.toEqual({
+          data: expectedExercises,
+          total: 2,
+          totalCount: 2,
+          nextCursor: null,
+          hasMore: false,
+        });
+
+        expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith({
+          where: { profileId },
+          orderBy: [{ title: 'asc' }, { id: 'asc' }],
+          take: take + 1,
+        });
+      });
+
+      it('should throw NotFoundException if cursor does not exist with search', async () => {
+        const search = 'squat';
+        const cursor = 'invalid-cursor';
+
+        prismaServiceMock.exercise.findFirst.mockResolvedValue(null);
+
+        await expect(
+          service.findAll(profileId, { search, cursor }),
+        ).rejects.toThrow(NotFoundException);
+
+        expect(prismaServiceMock.exercise.findMany).not.toHaveBeenCalled();
+
+        expect(prismaServiceMock.exercise.count).not.toHaveBeenCalled();
       });
     });
   });

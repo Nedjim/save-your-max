@@ -3,9 +3,11 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { PrismaService } from 'src/prisma/prisma.service';
+import { DEFAULT_TAKE } from '../../common/dto/cursor-pagination.dto';
 import { CreateExercisesDto } from './dto/create-exercise.dto';
-import { CursorPaginationDto, DEFAULT_TAKE } from './dto/cursor-paginatin.dto';
+import { FindExercisesDto } from './dto/find-exercises.dto';
 
 @Injectable()
 export class ExercisesService {
@@ -63,8 +65,25 @@ export class ExercisesService {
     return exercise;
   }
 
-  async findAll(profileId: string, cursorPagination: CursorPaginationDto) {
-    const { cursor, take = DEFAULT_TAKE } = cursorPagination;
+  async findAll(profileId: string, cursorPagination: FindExercisesDto) {
+    const { cursor, take = DEFAULT_TAKE, search } = cursorPagination;
+
+    const normalizedSearch = search?.trim();
+
+    const baseWhere: Prisma.ExerciseWhereInput = {
+      profileId,
+    };
+
+    const where: Prisma.ExerciseWhereInput = {
+      profileId,
+      ...baseWhere,
+      ...(normalizedSearch && {
+        title: {
+          contains: normalizedSearch,
+          mode: 'insensitive',
+        },
+      }),
+    };
 
     let cursorTitle: string | undefined;
     let cursorId: string | undefined;
@@ -108,18 +127,14 @@ export class ExercisesService {
           }
         : {};
 
-    const [results, total] = await Promise.all([
+    const [results, total, totalCount] = await Promise.all([
       this.prisma.exercise.findMany({
-        where: {
-          profileId,
-          ...cursorFilter,
-        },
+        where: { ...where, ...cursorFilter },
         orderBy: [{ title: 'asc' }, { id: 'asc' }],
         take: take + 1,
       }),
-      this.prisma.exercise.count({
-        where: { profileId },
-      }),
+      this.prisma.exercise.count({ where }),
+      this.prisma.exercise.count({ where: baseWhere }),
     ]);
 
     const hasMore = results.length > take;
@@ -128,6 +143,7 @@ export class ExercisesService {
     return {
       data,
       total,
+      totalCount,
       nextCursor: hasMore ? data.at(-1)?.id : null,
       hasMore,
     };

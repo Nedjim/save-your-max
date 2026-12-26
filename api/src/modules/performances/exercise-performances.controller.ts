@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
-import { CursorPaginationDto } from './dto/cursor-pagination.dto';
+import { CursorPaginationDto } from 'src/common/dto/cursor-pagination.dto';
 import { PerformanceDto } from './dto/performance.dto';
 import { PerformancesService } from './performances.service';
 

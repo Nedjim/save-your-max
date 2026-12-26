@@ -34,6 +34,7 @@ export const SURFACE_RAISED = '#1D303B';
 export const SURFACE_VARIANT = '#1B3039';
 export const SURFACE_DEEP = '#0B141B';
 export const SURFACE_SLATE = '#344454';
+export const SURFACE_MUTED = '#293943';
 
 export const BORDER = '#294953';
 export const BORDER_STRONG = '#29414B';
