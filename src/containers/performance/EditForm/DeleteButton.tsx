@@ -1,7 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import DeletePerformanceModal from '../../modals/DeleteModal';
+import DeletePerformanceModal from '../DeleteModal';
 import DeleteButton from '@/src/components/Buttons/DeleteButton';
 
 export default function DeletePerformanceButton() {
@@ -13,6 +13,17 @@ export default function DeletePerformanceButton() {
     id: string;
     performanceId: string;
   }>();
+
+  const handleDelete = () => {
+    setDeletePerformance(false);
+
+    router.replace({
+      pathname: '/exercises/[id]',
+      params: {
+        id: exerciseId,
+      },
+    });
+  };
 
   return (
     <>
@@ -26,15 +37,7 @@ export default function DeletePerformanceButton() {
           performanceId={performanceId}
           exerciseId={exerciseId}
           closeModal={() => setDeletePerformance(false)}
-          onDeleted={() => {
-            setDeletePerformance(false);
-            router.replace({
-              pathname: '/exercises/[id]',
-              params: {
-                id: exerciseId,
-              },
-            });
-          }}
+          onDeleted={handleDelete}
         />
       )}
     </>

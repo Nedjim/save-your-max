@@ -1,4 +1,4 @@
-import CreatePerformancePage from '@/src/pages/performances/CreatePerformancePage';
+import CreatePerformancePage from '@/src/pages/performance/Create';
 
 const CreatePerformance = () => {
   return <CreatePerformancePage />;

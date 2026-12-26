@@ -4,8 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet } from 'react-native';
 import { toast } from 'sonner-native';
 import FormErrors from '../../../components/Form/Errors';
-import DeletePerformanceButton from './Actions/DeleteButton';
-import EditPerformanceButton from './Actions/EditButton';
 import { TURQUOISE } from '@/src/constants/colors';
 import { useUpdatePerformance } from '@/src/hooks/performances';
 import { editPerformanceSchema } from '@/src/schemas/performances/edit.schema';
@@ -19,13 +17,15 @@ import {
   hasSetMeasurements,
 } from '@/src/utils/performances';
 import { zodResolver } from '@hookform/resolvers/zod';
-import Controllers from '../controllers';
+import PerformanceControllers from '../Controllers';
+import DeletePerformanceButton from './DeleteButton';
+import EditPerformanceButton from './EditButton';
 
-type EditPerformanceProps = {
+type EditPerformanceFormProps = {
   performance: GetPerformance;
 };
 
-function EditPerformance(props: EditPerformanceProps) {
+export default function EditPerformanceForm(props: EditPerformanceFormProps) {
   const { performance } = props;
   const {
     id: performanceId,
@@ -105,7 +105,7 @@ function EditPerformance(props: EditPerformanceProps) {
       showsVerticalScrollIndicator={false}
       keyboardShouldPersistTaps="handled"
     >
-      <Controllers control={control} metrics={metrics} />
+      <PerformanceControllers control={control} metrics={metrics} />
       <FormErrors control={control} />
       <EditPerformanceButton
         onEdit={() => handleSubmit(onSubmit)()}
@@ -130,5 +130,3 @@ const styles = StyleSheet.create({
     marginTop: 16,
   },
 });
-
-export default EditPerformance;

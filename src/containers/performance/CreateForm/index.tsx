@@ -19,13 +19,15 @@ import {
   hasSetMeasurements,
 } from '@/src/utils/performances';
 import { zodResolver } from '@hookform/resolvers/zod';
-import Controllers from '../controllers';
+import PerformanceControllers from '../Controllers';
 
-type CreatePerformanceProps = {
+type CreatePerformanceFormProps = {
   exercise: Exercise;
 };
 
-function CreatePerformance(props: CreatePerformanceProps) {
+export default function CreatePerformanceForm(
+  props: CreatePerformanceFormProps,
+) {
   const { exercise } = props;
 
   const router = useRouter();
@@ -83,7 +85,7 @@ function CreatePerformance(props: CreatePerformanceProps) {
 
   return (
     <View style={styles.createPerformance}>
-      <Controllers control={control} metrics={metrics} />
+      <PerformanceControllers control={control} metrics={metrics} />
       <FormErrors control={control} />
       <Button
         accessibilityLabel={t('performances.create_button')}
@@ -111,5 +113,3 @@ const styles = StyleSheet.create({
     marginTop: 16,
   },
 });
-
-export default CreatePerformance;

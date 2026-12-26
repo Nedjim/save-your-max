@@ -1,8 +1,7 @@
 import { useRef, useState } from 'react';
 import { Control, useFieldArray, useWatch } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
-import DateController from '../controllers/DateController';
-import SetActions from '../stepper/SetActions';
+import SetActions from '../SetsStepper/SetActions';
 import {
   EditPerformanceFormData,
   EditPerformanceFormValues,
@@ -10,7 +9,8 @@ import {
   ScrollViewRef,
 } from '@/src/types';
 import { hasSetMeasurements } from '@/src/utils/performances';
-import Stepper from '../stepper';
+import SetsStepper from '../SetsStepper';
+import DateController from './DateController';
 import DurationController from './DurationController';
 import InputController from './InputController';
 import RestController from './RestController';
@@ -22,12 +22,14 @@ const DEFAULT_SET: EditPerformanceFormValues['sets'][number] = {
   distance: '',
 };
 
-type ControllersProps = {
+type PerformanceControllersProps = {
   control: Control<EditPerformanceFormValues, unknown, EditPerformanceFormData>;
   metrics: readonly PerformanceFieldsValue[];
 };
 
-function Controllers(props: ControllersProps) {
+export default function PerformanceControllers(
+  props: PerformanceControllersProps,
+) {
   const { metrics, control } = props;
   const scrollRef = useRef<ScrollViewRef | null>(null);
   const [activeSet, setActiveSet] = useState(1);
@@ -69,7 +71,7 @@ function Controllers(props: ControllersProps) {
   return (
     <View style={styles.controllers}>
       <DateController control={control} />
-      <Stepper
+      <SetsStepper
         sets={fields.map((_, index) => index + 1)}
         activeSet={activeSet}
         onSelectSet={setActiveSet}
@@ -126,5 +128,3 @@ const styles = StyleSheet.create({
     gap: 16,
   },
 });
-
-export default Controllers;
