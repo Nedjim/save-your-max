@@ -22,6 +22,10 @@ export const en = {
   modal: {
     delete_warning: 'This action cannot be undone.',
   },
+  filters: {
+    result_one: '{{results}} / {{count}} result',
+    result_other: '{{results}} / {{count}} results',
+  },
   success: {
     saved: 'Your changes have been saved.',
   },
@@ -115,8 +119,6 @@ export const en = {
     best_estimated_one_rm: 'Best Estimated 1RM',
     pr: 'PR',
     history_banner_title: 'History',
-    history_banner_result_one: '{{results}} / {{count}} result',
-    history_banner_result_other: '{{results}} / {{count}} results',
     add_new_button: 'Add a new performance',
     add_new_set: 'Add set',
     set_stepper_title: 'STEPS',

@@ -11,8 +11,9 @@ import {
   getPerformances,
   updatePerformance,
 } from '../services/performances';
-import { DEFAULT_TAKE } from '../utils/performances';
 import { CreatePerformancePayload, UpdatePerformancePayload } from '../types';
+
+export const DEFAULT_TAKE = 10;
 
 export function usePerformances(exerciseId: string) {
   return useInfiniteQuery({

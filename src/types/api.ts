@@ -68,3 +68,15 @@ export type ApiError = {
   statusCode: number;
   code?: string;
 };
+
+export type PaginatedResponse<T> = {
+  data: T[];
+  total: number;
+  nextCursor: string | null;
+  hasMore: boolean;
+};
+
+export type CursorPaginationParams = {
+  cursor?: string;
+  take?: number;
+};

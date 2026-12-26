@@ -22,6 +22,10 @@ export const fr = {
   modal: {
     delete_warning: 'Cette action est irréversible.',
   },
+  filters: {
+    result_one: '{{results}} / {{count}} resultat',
+    result_other: '{{results}} / {{count}} resultats',
+  },
   success: {
     saved: 'Vos modifications ont été enregistrées.',
   },
@@ -119,8 +123,6 @@ export const fr = {
     best_estimated_one_rm: 'Meilleur 1RM estimé',
     pr: 'PR',
     history_banner_title: 'Historique',
-    history_banner_result_one: '{{results}} / {{count}} resultat',
-    history_banner_result_other: '{{results}} / {{count}} resultats',
     add_new_button: 'Ajouter une performance',
     add_new_set: 'Ajouter une série',
     set_stepper_title: 'SÉRIES',

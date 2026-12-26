@@ -1,16 +1,12 @@
 import {
   CreatePerformancePayload,
+  CursorPaginationParams,
   GetPerformance,
   GetPerformancesResponse,
   Performance,
   UpdatePerformancePayload,
 } from '@/src/types';
 import { apiFetch } from './supabase';
-
-type CursorPaginationParams = {
-  cursor?: string;
-  take?: number;
-};
 
 export async function getPerformances(
   exerciseId: string,

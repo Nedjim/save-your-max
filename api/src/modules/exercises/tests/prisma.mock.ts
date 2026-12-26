@@ -3,5 +3,7 @@ export const prismaServiceMock = {
     create: jest.fn(),
     deleteMany: jest.fn(),
     findMany: jest.fn(),
+    findFirst: jest.fn(),
+    count: jest.fn(),
   },
 };

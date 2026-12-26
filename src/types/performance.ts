@@ -1,6 +1,7 @@
 import { ScrollView } from 'react-native';
 import * as z from 'zod';
 import { editPerformanceSchema } from '../schemas/performances/edit.schema';
+import { PaginatedResponse } from './api';
 import { Exercise } from './exercise';
 
 /**
@@ -140,12 +141,8 @@ export type PerformanceSetFormValues =
 
 export type PerformanceSetFormData = EditPerformanceFormData['sets'][number];
 
-export type GetPerformancesResponse = {
+export type GetPerformancesResponse = PaginatedResponse<Performance> & {
   exercise: Pick<Exercise, 'id' | 'title' | 'prCalculations'>;
-  data: Performance[];
-  total: number;
-  nextCursor: string | null;
-  hasMore: boolean;
 };
 
 export type GetPerformance = Performance & {

@@ -5,12 +5,14 @@ import {
   Get,
   Param,
   Post,
+  Query,
   Req,
   UseGuards,
 } from '@nestjs/common';
 import { SupabaseAuthGuard } from '../auth/jwt-auth.guard';
 import { ProfileGuard } from '../auth/profile.guard';
 import { CreateExercisesDto } from './dto/create-exercise.dto';
+import { CursorPaginationDto } from './dto/cursor-paginatin.dto';
 import { ExercisesService } from './exercises.service';
 
 @Controller('exercises')
@@ -34,7 +36,7 @@ export class ExercisesController {
   }
 
   @Get()
-  findAll(@Req() req) {
-    return this.exercisesService.findAll(req.profile.id);
+  findAll(@Req() req, @Query() cursorPagination: CursorPaginationDto) {
+    return this.exercisesService.findAll(req.profile.id, cursorPagination);
   }
 }

@@ -1,3 +1,5 @@
+import { PaginatedResponse } from './api';
+
 /**
  * Represents required entry to create an exercise
  */
@@ -36,3 +38,5 @@ export type Exercise = {
 };
 
 export type PRCalculation = 'CHARGE' | 'DURATION' | 'DISTANCE';
+
+export type GetExercisesResponse = PaginatedResponse<Exercise>;

@@ -1,41 +1,37 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
-import SortMenu from '../../SortMenu';
-import { SortType } from '../../SortMenu/options';
-import { TEXT_MUTED } from '@/src/constants/colors';
+import { SortType } from './SortMenu/options';
+import { DEFAULT_TEXT_COLOR } from '@/src/constants/colors';
+import SortMenu from './SortMenu';
 
-type ExercisesToolbarProps = {
-  count: number;
-  sort: SortType;
-  onSortChange: (sort: SortType) => void;
+type SortToolbarProps = {
+  results: number;
+  total: number;
 };
 
-export default function ExercisesToolbar(props: ExercisesToolbarProps) {
-  const { count, sort, onSortChange } = props;
-
+export default function SortToolbar(props: SortToolbarProps) {
   const { t } = useTranslation();
+  const { results, total } = props;
+  const [sort] = useState<SortType>('name-asc'); // setSort
+
   const [visible, setVisible] = useState(false);
 
   const openMenu = () => setVisible(true);
   const closeMenu = () => setVisible(false);
 
-  const handleSortChange = (value: SortType) => {
-    closeMenu();
-
-    if (value !== sort) {
-      onSortChange(value);
-    }
-  };
-
   return (
     <View style={styles.toolbar}>
-      <Text style={styles.count}>{t('exercises.count', { count })}</Text>
-
+      <Text style={styles.count}>
+        {t('filters.result', {
+          results: results,
+          count: total,
+        })}
+      </Text>
       <SortMenu
         sort={sort}
         visible={visible}
-        onSortChange={handleSortChange}
+        onSortChange={() => {}}
         onPress={openMenu}
         onClose={closeMenu}
       />
@@ -51,8 +47,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   count: {
-    color: TEXT_MUTED,
+    color: DEFAULT_TEXT_COLOR,
     fontSize: 14,
-    fontWeight: '600',
   },
 });
