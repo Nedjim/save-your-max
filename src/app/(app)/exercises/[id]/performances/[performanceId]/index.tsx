@@ -1,7 +1,7 @@
-import PerformanceDetailPage from '@/src/pages/performances/PerformanceDetailPage';
+import PerformanceOverviewPage from '@/src/pages/performance/Overview';
 
 const Performance = () => {
-  return <PerformanceDetailPage />;
+  return <PerformanceOverviewPage />;
 };
 
 export default Performance;

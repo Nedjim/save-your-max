@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
-import EditSetsButton from '../Actions/EditSetsButton';
+import EditSetsButton from './EditSetsButton';
 import DefaultText from '@/src/components/DefaultText';
 import { MUTED } from '@/src/constants/colors';
 

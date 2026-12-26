@@ -1,4 +1,4 @@
-import EditPerformancePage from '@/src/pages/performances/EditPerformancePage';
+import EditPerformancePage from '@/src/pages/performance/Edit';
 
 const EditPerformance = () => {
   return <EditPerformancePage />;

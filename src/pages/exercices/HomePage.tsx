@@ -1,5 +1,5 @@
+import Wrapper from '../../components/Wrapper';
 import Exercises from '../../containers/exercises';
-import Wrapper from '../Wrapper';
 
 const HomePage = () => {
   return (

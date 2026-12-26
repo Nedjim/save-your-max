@@ -1,5 +1,5 @@
-import HomePage from '@/src/pages/performances/HomePage';
+import PerformancesOverviewPage from '@/src/pages/performances/Overview';
 
 export default function Performances() {
-  return <HomePage />;
+  return <PerformancesOverviewPage />;
 }

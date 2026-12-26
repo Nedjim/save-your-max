@@ -1,12 +1,12 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import Wrapper from '../../components/Wrapper';
 import Error from '@/src/components/Error';
 import Loader from '@/src/components/Loader';
-import CreatePerformance from '@/src/containers/performances/create';
+import CreatePerformanceForm from '@/src/containers/performance/CreateForm';
 import { useExercise } from '@/src/hooks/exercises';
-import Wrapper from '../Wrapper';
 
-const CreatePerformancePage = () => {
+export default function CreatePerformancePage() {
   const { t } = useTranslation();
 
   const { id: exerciseId } = useLocalSearchParams<{ id: string }>();
@@ -26,9 +26,7 @@ const CreatePerformancePage = () => {
 
   return (
     <Wrapper>
-      <CreatePerformance exercise={data} />
+      <CreatePerformanceForm exercise={data} />
     </Wrapper>
   );
-};
-
-export default CreatePerformancePage;
+}

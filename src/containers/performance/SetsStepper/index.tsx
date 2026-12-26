@@ -6,14 +6,14 @@ import { WHITE } from '@/src/constants/colors';
 import { ScrollViewRef } from '@/src/types';
 import Sets from './Sets';
 
-type StepperProps = {
+type SetsStepperProps = {
   sets: number[];
   activeSet: number;
   onSelectSet: (setNumber: number) => void;
   scrollRef: React.RefObject<ScrollViewRef | null>;
 };
 
-export default function Stepper(props: StepperProps) {
+export default function SetsStepper(props: SetsStepperProps) {
   const { sets, activeSet, onSelectSet, scrollRef } = props;
   const { t } = useTranslation();
 

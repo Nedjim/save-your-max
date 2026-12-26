@@ -1,5 +1,5 @@
+import Wrapper from '../../components/Wrapper';
 import CreateExercise from '@/src/containers/exercises/CreateExercise';
-import Wrapper from '../Wrapper';
 
 const CreateExercisePage = () => {
   return (
