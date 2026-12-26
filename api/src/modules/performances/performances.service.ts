@@ -4,8 +4,11 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
+import {
+  CursorPaginationDto,
+  DEFAULT_TAKE,
+} from 'src/common/dto/cursor-pagination.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
-import { CursorPaginationDto, DEFAULT_TAKE } from './dto/cursor-pagination.dto';
 import { SetDto } from './dto/performance-set.dto';
 import { PerformanceDto } from './dto/performance.dto';
 import { UpdateSetDto } from './dto/update-performance-set.dto';

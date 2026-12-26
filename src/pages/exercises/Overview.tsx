@@ -1,18 +1,23 @@
 import { useRouter } from 'expo-router';
+import { useDeferredValue, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import Wrapper from '../../components/Wrapper';
 import AddMoreButton from '@/src/components/Buttons/AddMoreButton';
 import Error from '@/src/components/Error';
 import Loader from '@/src/components/Loader';
-import Search from '@/src/components/Search';
 import ExercisesEmptyState from '@/src/containers/exercises/EmptyState';
 import ExerciseList from '@/src/containers/exercises/List';
 import MetricsFilters from '@/src/containers/exercises/MetricsFilters';
+import Search from '@/src/containers/Search';
+import SearchEmptyState from '@/src/containers/Search/EmptyState';
 import SortToolbar from '@/src/containers/SortToolbar';
 import { useExercises } from '@/src/hooks/exercises';
 
 export default function ExercisesOverviewPage() {
+  const [search, setSearch] = useState('');
+  const debouncedSearch = useDeferredValue(search);
+
   const {
     data: exercisesData,
     isPending,
@@ -20,11 +25,12 @@ export default function ExercisesOverviewPage() {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = useExercises();
+  } = useExercises(debouncedSearch);
+
   const { t } = useTranslation();
   const router = useRouter();
 
-  if (isPending) {
+  if (isPending && !exercisesData) {
     return <Loader />;
   }
 
@@ -38,34 +44,44 @@ export default function ExercisesOverviewPage() {
     return <Error message={t('exercises.load_error')} />;
   }
 
-  const { total } = firstPage;
+  const { total, totalCount } = firstPage;
+
+  if (totalCount === 0) {
+    return <ExercisesEmptyState />;
+  }
 
   const exercises = exercisesData.pages.flatMap((page) => page.data);
 
-  if (total === 0) {
-    return <ExercisesEmptyState />;
-  }
+  const handleResetFilters = () => {
+    setSearch('');
+  };
+
+  const handleLoadMore = () => {
+    if (!isFetchingNextPage && hasNextPage) {
+      fetchNextPage();
+    }
+  };
 
   return (
     <Wrapper>
       <View style={styles.exercises}>
         <Search
-          value=""
+          value={search}
           placeholder={t('exercises.search_placeholder')}
-          onChange={() => {}}
+          onChange={setSearch}
         />
         <MetricsFilters value={[]} onChange={() => {}} />
         <SortToolbar results={exercises.length} total={total} />
-        <ExerciseList
-          exercises={exercises}
-          hasNextPage={hasNextPage}
-          isFetchingNextPage={isFetchingNextPage}
-          onLoadMore={() => {
-            if (!isFetchingNextPage && hasNextPage) {
-              fetchNextPage();
-            }
-          }}
-        />
+        {total === 0 ? (
+          <SearchEmptyState onReset={handleResetFilters} />
+        ) : (
+          <ExerciseList
+            exercises={exercises}
+            hasNextPage={hasNextPage}
+            isFetchingNextPage={isFetchingNextPage}
+            onLoadMore={handleLoadMore}
+          />
+        )}
         <AddMoreButton
           label={t('exercises.add_new')}
           onPress={() => router.push('/exercises/create')}

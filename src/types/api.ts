@@ -72,6 +72,7 @@ export type ApiError = {
 export type PaginatedResponse<T> = {
   data: T[];
   total: number;
+  totalCount: number;
   nextCursor: string | null;
   hasMore: boolean;
 };

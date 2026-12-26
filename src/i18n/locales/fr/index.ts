@@ -25,6 +25,11 @@ export const fr = {
   filters: {
     result_one: '{{results}} / {{count}} resultat',
     result_other: '{{results}} / {{count}} resultats',
+    no_results_title: 'Aucun résultat',
+    no_results_description:
+      "Nous n'avons trouvé aucun exercice correspondant à ta recherche ou à tes filtres.",
+    reset_filters: 'Réinitialiser les filtres',
+    clear_search: 'Effacer la recherche',
   },
   success: {
     saved: 'Vos modifications ont été enregistrées.',
@@ -152,8 +157,13 @@ export const fr = {
   },
   exercises: {
     navigation_title: 'Exercices',
+    add_first: 'Ajouter mon premier exercice',
     add_new: 'Ajouter un exercice',
     load_error: 'Impossible de charger les exercices.',
+    empty_title: 'Tout commence ici !',
+    empty_description:
+      'Chaque progression commence par une première répétition. Ajoute ton premier exercice et construis tes prochains records.',
+    empty_tagline: 'Ton seul adversaire : ton ancien toi.',
     create_page_title: 'Créer un exercice',
     create_title_label: "Nom de l'exercice",
     create_title_placeholder: 'Ex: Squat, développé couché...',

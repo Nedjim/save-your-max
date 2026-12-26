@@ -2,7 +2,7 @@ import { CreateExercisePayload, CursorPaginationParams, Exercise, GetExercisesRe
 import { apiFetch } from './supabase';
 
 export async function getExercises(
-  params: CursorPaginationParams,
+  params: CursorPaginationParams & { search?: string },
 ) {
   return await apiFetch<GetExercisesResponse>({
     endpoint: 'exercises',

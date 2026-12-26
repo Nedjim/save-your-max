@@ -1,4 +1,5 @@
 import {
+  keepPreviousData,
   useInfiniteQuery,
   useMutation,
   useQuery,
@@ -14,19 +15,18 @@ import {
 
 export const DEFAULT_TAKE = 10;
 
-export function useExercises() {
+export function useExercises(search: string) {
   return useInfiniteQuery({
-    queryKey: ['exercises'],
-
+    queryKey: ['exercises', { search }],
     queryFn: ({ pageParam }) =>
       getExercises({
         cursor: pageParam,
         take: DEFAULT_TAKE,
+        search,
       }),
-
     initialPageParam: undefined as string | undefined,
-
     getNextPageParam: (lastPage) => lastPage.nextCursor ?? undefined,
+    placeholderData: keepPreviousData,
   });
 }
 

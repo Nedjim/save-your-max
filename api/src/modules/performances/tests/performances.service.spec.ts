@@ -1,7 +1,7 @@
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
+import { DEFAULT_TAKE } from 'src/common/dto/cursor-pagination.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
-import { DEFAULT_TAKE } from '../dto/cursor-pagination.dto';
 import { SetDto } from '../dto/performance-set.dto';
 import { PerformanceDto } from '../dto/performance.dto';
 import { UpdatePerformanceDto } from '../dto/update-performance.dto';

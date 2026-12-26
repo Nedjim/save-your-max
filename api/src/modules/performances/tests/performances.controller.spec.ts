@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { CursorPaginationDto } from '../dto/cursor-pagination.dto';
+import { CursorPaginationDto } from 'src/common/dto/cursor-pagination.dto';
 import { PerformanceDto } from '../dto/performance.dto';
 import { ExercisePerformanceController } from '../exercise-performances.controller';
 import { PerformancesService } from '../performances.service';

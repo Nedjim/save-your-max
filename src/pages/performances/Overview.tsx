@@ -7,11 +7,11 @@ import AddMoreButton from '@/src/components/Buttons/AddMoreButton';
 import DefaultText from '@/src/components/DefaultText';
 import Error from '@/src/components/Error';
 import Loader from '@/src/components/Loader';
-import Search from '@/src/components/Search';
 import { TURQUOISE } from '@/src/constants/colors';
 import PerformancesEmptyState from '@/src/containers/performances/EmptyState';
 import PerformanceList from '@/src/containers/performances/List';
 import PerformanceSummary from '@/src/containers/performances/Summary';
+import Search from '@/src/containers/Search';
 import SortToolbar from '@/src/containers/SortToolbar';
 import { usePerformances } from '@/src/hooks/performances';
 
