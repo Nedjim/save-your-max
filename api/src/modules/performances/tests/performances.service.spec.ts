@@ -593,6 +593,11 @@ describe('PerformancesService', () => {
   // ---------------------------------------------------------------------------
 
   describe('findAll', () => {
+    const expectedExercise = {
+      id: 'exercise-123',
+      title: 'Bench Press',
+    };
+
     const expectedPerformances = [
       {
         id: 'performance-2',
@@ -644,8 +649,12 @@ describe('PerformancesService', () => {
         },
       });
 
+      expect(mockPrismaService.performance.findFirst).not.toHaveBeenCalled();
+
       expect(mockPrismaService.performance.findMany).toHaveBeenCalledWith({
-        where: { exerciseId },
+        where: {
+          AND: [{ exerciseId }, {}],
+        },
         include: { sets: true },
         orderBy: [{ date: 'desc' }, { id: 'desc' }],
         take: 11,
@@ -657,15 +666,43 @@ describe('PerformancesService', () => {
 
       expect(result).toEqual({
         data: expectedPerformances,
-        exercise: {
-          id: 'exercise-123',
-          title: 'Bench Press',
-        },
+        exercise: expectedExercise,
         total: 2,
         nextCursor: null,
         hasMore: false,
       });
     });
+
+    it.each(['date-asc', 'date-desc'] as const)(
+      'should sort performances by %s',
+      async (sortBy) => {
+        mockPrismaService.performance.findMany.mockResolvedValue(
+          expectedPerformances,
+        );
+
+        mockPrismaService.performance.count.mockResolvedValue(2);
+
+        await service.findAll(exerciseId, {
+          take: 10,
+          sortBy,
+        });
+
+        const direction = sortBy === 'date-asc' ? 'asc' : 'desc';
+
+        expect(mockPrismaService.performance.findMany).toHaveBeenCalledWith({
+          where: {
+            AND: [{ exerciseId }, {}],
+          },
+          include: { sets: true },
+          orderBy: [{ date: direction }, { id: 'desc' }],
+          take: 11,
+        });
+
+        expect(mockPrismaService.performance.count).toHaveBeenCalledWith({
+          where: { exerciseId },
+        });
+      },
+    );
 
     it('should return an empty array and zero total when there are no performances', async () => {
       mockPrismaService.performance.findMany.mockResolvedValue([]);
@@ -675,10 +712,7 @@ describe('PerformancesService', () => {
 
       expect(result).toEqual({
         data: [],
-        exercise: {
-          id: 'exercise-123',
-          title: 'Bench Press',
-        },
+        exercise: expectedExercise,
         total: 0,
         nextCursor: null,
         hasMore: false,
@@ -711,7 +745,9 @@ describe('PerformancesService', () => {
       const result = await service.findAll(exerciseId, { take: 2 });
 
       expect(mockPrismaService.performance.findMany).toHaveBeenCalledWith({
-        where: { exerciseId },
+        where: {
+          AND: [{ exerciseId }, {}],
+        },
         include: { sets: true },
         orderBy: [{ date: 'desc' }, { id: 'desc' }],
         take: 3,
@@ -719,17 +755,14 @@ describe('PerformancesService', () => {
 
       expect(result).toEqual({
         data: performances.slice(0, 2),
-        exercise: {
-          id: 'exercise-123',
-          title: 'Bench Press',
-        },
+        exercise: expectedExercise,
         total: 3,
         nextCursor: 'performance-1',
         hasMore: true,
       });
     });
 
-    it('should return the next page using the cursor', async () => {
+    it('should return the next page using the cursor with the default sorting', async () => {
       const cursorDate = new Date('2026-11-20T10:00:00.000Z');
 
       mockPrismaService.performance.findFirst.mockResolvedValue({
@@ -768,12 +801,16 @@ describe('PerformancesService', () => {
 
       expect(mockPrismaService.performance.findMany).toHaveBeenCalledWith({
         where: {
-          exerciseId,
-          OR: [
-            { date: { lt: cursorDate } },
+          AND: [
+            { exerciseId },
             {
-              date: cursorDate,
-              id: { lt: performanceId },
+              OR: [
+                { date: { lt: cursorDate } },
+                {
+                  date: cursorDate,
+                  id: { lt: performanceId },
+                },
+              ],
             },
           ],
         },
@@ -782,17 +819,93 @@ describe('PerformancesService', () => {
         take: 11,
       });
 
+      expect(mockPrismaService.performance.count).toHaveBeenCalledWith({
+        where: { exerciseId },
+      });
+
       expect(result).toEqual({
         data: [nextPerformance],
-        exercise: {
-          id: 'exercise-123',
-          title: 'Bench Press',
-        },
+        exercise: expectedExercise,
         total: 3,
         nextCursor: null,
         hasMore: false,
       });
     });
+
+    it.each([
+      {
+        sortBy: 'date-asc',
+        operator: 'gt',
+        direction: 'asc',
+      },
+      {
+        sortBy: 'date-desc',
+        operator: 'lt',
+        direction: 'desc',
+      },
+    ] as const)(
+      'should apply the correct cursor filter for $sortBy',
+      async ({ sortBy, operator, direction }) => {
+        const cursorDate = new Date('2026-11-20T10:00:00.000Z');
+
+        mockPrismaService.performance.findFirst.mockResolvedValue({
+          id: performanceId,
+          date: cursorDate,
+        });
+
+        mockPrismaService.performance.findMany.mockResolvedValue([]);
+        mockPrismaService.performance.count.mockResolvedValue(3);
+
+        const result = await service.findAll(exerciseId, {
+          cursor: performanceId,
+          take: 10,
+          sortBy,
+        });
+
+        expect(mockPrismaService.performance.findFirst).toHaveBeenCalledWith({
+          where: {
+            id: performanceId,
+            exerciseId,
+          },
+          select: {
+            id: true,
+            date: true,
+          },
+        });
+
+        expect(mockPrismaService.performance.findMany).toHaveBeenCalledWith({
+          where: {
+            AND: [
+              { exerciseId },
+              {
+                OR: [
+                  { date: { [operator]: cursorDate } },
+                  {
+                    date: cursorDate,
+                    id: { lt: performanceId },
+                  },
+                ],
+              },
+            ],
+          },
+          include: { sets: true },
+          orderBy: [{ date: direction }, { id: 'desc' }],
+          take: 11,
+        });
+
+        expect(mockPrismaService.performance.count).toHaveBeenCalledWith({
+          where: { exerciseId },
+        });
+
+        expect(result).toEqual({
+          data: [],
+          exercise: expectedExercise,
+          total: 3,
+          nextCursor: null,
+          hasMore: false,
+        });
+      },
+    );
 
     it('should throw NotFoundException when the cursor does not exist', async () => {
       mockPrismaService.performance.findFirst.mockResolvedValue(null);
@@ -814,11 +927,14 @@ describe('PerformancesService', () => {
 
       await service.findAll(exerciseId, {});
 
-      expect(mockPrismaService.performance.findMany).toHaveBeenCalledWith(
-        expect.objectContaining({
-          take: DEFAULT_TAKE + 1,
-        }),
-      );
+      expect(mockPrismaService.performance.findMany).toHaveBeenCalledWith({
+        where: {
+          AND: [{ exerciseId }, {}],
+        },
+        include: { sets: true },
+        orderBy: [{ date: 'desc' }, { id: 'desc' }],
+        take: DEFAULT_TAKE + 1,
+      });
     });
 
     it('should throw NotFoundException when the exercise does not exist', async () => {
@@ -828,6 +944,7 @@ describe('PerformancesService', () => {
         `Exercise with id ${exerciseId} not found`,
       );
 
+      expect(mockPrismaService.performance.findFirst).not.toHaveBeenCalled();
       expect(mockPrismaService.performance.findMany).not.toHaveBeenCalled();
       expect(mockPrismaService.performance.count).not.toHaveBeenCalled();
     });

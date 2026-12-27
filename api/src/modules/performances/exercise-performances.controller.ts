@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
-import { CursorPaginationDto } from 'src/common/dto/cursor-pagination.dto';
+import { FindPerformancesDto } from './dto/find-performance.dto';
 import { PerformanceDto } from './dto/performance.dto';
 import { PerformancesService } from './performances.service';
 
@@ -20,7 +20,7 @@ export class ExercisePerformanceController {
   @Get()
   findAll(
     @Param('exerciseId') exerciseId: string,
-    @Query() pagination: CursorPaginationDto,
+    @Query() pagination: FindPerformancesDto,
   ) {
     return this.performancesService.findAll(exerciseId, pagination);
   }

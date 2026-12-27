@@ -4,15 +4,15 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
-import {
-  CursorPaginationDto,
-  DEFAULT_TAKE,
-} from 'src/common/dto/cursor-pagination.dto';
+import { DEFAULT_TAKE } from 'src/common/dto/cursor-pagination.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
+import { FindPerformancesDto } from './dto/find-performance.dto';
 import { SetDto } from './dto/performance-set.dto';
 import { PerformanceDto } from './dto/performance.dto';
 import { UpdateSetDto } from './dto/update-performance-set.dto';
 import { UpdatePerformanceDto } from './dto/update-performance.dto';
+import { DEFAULT_PERFORMANCE_SORT_VALUE } from './types';
+import { getPerformanceSortQuery } from './utils/get-performances-sort-query';
 
 @Injectable()
 export class PerformancesService {
@@ -159,8 +159,12 @@ export class PerformancesService {
     });
   }
 
-  async findAll(exerciseId: string, cursorPagination: CursorPaginationDto) {
-    const { cursor, take = DEFAULT_TAKE } = cursorPagination;
+  async findAll(exerciseId: string, cursorPagination: FindPerformancesDto) {
+    const {
+      cursor,
+      take = DEFAULT_TAKE,
+      sortBy = DEFAULT_PERFORMANCE_SORT_VALUE,
+    } = cursorPagination;
 
     const exercise = await this.prisma.exercise.findUnique({
       where: { id: exerciseId },
@@ -175,54 +179,40 @@ export class PerformancesService {
       throw new NotFoundException(`Exercise with id ${exerciseId} not found`);
     }
 
-    let cursorDate: Date | undefined;
-    let cursorId: string | undefined;
+    const cursorPerformance = cursor
+      ? await this.prisma.performance.findFirst({
+          where: {
+            id: cursor,
+            exerciseId,
+          },
+          select: {
+            id: true,
+            date: true,
+          },
+        })
+      : undefined;
 
-    if (cursor) {
-      const cursorPerformance = await this.prisma.performance.findFirst({
-        where: {
-          id: cursor,
-          exerciseId,
-        },
-        select: {
-          id: true,
-          date: true,
-        },
-      });
-
-      if (!cursorPerformance) {
-        throw new NotFoundException('Cursor not found');
-      }
-
-      cursorDate = cursorPerformance.date;
-      cursorId = cursorPerformance.id;
+    if (cursor && !cursorPerformance) {
+      throw new NotFoundException('Cursor not found');
     }
 
-    const cursorFilter =
-      cursorDate && cursorId
-        ? {
-            OR: [
-              { date: { lt: cursorDate } },
-              {
-                date: cursorDate,
-                id: { lt: cursorId },
-              },
-            ],
-          }
-        : {};
+    const { orderBy, cursorFilter } = getPerformanceSortQuery(
+      sortBy,
+      cursorPerformance ?? undefined,
+    );
 
     const [results, total] = await Promise.all([
       this.prisma.performance.findMany({
         where: {
-          exerciseId,
-          ...cursorFilter,
+          AND: [{ exerciseId }, cursorFilter],
         },
         include: {
           sets: true,
         },
-        orderBy: [{ date: 'desc' }, { id: 'desc' }],
+        orderBy,
         take: take + 1,
       }),
+
       this.prisma.performance.count({
         where: { exerciseId },
       }),

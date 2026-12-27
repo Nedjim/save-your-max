@@ -5,11 +5,14 @@ import {
   GetPerformancesResponse,
   UpdatePerformancePayload,
 } from '../types/performances/api';
+import { PerformancesSortType } from '../types/performances/filters';
 import { apiFetch } from './supabase';
 
 export async function getPerformances(
   exerciseId: string,
-  params: CursorPaginationParams,
+  params: CursorPaginationParams & {
+    sortBy?: PerformancesSortType;
+  },
 ) {
   return await apiFetch<GetPerformancesResponse>({
     endpoint: `exercises/${exerciseId}/performances`,

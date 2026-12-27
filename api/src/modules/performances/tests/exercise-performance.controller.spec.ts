@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { CursorPaginationDto } from 'src/common/dto/cursor-pagination.dto';
+import { FindPerformancesDto } from '../dto/find-performance.dto';
 import { PerformanceDto } from '../dto/performance.dto';
 import { ExercisePerformanceController } from '../exercise-performances.controller';
 import { PerformancesService } from '../performances.service';
@@ -119,6 +119,11 @@ describe('ExercisePerformanceController', () => {
 
   describe('findAll', () => {
     const expectedResult = {
+      exercise: {
+        id: exerciseId,
+        title: 'Bench Press',
+        prCalculations: ['CHARGE'],
+      },
       data: [
         {
           id: 'performance-123',
@@ -148,7 +153,7 @@ describe('ExercisePerformanceController', () => {
     };
 
     it('should return paginated performances with their sets', async () => {
-      const pagination: CursorPaginationDto = {
+      const pagination: FindPerformancesDto = {
         take: 10,
       };
 
@@ -166,10 +171,11 @@ describe('ExercisePerformanceController', () => {
       expect(result).toEqual(expectedResult);
     });
 
-    it('should pass cursor and take parameters to the service', async () => {
-      const pagination: CursorPaginationDto = {
+    it('should pass cursor, take and sortBy parameters to the service', async () => {
+      const pagination: FindPerformancesDto = {
         cursor: 'performance-123',
         take: 5,
+        sortBy: 'date-desc',
       };
 
       mockPerformancesService.findAll.mockResolvedValue(expectedResult);
@@ -182,8 +188,27 @@ describe('ExercisePerformanceController', () => {
       );
     });
 
+    it.each(['date-asc', 'date-desc'] as const)(
+      'should pass %s sorting to the service',
+      async (sortBy) => {
+        const pagination: FindPerformancesDto = {
+          take: 10,
+          sortBy,
+        };
+
+        mockPerformancesService.findAll.mockResolvedValue(expectedResult);
+
+        await controller.findAll(exerciseId, pagination);
+
+        expect(mockPerformancesService.findAll).toHaveBeenCalledWith(
+          exerciseId,
+          pagination,
+        );
+      },
+    );
+
     it('should propagate errors from the service', async () => {
-      const pagination: CursorPaginationDto = {
+      const pagination: FindPerformancesDto = {
         cursor: 'invalid-cursor',
         take: 10,
       };

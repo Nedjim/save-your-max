@@ -15,20 +15,28 @@ import {
   CreatePerformancePayload,
   UpdatePerformancePayload,
 } from '../types/performances/api';
+import { PerformancesSortType } from '../types/performances/filters';
 
 export const DEFAULT_TAKE = 10;
 
-export function usePerformances(exerciseId: string) {
+export function usePerformances(
+  exerciseId: string,
+  sortBy: PerformancesSortType,
+) {
   return useInfiniteQuery({
-    queryKey: ['exercises', 'performances', exerciseId],
+    queryKey: ['exercises', 'performances', exerciseId, sortBy],
 
     queryFn: ({ pageParam }) =>
       getPerformances(exerciseId, {
         cursor: pageParam,
         take: DEFAULT_TAKE,
+        sortBy,
       }),
+
     initialPageParam: undefined as string | undefined,
+
     getNextPageParam: (lastPage) => lastPage.nextCursor ?? undefined,
+
     enabled: !!exerciseId,
   });
 }
