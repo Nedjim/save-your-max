@@ -171,7 +171,7 @@ export class PerformancesService {
       select: {
         id: true,
         title: true,
-        prCalculations: true,
+        metrics: true,
       },
     });
 
@@ -240,7 +240,7 @@ export class PerformancesService {
         sets: true,
         exercise: {
           select: {
-            prCalculations: true,
+            metrics: true,
             title: true,
           },
         },

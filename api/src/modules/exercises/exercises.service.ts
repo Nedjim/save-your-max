@@ -20,7 +20,7 @@ export class ExercisesService {
       return await this.prisma.exercise.create({
         data: {
           title: dto.title.trim(),
-          prCalculations: dto.prCalculations ?? [],
+          metrics: dto.metrics ?? [],
           profile: {
             connect: { id: profileId },
           },
@@ -91,7 +91,7 @@ export class ExercisesService {
         },
       }),
       ...(metrics?.length && {
-        prCalculations: {
+        metrics: {
           hasEvery: metrics,
         },
       }),

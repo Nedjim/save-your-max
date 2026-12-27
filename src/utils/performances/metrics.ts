@@ -1,17 +1,14 @@
 import { PERFORMANCE_FIELDS } from '../../constants/performances/metrics';
-import { PRCalculation } from '../../types/exercises';
+import { Metric } from '../../types/exercises';
 import { METRICS_CONFIG } from '@/src/constants/exercises/metric-theme';
 import { Performance } from '@/src/types/performances';
 import { PerformanceFieldsValue } from '@/src/types/performances/forms';
 
-export const getPerformanceFields = (metric: PRCalculation) => {
+export const getPerformanceFields = (metric: Metric) => {
   return PERFORMANCE_FIELDS[metric];
 };
 
-export const getMetricValue = (
-  performance: Performance,
-  metric: PRCalculation,
-) => {
+export const getMetricValue = (performance: Performance, metric: Metric) => {
   const values = performance.sets
     .map((set) => {
       switch (metric) {

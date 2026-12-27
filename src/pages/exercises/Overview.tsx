@@ -13,7 +13,7 @@ import ExerciseList from '@/src/containers/exercises/List';
 import MetricsFilters from '@/src/containers/exercises/MetricsFilters';
 import ExercisesSortToolbar from '@/src/containers/exercises/Sort';
 import { useExercises } from '@/src/hooks/exercises';
-import { PRCalculation } from '@/src/types/exercises';
+import { Metric } from '@/src/types/exercises';
 import { ExercisesSortType } from '@/src/types/exercises/filters';
 
 export default function ExercisesOverviewPage() {
@@ -21,7 +21,7 @@ export default function ExercisesOverviewPage() {
   const debouncedSearch = useDeferredValue(search);
 
   const [sortBy, setSortBy] = useState<ExercisesSortType>('name-asc');
-  const [metrics, setMetrics] = useState<PRCalculation[]>([]);
+  const [metrics, setMetrics] = useState<Metric[]>([]);
 
   const {
     data: exercisesData,

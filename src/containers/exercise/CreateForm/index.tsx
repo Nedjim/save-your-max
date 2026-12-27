@@ -35,7 +35,7 @@ export default function CreateExerciseForm() {
     resolver: zodResolver(createExerciseSchema),
     defaultValues: {
       title: '',
-      prCalculations: [],
+      metrics: [],
     },
   });
 
@@ -77,7 +77,7 @@ export default function CreateExerciseForm() {
 
       <Controller
         control={control}
-        name="prCalculations"
+        name="metrics"
         render={({ field: { value, onChange } }) => (
           <View style={styles.controller}>
             <Label

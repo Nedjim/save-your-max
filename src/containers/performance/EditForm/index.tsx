@@ -42,9 +42,9 @@ export default function EditPerformanceForm(props: EditPerformanceFormProps) {
     performanceId,
   );
 
-  const { prCalculations } = exercise;
+  const exerciseMetrics = exercise.metrics;
 
-  const metrics = prCalculations.flatMap((metric) =>
+  const metrics = exerciseMetrics.flatMap((metric) =>
     getPerformanceFields(metric),
   );
 

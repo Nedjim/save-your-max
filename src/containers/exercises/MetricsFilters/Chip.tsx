@@ -8,11 +8,11 @@ import {
   GREY,
   SURFACE_DARK,
 } from '@/src/constants/common/colors';
-import { PRCalculation } from '@/src/types/exercises';
+import { Metric } from '@/src/types/exercises';
 import FilterLabel from './Label';
 
 type ChipProps = {
-  value?: PRCalculation;
+  value?: Metric;
   selected: boolean;
   onPress: () => void;
   icon?: keyof typeof Ionicons.glyphMap;

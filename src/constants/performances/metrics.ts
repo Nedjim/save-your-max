@@ -1,8 +1,8 @@
-import { PRCalculation } from '@/src/types/exercises';
+import { Metric } from '@/src/types/exercises';
 import { PerformanceFieldsValue } from '@/src/types/performances/forms';
 
 export const PERFORMANCE_FIELDS: Record<
-  PRCalculation,
+  Metric,
   readonly PerformanceFieldsValue[]
 > = {
   WEIGHT: ['weight'],

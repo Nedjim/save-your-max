@@ -8,7 +8,7 @@ import {
   WHITE,
 } from '@/src/constants/common/colors';
 import { METRICS_CONFIG } from '@/src/constants/exercises/metric-theme';
-import { PRCalculation } from '@/src/types/exercises';
+import { Metric } from '@/src/types/exercises';
 import { Performance } from '@/src/types/performances';
 import { PerformanceFieldsValue } from '@/src/types/performances/forms';
 import { formatTableMetric } from '@/src/utils/performances/metrics';
@@ -32,7 +32,7 @@ export default function SetsTableRow(props: SetsTableRowProps) {
       </View>
 
       {metrics.map((metric) => {
-        const configKey = metric.toUpperCase() as PRCalculation;
+        const configKey = metric.toUpperCase() as Metric;
         const config = METRICS_CONFIG[configKey];
 
         return (

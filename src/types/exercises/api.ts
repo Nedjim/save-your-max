@@ -1,10 +1,10 @@
 import { PaginatedResponse } from '../common/api';
-import { Exercise, PRCalculation } from '.';
+import { Exercise, Metric } from '.';
 import { ExercisesSortType } from './filters';
 
 export type CreateExercisePayload = {
   title: string;
-  prCalculations: PRCalculation[];
+  metrics: Metric[];
 };
 
 export type GetExercisesResponse = PaginatedResponse<Exercise>;

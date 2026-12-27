@@ -1,4 +1,4 @@
-import { PRCalculation } from '@prisma/client';
+import { Metric } from '@prisma/client';
 import { Transform } from 'class-transformer';
 import {
   IsArray,
@@ -27,6 +27,6 @@ export class FindExercisesDto extends CursorPaginationDto {
   @IsOptional()
   @Transform(({ value }) => (Array.isArray(value) ? value : [value]))
   @IsArray()
-  @IsEnum(PRCalculation, { each: true })
-  metrics?: PRCalculation[];
+  @IsEnum(Metric, { each: true })
+  metrics?: Metric[];
 }

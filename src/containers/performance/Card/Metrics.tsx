@@ -2,12 +2,12 @@ import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 import { ICE_WHITE } from '@/src/constants/common/colors';
 import { METRICS_CONFIG } from '@/src/constants/exercises/metric-theme';
-import { PRCalculation } from '@/src/types/exercises';
+import { Metric } from '@/src/types/exercises';
 import { Performance } from '@/src/types/performances';
 import { getMetricValue } from '@/src/utils/performances/metrics';
 
 type CardMetricsProps = {
-  metrics: PRCalculation[];
+  metrics: Metric[];
   performance: Performance;
 };
 

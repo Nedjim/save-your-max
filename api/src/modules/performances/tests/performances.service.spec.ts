@@ -645,7 +645,7 @@ describe('PerformancesService', () => {
         select: {
           id: true,
           title: true,
-          prCalculations: true,
+          metrics: true,
         },
       });
 

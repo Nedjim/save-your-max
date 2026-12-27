@@ -37,13 +37,13 @@ describe('ExercisesService', () => {
 
     const dto = {
       title: 'Deadlift',
-      prCalculations: ['WEIGHT'],
+      metrics: ['WEIGHT'],
     } satisfies CreateExercisesDto;
 
     const expectedExercise = {
       profileId,
       id,
-      prCalculations: ['WEIGHT'],
+      metrics: ['WEIGHT'],
     };
 
     prismaServiceMock.exercise.create.mockResolvedValue(expectedExercise);
@@ -702,7 +702,7 @@ describe('ExercisesService', () => {
             id: 'exercise-123',
             profileId,
             title: 'Deadlift',
-            prCalculations: ['WEIGHT', 'REPS'],
+            metrics: ['WEIGHT', 'REPS'],
           },
         ];
 
@@ -729,7 +729,7 @@ describe('ExercisesService', () => {
             AND: [
               {
                 profileId,
-                prCalculations: {
+                metrics: {
                   hasEvery: [...metrics],
                 },
               },
@@ -743,7 +743,7 @@ describe('ExercisesService', () => {
         expect(prismaServiceMock.exercise.count).toHaveBeenNthCalledWith(1, {
           where: {
             profileId,
-            prCalculations: {
+            metrics: {
               hasEvery: [...metrics],
             },
           },
@@ -778,7 +778,7 @@ describe('ExercisesService', () => {
                   contains: search,
                   mode: 'insensitive',
                 },
-                prCalculations: {
+                metrics: {
                   hasEvery: [...metrics],
                 },
               },
@@ -796,7 +796,7 @@ describe('ExercisesService', () => {
               contains: search,
               mode: 'insensitive',
             },
-            prCalculations: {
+            metrics: {
               hasEvery: [...metrics],
             },
           },
@@ -833,7 +833,7 @@ describe('ExercisesService', () => {
             AND: [
               {
                 profileId,
-                prCalculations: {
+                metrics: {
                   hasEvery: [...metrics],
                 },
               },

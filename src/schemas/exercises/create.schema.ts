@@ -1,14 +1,14 @@
 import * as z from 'zod';
-import { PRCalculation } from '@/src/types/exercises';
+import { Metric } from '@/src/types/exercises';
 
-export const METRICS_ORDER: PRCalculation[] = [
+export const METRICS_ORDER: Metric[] = [
   'WEIGHT',
   'REPS',
   'DURATION',
   'DISTANCE',
 ];
 
-export const PRCalculationSchema = z.enum(METRICS_ORDER);
+export const MetricSchema = z.enum(METRICS_ORDER);
 
 export const createExerciseSchema = z.object({
   title: z
@@ -16,5 +16,5 @@ export const createExerciseSchema = z.object({
     .trim()
     .min(1, 'Exercise name is required')
     .max(50, 'The name is too long'),
-  prCalculations: z.array(PRCalculationSchema),
+  metrics: z.array(MetricSchema),
 });

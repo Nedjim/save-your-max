@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { PRCalculation } from '../../types/exercises';
+import { Metric } from '../../types/exercises';
 import {
   ACCENT,
   ACCENT_BLUE,
@@ -19,7 +19,7 @@ export type IconName = keyof typeof Ionicons.glyphMap;
 export type MetricUnit = 'kg' | 'm' | 'reps';
 
 export const METRICS_CONFIG: Record<
-  PRCalculation,
+  Metric,
   {
     icon: IconName;
     color: string;
@@ -91,9 +91,7 @@ const APPEARANCES = {
   },
 } satisfies Record<string, ExerciseAppearance>;
 
-const getExerciseAppearance = (
-  metrics: PRCalculation[],
-): ExerciseAppearance => {
+const getExerciseAppearance = (metrics: Metric[]): ExerciseAppearance => {
   const hasCharge = metrics.includes('WEIGHT');
   const hasDuration = metrics.includes('DURATION');
   const hasDistance = metrics.includes('DISTANCE');

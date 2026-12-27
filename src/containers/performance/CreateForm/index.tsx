@@ -30,12 +30,12 @@ export default function CreatePerformanceForm(
 
   const router = useRouter();
   const { t } = useTranslation();
-  const { id: exerciseId, prCalculations } = exercise;
+  const { id: exerciseId, metrics: exerciseMetrics } = exercise;
 
   const { mutateAsync: createPerformanceMutation } =
     useCreatePerformance(exerciseId);
 
-  const metrics = prCalculations
+  const metrics = exerciseMetrics
     .map((metric) => getPerformanceFields(metric))
     .flat();
 

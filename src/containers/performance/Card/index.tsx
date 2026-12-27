@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { BORDER_SUBTLE, CARD, CONNECTOR } from '@/src/constants/common/colors';
-import { PRCalculation } from '@/src/types/exercises';
+import { Metric } from '@/src/types/exercises';
 import { Performance } from '@/src/types/performances';
 import CardMainDate from './MainDate';
 import CardMetadata from './Metadata';
@@ -9,7 +9,7 @@ import CardMetrics from './Metrics';
 
 type PerformanceCardProps = {
   performance: Performance;
-  metrics: PRCalculation[];
+  metrics: Metric[];
   onPress: () => void;
 };
 
