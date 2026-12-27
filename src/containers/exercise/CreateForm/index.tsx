@@ -1,4 +1,3 @@
-import { AntDesign } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -11,21 +10,14 @@ import FormErrors from '@/src/components/Form/Errors';
 import Label from '@/src/components/Label';
 import Metric from '@/src/components/Metric';
 import { LIGHT_GREY, TURQUOISE, WHITE } from '@/src/constants/common/colors';
+import { METRICS_CONFIG } from '@/src/constants/exercises/metric-theme';
 import { useCreateExercise } from '@/src/hooks/exercises';
-import { createExerciseSchema } from '@/src/schemas/exercises/create.schema';
+import {
+  createExerciseSchema,
+  METRICS_ORDER,
+} from '@/src/schemas/exercises/create.schema';
 import { ApiError } from '@/src/types/common/api';
-import { PRCalculation } from '@/src/types/exercises';
 import { zodResolver } from '@hookform/resolvers/zod';
-
-const METRICS: {
-  value: PRCalculation;
-  label: string;
-  icon: React.ComponentProps<typeof AntDesign>['name'];
-}[] = [
-  { value: 'CHARGE', label: 'Charge', icon: 'dashboard' },
-  { value: 'DURATION', label: 'Durée', icon: 'clock-circle' },
-  { value: 'DISTANCE', label: 'Distance', icon: 'environment' },
-];
 
 type CreateExerciseFormValues = z.infer<typeof createExerciseSchema>;
 
@@ -98,21 +90,29 @@ export default function CreateExerciseForm() {
             </Text>
 
             <View style={styles.metrics}>
-              {METRICS.map(({ value: metricValue, label, icon }) => (
-                <Metric
-                  key={metricValue}
-                  label={label}
-                  icon={icon}
-                  selected={value.includes(metricValue)}
-                  onPress={() => {
-                    const updatedMetrics = value.includes(metricValue)
-                      ? value.filter((metric) => metric !== metricValue)
-                      : [...value, metricValue];
+              {METRICS_ORDER.map((metric) => {
+                const config = METRICS_CONFIG[metric];
+                const label = t(`metrics.${metric.toLowerCase()}`);
 
-                    onChange(updatedMetrics);
-                  }}
-                />
-              ))}
+                const handleSelect = () => {
+                  const updatedMetrics = value.includes(metric)
+                    ? value.filter((metric) => metric !== metric)
+                    : [...value, metric];
+
+                  onChange(updatedMetrics);
+                };
+
+                return (
+                  <Metric
+                    key={metric}
+                    label={label}
+                    icon={config.icon}
+                    color={config.color}
+                    selected={value.includes(metric)}
+                    onPress={handleSelect}
+                  />
+                );
+              })}
             </View>
           </View>
         )}

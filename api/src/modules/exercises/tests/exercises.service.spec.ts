@@ -1,9 +1,11 @@
 import { NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
+import { Prisma } from '@prisma/client';
 import { DEFAULT_TAKE } from 'src/common/dto/cursor-pagination.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateExercisesDto } from '../dto/create-exercise.dto';
 import { ExercisesService } from '../exercises.service';
+import { ExerciseSortValue } from '../types';
 import { prismaServiceMock } from './prisma.mock';
 
 describe('ExercisesService', () => {
@@ -35,13 +37,13 @@ describe('ExercisesService', () => {
 
     const dto = {
       title: 'Deadlift',
-      prCalculations: ['CHARGE'],
+      prCalculations: ['WEIGHT'],
     } satisfies CreateExercisesDto;
 
     const expectedExercise = {
       profileId,
       id,
-      prCalculations: ['CHARGE'],
+      prCalculations: ['WEIGHT'],
     };
 
     prismaServiceMock.exercise.create.mockResolvedValue(expectedExercise);
@@ -334,7 +336,11 @@ describe('ExercisesService', () => {
             ],
           },
         },
-      ])(
+      ] satisfies {
+        sortBy: ExerciseSortValue;
+        orderBy: Prisma.ExerciseOrderByWithRelationInput[];
+        cursorFilter: Prisma.ExerciseWhereInput;
+      }[])(
         'should apply the $sortBy sorting and cursor filter',
         async ({ sortBy, orderBy, cursorFilter }) => {
           const cursor = 'exercise-123';
@@ -683,6 +689,168 @@ describe('ExercisesService', () => {
 
         expect(prismaServiceMock.exercise.findMany).not.toHaveBeenCalled();
         expect(prismaServiceMock.exercise.count).not.toHaveBeenCalled();
+      });
+    });
+
+    describe('with metrics', () => {
+      it('should return exercises matching all selected metrics', async () => {
+        const metrics = ['WEIGHT', 'REPS'] as const;
+        const take = 10;
+
+        const expectedExercises = [
+          {
+            id: 'exercise-123',
+            profileId,
+            title: 'Deadlift',
+            prCalculations: ['WEIGHT', 'REPS'],
+          },
+        ];
+
+        prismaServiceMock.exercise.findMany.mockResolvedValue(
+          expectedExercises,
+        );
+
+        prismaServiceMock.exercise.count
+          .mockResolvedValueOnce(1)
+          .mockResolvedValueOnce(5);
+
+        await expect(
+          service.findAll(profileId, { metrics: [...metrics], take }),
+        ).resolves.toEqual({
+          data: expectedExercises,
+          total: 1,
+          totalCount: 5,
+          nextCursor: null,
+          hasMore: false,
+        });
+
+        expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith({
+          where: {
+            AND: [
+              {
+                profileId,
+                prCalculations: {
+                  hasEvery: [...metrics],
+                },
+              },
+              {},
+            ],
+          },
+          orderBy: [{ title: 'asc' }, { id: 'asc' }],
+          take: take + 1,
+        });
+
+        expect(prismaServiceMock.exercise.count).toHaveBeenNthCalledWith(1, {
+          where: {
+            profileId,
+            prCalculations: {
+              hasEvery: [...metrics],
+            },
+          },
+        });
+
+        expect(prismaServiceMock.exercise.count).toHaveBeenNthCalledWith(2, {
+          where: { profileId },
+        });
+      });
+
+      it('should apply metrics filter with search', async () => {
+        const search = 'squat';
+        const metrics = ['WEIGHT', 'REPS'] as const;
+
+        prismaServiceMock.exercise.findMany.mockResolvedValue([]);
+
+        prismaServiceMock.exercise.count
+          .mockResolvedValueOnce(0)
+          .mockResolvedValueOnce(5);
+
+        await service.findAll(profileId, {
+          search,
+          metrics: [...metrics],
+        });
+
+        expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith({
+          where: {
+            AND: [
+              {
+                profileId,
+                title: {
+                  contains: search,
+                  mode: 'insensitive',
+                },
+                prCalculations: {
+                  hasEvery: [...metrics],
+                },
+              },
+              {},
+            ],
+          },
+          orderBy: [{ title: 'asc' }, { id: 'asc' }],
+          take: DEFAULT_TAKE + 1,
+        });
+
+        expect(prismaServiceMock.exercise.count).toHaveBeenNthCalledWith(1, {
+          where: {
+            profileId,
+            title: {
+              contains: search,
+              mode: 'insensitive',
+            },
+            prCalculations: {
+              hasEvery: [...metrics],
+            },
+          },
+        });
+
+        expect(prismaServiceMock.exercise.count).toHaveBeenNthCalledWith(2, {
+          where: { profileId },
+        });
+      });
+
+      it('should apply metrics filter with cursor pagination', async () => {
+        const cursor = 'exercise-123';
+        const metrics = ['WEIGHT'] as const;
+
+        prismaServiceMock.exercise.findFirst.mockResolvedValue({
+          id: cursor,
+          title: 'Deadlift',
+          createdAt: new Date('2026-01-01T10:00:00.000Z'),
+        });
+
+        prismaServiceMock.exercise.findMany.mockResolvedValue([]);
+
+        prismaServiceMock.exercise.count
+          .mockResolvedValueOnce(0)
+          .mockResolvedValueOnce(5);
+
+        await service.findAll(profileId, {
+          cursor,
+          metrics: [...metrics],
+        });
+
+        expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith({
+          where: {
+            AND: [
+              {
+                profileId,
+                prCalculations: {
+                  hasEvery: [...metrics],
+                },
+              },
+              {
+                OR: [
+                  { title: { gt: 'Deadlift' } },
+                  {
+                    title: 'Deadlift',
+                    id: { gt: cursor },
+                  },
+                ],
+              },
+            ],
+          },
+          orderBy: [{ title: 'asc' }, { id: 'asc' }],
+          take: DEFAULT_TAKE + 1,
+        });
       });
     });
   });

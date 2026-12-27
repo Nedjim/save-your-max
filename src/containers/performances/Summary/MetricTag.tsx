@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
-import { METRIC_CONFIG } from '@/src/constants/exercises/metric-theme';
+import { METRICS_CONFIG } from '@/src/constants/exercises/metric-theme';
 import { PRCalculation } from '@/src/types/exercises';
 
 type MetricTagProps = {
@@ -8,9 +9,12 @@ type MetricTagProps = {
 };
 
 const MetricTag = (props: MetricTagProps) => {
+  const { t } = useTranslation();
+
   const { metric } = props;
 
-  const config = METRIC_CONFIG[metric];
+  const config = METRICS_CONFIG[metric];
+  const label = t(`metrics.${metric.toLowerCase()}`);
 
   return (
     <View
@@ -23,10 +27,7 @@ const MetricTag = (props: MetricTagProps) => {
       ]}
     >
       <Ionicons name={config.icon} size={13} color={config.color} />
-
-      <Text style={[styles.metricLabel, { color: config.color }]}>
-        {config.label}
-      </Text>
+      <Text style={[styles.metricLabel, { color: config.color }]}>{label}</Text>
     </View>
   );
 };

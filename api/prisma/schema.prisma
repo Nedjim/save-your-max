@@ -20,9 +20,10 @@ model Profile {
 }
 
 enum PRCalculation {
-  CHARGE
+  WEIGHT
   DURATION
   DISTANCE
+  REPS
 }
 
 model Exercise {

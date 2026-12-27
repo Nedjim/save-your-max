@@ -100,6 +100,7 @@ export const en = {
       'This will permanently delete your profile and all associated data.',
   },
   metrics: {
+    all: 'All',
     weight: 'Weight',
     reps: 'Reps',
     duration: 'Duration',
@@ -180,7 +181,6 @@ export const en = {
     empty_state_button: 'Add your first exercise',
     search_placeholder: 'Search for an exercise...',
     search_clear: 'Clear search',
-    filters_metrics_all: 'All',
     count_one: '{{count}} exercise',
     count_other: '{{count}} exercises',
   },

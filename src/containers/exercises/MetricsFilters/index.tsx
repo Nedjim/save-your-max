@@ -1,49 +1,24 @@
-import { Ionicons } from '@expo/vector-icons';
-import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet } from 'react-native';
+import { METRICS_CONFIG } from '@/src/constants/exercises/metric-theme';
+import { METRICS_ORDER } from '@/src/schemas/exercises/create.schema';
 import { PRCalculation } from '@/src/types/exercises';
 import ChipFilters from './Chip';
 
 type MetricsFiltersProps = {
-  value: PRCalculation[];
+  selectedMetrics: PRCalculation[];
   onChange: (value: PRCalculation[]) => void;
 };
 
-type MetricFilter = {
-  value: PRCalculation;
-  label: string;
-  icon: keyof typeof Ionicons.glyphMap;
-};
-
 export default function MetricsFilters(props: MetricsFiltersProps) {
-  const { value, onChange } = props;
-  const { t } = useTranslation();
-
-  const filters: MetricFilter[] = [
-    {
-      value: 'CHARGE',
-      label: t('metrics.charge'),
-      icon: 'speedometer-outline',
-    },
-    {
-      value: 'DURATION',
-      label: t('metrics.duration'),
-      icon: 'time-outline',
-    },
-    {
-      value: 'DISTANCE',
-      label: t('metrics.distance'),
-      icon: 'location-outline',
-    },
-  ];
+  const { selectedMetrics, onChange } = props;
 
   const handleSelect = (metric: PRCalculation) => {
-    if (value.includes(metric)) {
-      onChange(value.filter((item) => item !== metric));
+    if (selectedMetrics.includes(metric)) {
+      onChange(selectedMetrics.filter((item) => item !== metric));
       return;
     }
 
-    onChange([...value, metric]);
+    onChange([...selectedMetrics, metric]);
   };
 
   return (
@@ -55,23 +30,27 @@ export default function MetricsFilters(props: MetricsFiltersProps) {
       keyboardShouldPersistTaps="handled"
     >
       <ChipFilters
-        label={t('exercises.filters_metrics_all')}
-        selected={value.length === 0}
+        selected={selectedMetrics.length === 0}
         onPress={() => {
           onChange([]);
         }}
       />
-      {filters.map((filter) => (
-        <ChipFilters
-          key={filter.value}
-          label={filter.label}
-          selected={value.includes(filter.value)}
-          onPress={() => {
-            handleSelect(filter.value);
-          }}
-          icon={filter.icon}
-        />
-      ))}
+      {METRICS_ORDER.map((metric) => {
+        const config = METRICS_CONFIG[metric];
+        const { icon } = config;
+
+        return (
+          <ChipFilters
+            key={metric}
+            value={metric}
+            selected={selectedMetrics.includes(metric)}
+            onPress={() => {
+              handleSelect(metric);
+            }}
+            icon={icon}
+          />
+        );
+      })}
     </ScrollView>
   );
 }

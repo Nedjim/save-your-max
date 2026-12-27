@@ -1,4 +1,4 @@
-import * as z from 'zod';
+import { z } from 'zod';
 import { editPerformanceSchema } from '@/src/schemas/performances/edit.schema';
 import { PerformanceMeasurements } from '.';
 

@@ -94,6 +94,7 @@ describe('ExercisesController', () => {
         sortBy: 'name-desc',
         take: 10,
         cursor: 'exercise-123',
+        metrics: ['WEIGHT', 'REPS'],
       };
 
       const expectedResult = {

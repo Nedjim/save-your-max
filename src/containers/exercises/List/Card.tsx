@@ -1,7 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import getExerciseAppearance from '../../../constants/exercises/metric-theme';
+import getExerciseAppearance, {
+  METRICS_CONFIG,
+} from '../../../constants/exercises/metric-theme';
 import {
   ACCENT,
   CARD,
@@ -17,28 +19,6 @@ type ExerciseCardProps = {
   title: string;
   metrics: PRCalculation[];
   onPress: () => void;
-};
-
-type IconName = keyof typeof Ionicons.glyphMap;
-
-type MetricConfig = {
-  icon: IconName;
-  label: string;
-};
-
-const METRICS: Record<PRCalculation, MetricConfig> = {
-  CHARGE: {
-    icon: 'barbell-outline',
-    label: 'metrics.charge',
-  },
-  DURATION: {
-    icon: 'timer-outline',
-    label: 'metrics.duration',
-  },
-  DISTANCE: {
-    icon: 'navigate-outline',
-    label: 'metrics.distance',
-  },
 };
 
 export default function ExerciseCard(props: ExerciseCardProps) {
@@ -72,13 +52,14 @@ export default function ExerciseCard(props: ExerciseCardProps) {
         {metrics.length > 0 && (
           <View style={styles.metrics}>
             {metrics.map((metric) => {
-              const { icon, label } = METRICS[metric];
+              const { icon } = METRICS_CONFIG[metric];
+              const label = t(`metrics.${metric.toLowerCase()}`);
 
               return (
                 <View key={metric} style={styles.metric}>
                   <Ionicons name={icon} size={13} color={TEXT_MUTED} />
 
-                  <Text style={styles.metricLabel}>{t(label)}</Text>
+                  <Text style={styles.metricLabel}>{label}</Text>
                 </View>
               );
             })}

@@ -36,9 +36,16 @@ export async function apiFetch<TResponse, TBody = unknown>(
   const queryParams = new URLSearchParams();
 
   Object.entries(params ?? {}).forEach(([key, value]) => {
-    if (value !== undefined) {
-      queryParams.append(key, String(value));
+    if (value === undefined) return;
+
+    if (Array.isArray(value)) {
+      value.forEach((item) => {
+        queryParams.append(key, String(item));
+      });
+      return;
     }
+
+    queryParams.append(key, String(value));
   });
 
   const queryString = queryParams.toString();
