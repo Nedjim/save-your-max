@@ -1,8 +1,8 @@
-import { useAuthSearchParams } from '@/src/hooks/auth';
-import { supabase } from '@/src/services/supabase';
-import { AuthSearchParams } from '@/src/types';
 import { useQueryClient } from '@tanstack/react-query';
 import { ReactNode, useEffect } from 'react';
+import { useAuthSearchParams } from '@/src/hooks/auth';
+import { supabase } from '@/src/services/supabase';
+import { AuthSearchParams } from '@/src/types/auth';
 
 const REFRESH_TYPES_EXCEPTION: AuthSearchParams['type'][] = [
   'signup',

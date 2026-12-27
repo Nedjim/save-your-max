@@ -2,8 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { WHITE } from '@/src/constants/colors';
-import { ScrollViewRef } from '@/src/types';
+import { WHITE } from '@/src/constants/common/colors';
+import { ScrollViewRef } from '@/src/types/common/ui';
 import Sets from './Sets';
 
 type SetsStepperProps = {

@@ -7,7 +7,7 @@ import {
   EditPerformanceFormData,
   EditPerformanceFormValues,
   PerformanceFieldsValue,
-} from '@/src/types';
+} from '@/src/types/performances/forms';
 
 type InputControllerProps = {
   control: Control<EditPerformanceFormValues, unknown, EditPerformanceFormData>;

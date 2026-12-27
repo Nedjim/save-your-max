@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text } from 'react-native';
-import { TURQUOISE } from '@/src/constants/colors';
+import { TURQUOISE } from '@/src/constants/common/colors';
 
 type LoadMoreButtonType = {
   onPress: () => void;

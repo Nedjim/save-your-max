@@ -7,10 +7,10 @@ import * as z from 'zod';
 import Divider from '@/src/components/Divider';
 import FormErrors from '@/src/components/Form/Errors';
 import Input from '@/src/components/Input';
-import { LIGHT_GREY, TURQUOISE, WHITE } from '@/src/constants/colors';
+import { LIGHT_GREY, TURQUOISE, WHITE } from '@/src/constants/common/colors';
 import { requestSchema } from '@/src/schemas/auth/request.schema';
 import { resetPasswordEmail } from '@/src/services/supabase';
-import { AuthMode } from '@/src/types';
+import { AuthMode } from '@/src/types/auth';
 import { zodResolver } from '@hookform/resolvers/zod';
 import styles from '../styles';
 

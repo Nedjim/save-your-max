@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { WHITE } from '@/src/constants/colors';
+import { WHITE } from '@/src/constants/common/colors';
 
 export default function BackButton() {
   const router = useRouter();

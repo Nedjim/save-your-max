@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import AddButton from '@/src/components/Buttons/AddButton';
 import DeleteButton from '@/src/components/Buttons/DeleteButton';
-import { BORDER_MUTED, SURFACE_DARK_ALT } from '@/src/constants/colors';
+import { BORDER_MUTED, SURFACE_DARK_ALT } from '@/src/constants/common/colors';
 
 type SetActionsProps = {
   onAdd: () => void;

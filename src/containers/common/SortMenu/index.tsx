@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { Menu } from 'react-native-paper';
-import { SURFACE_ALT } from '@/src/constants/colors';
+import { SURFACE_ALT } from '@/src/constants/common/colors';
 import type { SortType } from '@/src/types/common/filters';
 import SortButton from './Button';
 import MenuItem from './Item';

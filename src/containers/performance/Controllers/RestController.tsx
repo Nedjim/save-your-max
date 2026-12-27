@@ -6,7 +6,7 @@ import Label from '@/src/components/Label';
 import {
   EditPerformanceFormData,
   EditPerformanceFormValues,
-} from '@/src/types';
+} from '@/src/types/performances/forms';
 
 type RestControllerProps = {
   control: Control<EditPerformanceFormValues, unknown, EditPerformanceFormData>;

@@ -1,9 +1,9 @@
 import * as z from 'zod';
-import { SIGNUP_ERROR } from '../constants';
-import { updateEmailSchema } from '../schemas/auth/updateEmail.schema';
-import { updatePasswordSchema } from '../schemas/auth/updatePassword.schema';
-import { updateProfileSchema } from '../schemas/profile/editProfile.schema';
-import { FormError } from './ui';
+import { updateEmailSchema } from '../../schemas/auth/updateEmail.schema';
+import { updatePasswordSchema } from '../../schemas/auth/updatePassword.schema';
+import { updateProfileSchema } from '../../schemas/profile/editProfile.schema';
+import { FormError } from '../common/forrm';
+import { SIGNUP_ERROR } from '@/src/constants/auth/signup';
 
 /**
  * Represents the different states of the authentication flow.

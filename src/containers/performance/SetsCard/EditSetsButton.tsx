@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet } from 'react-native';
-import { ACCENT, CARD_SECONDARY } from '@/src/constants/colors';
+import { ACCENT, CARD_SECONDARY } from '@/src/constants/common/colors';
 
 export default function EditSetsButton() {
   const { t } = useTranslation();

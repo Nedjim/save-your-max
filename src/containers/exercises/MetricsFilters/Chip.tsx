@@ -1,7 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet } from 'react-native';
 import { Chip } from 'react-native-paper';
-import { ACCENT, BORDER, GREY, SURFACE_DARK } from '@/src/constants/colors';
+import {
+  ACCENT,
+  BORDER,
+  GREY,
+  SURFACE_DARK,
+} from '@/src/constants/common/colors';
 import FilterLabel from './Label';
 
 type ChipProps = {

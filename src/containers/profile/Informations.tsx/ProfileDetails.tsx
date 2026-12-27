@@ -1,13 +1,3 @@
-import Divider from '@/src/components/Divider';
-import { useUpdateProfile } from '@/src/hooks/profile';
-import { updateProfileSchema } from '@/src/schemas/profile/editProfile.schema';
-import {
-  Profile,
-  UpdateProfileFormErrors,
-  UpdateProfileFormValues,
-} from '@/src/types';
-import { toastFormFieldError } from '@/src/utils';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -15,6 +5,16 @@ import { toast } from 'sonner-native';
 import SaveProfileButton from '../Buttons/SaveProfileButton';
 import UpdateEmailButton from '../Buttons/UpdateEmailButton';
 import UpdatePasswordButton from '../Buttons/UpdatePasswordButton';
+import Divider from '@/src/components/Divider';
+import { useUpdateProfile } from '@/src/hooks/profile';
+import { updateProfileSchema } from '@/src/schemas/profile/editProfile.schema';
+import {
+  Profile,
+  UpdateProfileFormErrors,
+  UpdateProfileFormValues,
+} from '@/src/types/auth';
+import { toastFormFieldError } from '@/src/utils/common/form';
+import { zodResolver } from '@hookform/resolvers/zod';
 import UserProfileFieldsController from './FieldsController';
 
 type ProfileDetailsProps = {
@@ -53,7 +53,9 @@ function ProfileDetails(props: ProfileDetailsProps) {
   const onError = (errors: UpdateProfileFormErrors) => {
     const firstError = Object.entries(errors)[0];
 
-    toastFormFieldError(firstError);
+    const toastError = toastFormFieldError(firstError);
+    toast.error(toastError);
+
     reset();
   };
 

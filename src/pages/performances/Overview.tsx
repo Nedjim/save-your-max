@@ -8,7 +8,7 @@ import AddMoreButton from '@/src/components/Buttons/AddMoreButton';
 import DefaultText from '@/src/components/DefaultText';
 import Error from '@/src/components/Error';
 import Loader from '@/src/components/Loader';
-import { TURQUOISE } from '@/src/constants/colors';
+import { TURQUOISE } from '@/src/constants/common/colors';
 import PerformancesEmptyState from '@/src/containers/performances/EmptyState';
 import PerformanceList from '@/src/containers/performances/List';
 import PerformancesSortToolbar from '@/src/containers/performances/Sort';

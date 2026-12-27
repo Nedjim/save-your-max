@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import DeleteUserProfileButton from './Buttons/DeleteUserProfileButton';
 import SignOutButton from './Buttons/SignOutButton';
-import { CARD } from '@/src/constants/colors';
+import { CARD } from '@/src/constants/common/colors';
 import UserProfileHeader from './Header';
 import UserProfileInformations from './Informations.tsx';
 

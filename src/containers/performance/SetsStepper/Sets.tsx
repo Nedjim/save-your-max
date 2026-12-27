@@ -6,7 +6,7 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
-import { ScrollViewRef } from '@/src/types';
+import { ScrollViewRef } from '@/src/types/common/ui';
 import SetItem from './SetItem';
 
 type SetsProps = {

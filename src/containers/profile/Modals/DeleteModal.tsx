@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Modal, StyleSheet, Text, View } from 'react-native';
 import { toast } from 'sonner-native';
-import { WHITE } from '@/src/constants/colors';
+import { WHITE } from '@/src/constants/common/colors';
 import ModalContent from '@/src/containers/modal/ModalContent';
 import { useSupabaseSession } from '@/src/hooks/auth';
 import { useDeleteProfile } from '@/src/hooks/profile';

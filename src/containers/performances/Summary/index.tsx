@@ -1,6 +1,12 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { BORDER, BORDER_SUBTLE, CARD, ICE_WHITE } from '@/src/constants/colors';
-import { GetPerformancesResponse, Performance } from '@/src/types';
+import {
+  BORDER,
+  BORDER_SUBTLE,
+  CARD,
+  ICE_WHITE,
+} from '@/src/constants/common/colors';
+import { Performance } from '@/src/types/performances';
+import { GetPerformancesResponse } from '@/src/types/performances/api';
 import ExerciseIcon from './ExerciseIcon';
 import MetricTag from './MetricTag';
 import Statistic from './Statistic';

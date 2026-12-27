@@ -2,13 +2,13 @@ import { useRef, useState } from 'react';
 import { Control, useFieldArray, useWatch } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
 import SetActions from '../SetsStepper/SetActions';
+import { ScrollViewRef } from '@/src/types/common/ui';
 import {
   EditPerformanceFormData,
   EditPerformanceFormValues,
   PerformanceFieldsValue,
-  ScrollViewRef,
-} from '@/src/types';
-import { hasSetMeasurements } from '@/src/utils/performances';
+} from '@/src/types/performances/forms';
+import { hasSetMeasurements } from '@/src/utils/performances/sets';
 import SetsStepper from '../SetsStepper';
 import DateController from './DateController';
 import DurationController from './DurationController';

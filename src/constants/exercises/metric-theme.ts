@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { PRCalculation } from '@/src/types';
+import { PRCalculation } from '../../types/exercises';
 import {
   ACCENT,
   ACCENT_BLUE,
@@ -11,7 +11,7 @@ import {
   SURFACE_PURPLE,
   SURFACE_SECONDARY,
   TEXT_MUTED,
-} from './colors';
+} from '../common/colors';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 

@@ -9,7 +9,7 @@ import LastUpdate from '@/src/containers/performance/LastUpdate';
 import DetailSetsCard from '@/src/containers/performance/SetsCard';
 import DetailSummary from '@/src/containers/performance/Summary';
 import { usePerformance } from '@/src/hooks/performances';
-import { getPerformanceFields } from '@/src/utils/performances';
+import { getPerformanceFields } from '@/src/utils/performances/metrics';
 
 export default function PerformanceOverviewPage() {
   const { t } = useTranslation();

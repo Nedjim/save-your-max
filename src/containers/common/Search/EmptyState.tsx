@@ -1,7 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { ACCENT, TEXT_MUTED, TEXT_PRIMARY } from '@/src/constants/colors';
+import {
+  ACCENT,
+  TEXT_MUTED,
+  TEXT_PRIMARY,
+} from '@/src/constants/common/colors';
 
 type SearchEmptyStateProps = {
   onReset: () => void;

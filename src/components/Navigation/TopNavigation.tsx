@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { BLACK, GREY, WHITE } from '@/src/constants/colors';
+import { BLACK, GREY, WHITE } from '@/src/constants/common/colors';
 import BackButton from './BackButton';
 import Breadcrumb, { Link } from './Breadcrumb';
 

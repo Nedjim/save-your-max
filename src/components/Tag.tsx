@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { TURQUOISE } from '../constants/colors';
+import { TURQUOISE } from '../constants/common/colors';
 
 const Tag = (props: { label: string }) => {
   const { label } = props;

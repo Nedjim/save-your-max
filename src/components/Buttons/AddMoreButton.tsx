@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text } from 'react-native';
-import { ACCENT, BLACK, SURFACE_DEEP } from '@/src/constants/colors';
+import { ACCENT, BLACK, SURFACE_DEEP } from '@/src/constants/common/colors';
 
 type AddMoreButtonProps = {
   label: string;

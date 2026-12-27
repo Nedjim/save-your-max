@@ -7,7 +7,7 @@ import FormErrors from '@/src/components/Form/Errors';
 import ModalContent from '@/src/containers/modal/ModalContent';
 import { useUpdateUser } from '@/src/hooks/auth';
 import { updateEmailSchema } from '@/src/schemas/auth/updateEmail.schema';
-import { UpdatedEmailFormValues } from '@/src/types';
+import { UpdatedEmailFormValues } from '@/src/types/auth';
 import { zodResolver } from '@hookform/resolvers/zod';
 import UpdateEmailSent from './EmailSent';
 import UpdateEmailFields from './Fields';

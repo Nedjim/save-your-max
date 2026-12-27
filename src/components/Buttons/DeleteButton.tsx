@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text } from 'react-native';
-import { DARK_GREY, ERROR } from '@/src/constants/colors';
+import { DARK_GREY, ERROR } from '@/src/constants/common/colors';
 
 type DeleteButtonProps = {
   label: string;

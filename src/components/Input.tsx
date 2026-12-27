@@ -7,7 +7,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { WHITE } from '@/src/constants/colors';
+import { WHITE } from '@/src/constants/common/colors';
 
 export type TextContentType = 'password' | 'emailAddress' | 'none';
 

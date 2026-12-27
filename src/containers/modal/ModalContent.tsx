@@ -11,7 +11,7 @@ import {
   MODAL_OPACITY,
   TURQUOISE,
   WHITE,
-} from '../../constants/colors';
+} from '../../constants/common/colors';
 
 type ModalContentProps = {
   children: ReactNode;

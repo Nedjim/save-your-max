@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { TURQUOISE, WHITE } from '@/src/constants/colors';
+import { TURQUOISE, WHITE } from '@/src/constants/common/colors';
 
 type PlusButtonType = {
   onPress: () => void;

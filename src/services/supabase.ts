@@ -1,15 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient } from '@supabase/supabase-js';
-import { SignupError } from '@/src/errors/SignupError';
+import { SupabasePayload, UpdateUserPayload } from '../types/auth';
+import { ApiError, ApiFetchPayload } from '../types/common/api';
+import { SignupError } from '@/src/containers/auth/Signup/Error';
 import 'expo-sqlite/localStorage/install';
-import { BASE_SUPABASE_DEEP_LINK } from '../constants';
-import {
-  ApiError,
-  ApiFetchPayload,
-  SupabasePayload,
-  UpdateUserPayload,
-} from '../types';
 import { createProfile, getProfile } from './profiles';
+
+const BASE_SUPABASE_DEEP_LINK = 'saveyourmax://';
 
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL!;
 const supabasePublishableKey =

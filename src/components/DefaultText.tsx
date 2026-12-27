@@ -1,5 +1,5 @@
 import { StyleSheet, Text, TextProps } from 'react-native';
-import { WHITE } from '@/src/constants/colors';
+import { WHITE } from '@/src/constants/common/colors';
 
 const DefaultText = (props: TextProps) => {
   const { style, ...rest } = props;

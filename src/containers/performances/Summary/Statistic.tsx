@@ -4,8 +4,8 @@ import {
   BORDER_SUBTLE,
   ICE_WHITE,
   TEXT_SECONDARY,
-} from '@/src/constants/colors';
-import { Performance } from '@/src/types';
+} from '@/src/constants/common/colors';
+import { Performance } from '@/src/types/performances';
 
 type StatisticProps = {
   total: number;

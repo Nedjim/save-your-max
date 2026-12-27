@@ -3,8 +3,8 @@ import i18next from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import DefaultText from '@/src/components/DefaultText';
-import { MUTED } from '@/src/constants/colors';
-import { Performance } from '@/src/types';
+import { MUTED } from '@/src/constants/common/colors';
+import { Performance } from '@/src/types/performances';
 
 const formatLastUpdate = (date: string) => {
   return new Intl.DateTimeFormat(i18next.language, {

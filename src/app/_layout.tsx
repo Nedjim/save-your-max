@@ -4,7 +4,7 @@ import { MD3LightTheme, PaperProvider } from 'react-native-paper';
 import { fr, registerTranslation } from 'react-native-paper-dates';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import ToasterComponent from '../components/Toaster';
-import { TURQUOISE } from '../constants/colors';
+import { TURQUOISE } from '../constants/common/colors';
 import RootNavigator from '../containers/routes';
 import SupabaseOnAuthStateChange from '../containers/supabase/SupabaseOnAuthStateChange';
 import '../i18n';

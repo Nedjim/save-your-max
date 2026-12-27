@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, TextInput, View } from 'react-native';
 import DatePicker from '@/src/components/DatePicker';
 import Label from '@/src/components/Label';
-import { WHITE } from '@/src/constants/colors';
-import { UpdateProfileFormValues } from '@/src/types';
-import { today } from '@/src/utils/date';
+import { WHITE } from '@/src/constants/common/colors';
+import { today } from '@/src/constants/common/date';
+import { UpdateProfileFormValues } from '@/src/types/auth';
 
 const MIN_AGE = 13;
 const MAX_AGE = 120;

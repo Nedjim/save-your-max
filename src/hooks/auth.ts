@@ -11,7 +11,11 @@ import {
   supabase,
   updateUser,
 } from '../services/supabase';
-import { AuthSearchParams, SupabasePayload, UpdateUserPayload } from '../types';
+import {
+  AuthSearchParams,
+  SupabasePayload,
+  UpdateUserPayload,
+} from '../types/auth';
 
 const RESET_PASSWORD_URL_PARAMS = ['access_token', 'refresh_token', 'type'];
 

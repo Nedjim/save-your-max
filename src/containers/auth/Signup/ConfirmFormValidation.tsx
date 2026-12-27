@@ -1,9 +1,9 @@
-import { SignupError } from '@/src/errors/SignupError';
-import { useSignupConfirmUser } from '@/src/hooks/auth';
-import type { SignupErrorType } from '@/src/types';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner-native';
+import { SignupError } from '@/src/containers/auth/Signup/Error';
+import { useSignupConfirmUser } from '@/src/hooks/auth';
+import type { SignupErrorType } from '@/src/types/auth';
 
 const errorTranslationKeys: Record<SignupErrorType, string> = {
   SIGNUP_EXCHANGE_CODE_ERROR: 'auth.signup_exchange_code_error',

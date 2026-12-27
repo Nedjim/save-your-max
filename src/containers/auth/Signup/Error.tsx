@@ -1,4 +1,4 @@
-import type { SignupErrorType } from '@/src/types';
+import { SignupErrorType } from '../../../types/auth';
 
 export class SignupError extends Error {
   readonly code: SignupErrorType;

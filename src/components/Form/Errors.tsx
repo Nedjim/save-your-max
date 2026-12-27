@@ -2,8 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { Control, FieldValues, useFormState } from 'react-hook-form';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
-import { ERROR } from '@/src/constants/colors';
-import { getErrorMessages } from '@/src/utils/form';
+import { ERROR } from '@/src/constants/common/colors';
+import { getErrorMessages } from '@/src/utils/common/form';
 
 /**
  * FormErrors component

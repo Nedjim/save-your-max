@@ -4,18 +4,16 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet } from 'react-native';
 import { toast } from 'sonner-native';
 import FormErrors from '../../../components/Form/Errors';
-import { TURQUOISE } from '@/src/constants/colors';
+import { TURQUOISE } from '@/src/constants/common/colors';
 import { useUpdatePerformance } from '@/src/hooks/performances';
 import { editPerformanceSchema } from '@/src/schemas/performances/edit.schema';
+import { Performance } from '@/src/types/performances';
 import {
   EditPerformanceFormData,
   EditPerformanceFormValues,
-  Performance,
-} from '@/src/types';
-import {
-  getPerformanceFields,
-  hasSetMeasurements,
-} from '@/src/utils/performances';
+} from '@/src/types/performances/forms';
+import { getPerformanceFields } from '@/src/utils/performances/metrics';
+import { hasSetMeasurements } from '@/src/utils/performances/sets';
 import { zodResolver } from '@hookform/resolvers/zod';
 import PerformanceControllers from '../Controllers';
 import DeletePerformanceButton from './DeleteButton';

@@ -1,16 +1,16 @@
 import { useSegments } from 'expo-router';
-import React, { ReactNode, useState } from 'react';
+import { ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
-import { MODAL_OPACITY } from '../constants/colors';
-import Done from '../containers/auth/Done';
-import EmailSent from '../containers/auth/EmailSent';
-import ResetPasswordConfirmForm from '../containers/auth/ResetPassword/ConfirmForm';
-import ResetPasswordRequestForm from '../containers/auth/ResetPassword/RequestForm';
-import SigninRequestForm from '../containers/auth/Signin/RequestForm';
-import SignupConfirmForm from '../containers/auth/Signup/ConfirmForm';
-import SignupRequestForm from '../containers/auth/Signup/RequestForm';
-import { AuthMode } from '../types';
+import { MODAL_OPACITY } from '../../constants/common/colors';
+import Done from '../../containers/auth/Done';
+import EmailSent from '../../containers/auth/EmailSent';
+import ResetPasswordConfirmForm from '../../containers/auth/ResetPassword/ConfirmForm';
+import ResetPasswordRequestForm from '../../containers/auth/ResetPassword/RequestForm';
+import SigninRequestForm from '../../containers/auth/Signin/RequestForm';
+import SignupConfirmForm from '../../containers/auth/Signup/ConfirmForm';
+import SignupRequestForm from '../../containers/auth/Signup/RequestForm';
+import { AuthMode } from '../../types/auth';
 
 function AuthPage() {
   const segments = useSegments();

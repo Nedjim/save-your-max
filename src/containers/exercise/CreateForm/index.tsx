@@ -10,10 +10,11 @@ import Input from '../../../components/Input';
 import FormErrors from '@/src/components/Form/Errors';
 import Label from '@/src/components/Label';
 import Metric from '@/src/components/Metric';
-import { LIGHT_GREY, TURQUOISE, WHITE } from '@/src/constants/colors';
+import { LIGHT_GREY, TURQUOISE, WHITE } from '@/src/constants/common/colors';
 import { useCreateExercise } from '@/src/hooks/exercises';
 import { createExerciseSchema } from '@/src/schemas/exercises/create.schema';
-import { ApiError, PRCalculation } from '@/src/types';
+import { ApiError } from '@/src/types/common/api';
+import { PRCalculation } from '@/src/types/exercises';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 const METRICS: {

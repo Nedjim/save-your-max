@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
-import EditSetsButton from './EditSetsButton';
 import DefaultText from '@/src/components/DefaultText';
-import { MUTED } from '@/src/constants/colors';
+import { MUTED } from '@/src/constants/common/colors';
+import EditSetsButton from './EditSetsButton';
 
 export default function SetsCardHeader() {
   const { t } = useTranslation();

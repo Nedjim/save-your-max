@@ -1,7 +1,11 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';
 import { Button } from 'react-native-paper';
-import { DARK_GREY, SURFACE_DEEP, TURQUOISE } from '@/src/constants/colors';
+import {
+  DARK_GREY,
+  SURFACE_DEEP,
+  TURQUOISE,
+} from '@/src/constants/common/colors';
 
 type EditButtonProps = {
   loading: boolean;

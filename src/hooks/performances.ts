@@ -11,7 +11,10 @@ import {
   getPerformances,
   updatePerformance,
 } from '../services/performances';
-import { CreatePerformancePayload, UpdatePerformancePayload } from '../types';
+import {
+  CreatePerformancePayload,
+  UpdatePerformancePayload,
+} from '../types/performances/api';
 
 export const DEFAULT_TAKE = 10;
 

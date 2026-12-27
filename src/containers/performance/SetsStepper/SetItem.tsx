@@ -13,7 +13,7 @@ import {
   TEXT_TERTIARY,
   TURQUOISE,
   WHITE,
-} from '@/src/constants/colors';
+} from '@/src/constants/common/colors';
 import Connector from './Connector';
 
 const DUMPING = 14;

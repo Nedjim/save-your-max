@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Fragment } from 'react/jsx-runtime';
-import { CONNECTOR, GREY, TURQUOISE } from '@/src/constants/colors';
+import { CONNECTOR, GREY, TURQUOISE } from '@/src/constants/common/colors';
 
 export type Link = {
   label: string;

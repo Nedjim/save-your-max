@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
-import { DEFAULT_TEXT_COLOR } from '@/src/constants/colors';
+import { DEFAULT_TEXT_COLOR } from '@/src/constants/common/colors';
 import type { SortType } from '@/src/types/common/filters';
 import SortMenu from '../SortMenu';
 

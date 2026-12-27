@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import { ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BOTTOM_TAB_SCREEN_OPTIONS } from '@/src/constants/screen';
+import { BOTTOM_TAB_SCREEN_OPTIONS } from '@/src/constants/common/screen';
 
 type NavigationItem = {
   name: string;

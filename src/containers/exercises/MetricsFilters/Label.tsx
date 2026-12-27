@@ -1,5 +1,5 @@
 import { StyleSheet, Text } from 'react-native';
-import { SURFACE_DARK, WHITE } from '@/src/constants/colors';
+import { SURFACE_DARK, WHITE } from '@/src/constants/common/colors';
 
 type FilterLabelProps = {
   label: string;
