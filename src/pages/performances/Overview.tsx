@@ -30,7 +30,7 @@ export default function PerformancesOverviewPage() {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = usePerformances(id);
+  } = usePerformances(id, sortBy);
 
   if (isLoading) return <Loader />;
 
