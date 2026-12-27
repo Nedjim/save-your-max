@@ -63,12 +63,12 @@ const styles = StyleSheet.create({
     color: TEXT_SECONDARY,
   },
   statisticValue: {
-    fontSize: 26,
+    fontSize: 14,
     fontWeight: '700',
     color: ICE_WHITE,
   },
   lastDate: {
-    fontSize: 17,
+    fontSize: 14,
     fontWeight: '600',
     color: ICE_WHITE,
   },

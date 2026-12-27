@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { toast } from 'sonner-native';
 import FormErrors from '../../../components/Form/Errors';
 import { TURQUOISE } from '@/src/constants/common/colors';
@@ -97,31 +97,33 @@ export default function EditPerformanceForm(props: EditPerformanceFormProps) {
   };
 
   return (
-    <ScrollView
-      style={styles.scrollView}
-      contentContainerStyle={styles.editPerformance}
-      showsVerticalScrollIndicator={false}
-      keyboardShouldPersistTaps="handled"
-    >
-      <PerformanceControllers control={control} metrics={metrics} />
-      <FormErrors control={control} />
+    <View style={styles.editPerformance}>
+      <ScrollView
+        style={styles.scrollView}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+      >
+        <PerformanceControllers control={control} metrics={metrics} />
+        <FormErrors control={control} />
+      </ScrollView>
       <EditPerformanceButton
         onEdit={() => handleSubmit(onSubmit)()}
         loading={isSubmitting}
         editDisabled={isSubmitDisabled}
       />
       <DeletePerformanceButton />
-    </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  scrollView: {
-    flex: 1,
-  },
   editPerformance: {
+    flex: 1,
     display: 'flex',
     gap: 24,
+  },
+  scrollView: {
+    flex: 1,
   },
   submitButton: {
     backgroundColor: TURQUOISE,

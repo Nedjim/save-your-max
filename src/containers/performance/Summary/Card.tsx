@@ -63,12 +63,12 @@ const styles = StyleSheet.create({
   label: {
     flex: 1,
     color: MUTED,
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: '500',
   },
   value: {
     color: WHITE,
-    fontSize: 24,
+    fontSize: 18,
     fontWeight: '700',
     lineHeight: 30,
     letterSpacing: -1,

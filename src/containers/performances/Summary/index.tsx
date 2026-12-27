@@ -35,9 +35,7 @@ export default function PerformanceSummary(props: PerformanceSummaryProps) {
             </View>
           </View>
         </View>
-
         <View style={styles.separator} />
-
         <Statistic total={total} performances={performances} />
       </View>
     </View>
@@ -60,13 +58,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 14,
   },
-
   exerciseInfo: {
     flex: 1,
     gap: 8,
   },
   exerciseTitle: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: '700',
     color: ICE_WHITE,
   },
