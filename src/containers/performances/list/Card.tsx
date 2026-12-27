@@ -10,8 +10,9 @@ import {
   CONNECTOR,
   ICE_WHITE,
   TEXT_SECONDARY,
-} from '@/src/constants/colors';
-import { Performance, PRCalculation } from '@/src/types';
+} from '@/src/constants/common/colors';
+import { PRCalculation } from '@/src/types/exercises';
+import { Performance } from '@/src/types/performances';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 

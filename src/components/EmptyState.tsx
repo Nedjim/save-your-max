@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { Button } from 'react-native-paper';
-import { CARD, TURQUOISE, WHITE } from '../constants/colors';
+import { CARD, TURQUOISE, WHITE } from '../constants/common/colors';
 
 type EmptyStateType = {
   description: string;

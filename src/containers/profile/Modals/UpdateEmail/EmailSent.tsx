@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
-import { TURQUOISE, WHITE } from '@/src/constants/colors';
+import { TURQUOISE, WHITE } from '@/src/constants/common/colors';
 
 const UpdateEmailSent = () => {
   return (

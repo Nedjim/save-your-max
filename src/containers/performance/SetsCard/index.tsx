@@ -1,5 +1,6 @@
 import { StyleSheet, View } from 'react-native';
-import { Performance, PerformanceFieldsValue } from '@/src/types';
+import { Performance } from '@/src/types/performances';
+import { PerformanceFieldsValue } from '@/src/types/performances/forms';
 import EmptySets from './EmptySets';
 import SetsCardHeader from './Header';
 import SetsTable from './SetsTable';

@@ -6,11 +6,11 @@ import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import * as z from 'zod';
 import FormErrors from '@/src/components/Form/Errors';
 import Input, { TextContentType } from '@/src/components/Input';
-import { TURQUOISE, WHITE } from '@/src/constants/colors';
+import { TURQUOISE, WHITE } from '@/src/constants/common/colors';
 import { useAuthSearchParams } from '@/src/hooks/auth';
 import { confirmSchema } from '@/src/schemas/auth/confirm.schema';
 import { resetPassword } from '@/src/services/supabase';
-import { AuthMode } from '@/src/types';
+import { AuthMode } from '@/src/types/auth';
 import { zodResolver } from '@hookform/resolvers/zod';
 import styles from '../styles';
 

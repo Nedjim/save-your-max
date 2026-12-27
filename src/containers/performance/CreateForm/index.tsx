@@ -5,19 +5,17 @@ import { StyleSheet, View } from 'react-native';
 import { Button } from 'react-native-paper';
 import { toast } from 'sonner-native';
 import FormErrors from '../../../components/Form/Errors';
-import { DARK_GREY, TURQUOISE, WHITE } from '@/src/constants/colors';
+import { DARK_GREY, TURQUOISE, WHITE } from '@/src/constants/common/colors';
+import { today } from '@/src/constants/common/date';
 import { useCreatePerformance } from '@/src/hooks/performances';
 import { editPerformanceSchema } from '@/src/schemas/performances/edit.schema';
+import { Exercise } from '@/src/types/exercises';
 import {
   EditPerformanceFormData,
   EditPerformanceFormValues,
-  Exercise,
-} from '@/src/types';
-import { today } from '@/src/utils/date';
-import {
-  getPerformanceFields,
-  hasSetMeasurements,
-} from '@/src/utils/performances';
+} from '@/src/types/performances/forms';
+import { getPerformanceFields } from '@/src/utils/performances/metrics';
+import { hasSetMeasurements } from '@/src/utils/performances/sets';
 import { zodResolver } from '@hookform/resolvers/zod';
 import PerformanceControllers from '../Controllers';
 

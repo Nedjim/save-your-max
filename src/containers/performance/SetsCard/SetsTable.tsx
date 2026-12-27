@@ -1,6 +1,7 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { BORDER, CARD } from '@/src/constants/colors';
-import { Performance, PerformanceFieldsValue } from '@/src/types';
+import { BORDER, CARD } from '@/src/constants/common/colors';
+import { Performance } from '@/src/types/performances';
+import { PerformanceFieldsValue } from '@/src/types/performances/forms';
 import SetsTableHeader from './SetsTableHeader';
 import SetsTableRow from './SetsTableRow';
 

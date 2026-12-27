@@ -1,5 +1,5 @@
 import { StyleSheet, Text } from 'react-native';
-import { WHITE } from '../constants/colors';
+import { WHITE } from '../constants/common/colors';
 
 type LabelProps = {
   label: string;

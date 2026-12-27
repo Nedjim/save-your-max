@@ -1,4 +1,4 @@
-import { Profile, UpdateProfileFormValues } from '../types';
+import { Profile, UpdateProfileFormValues } from '../types/auth';
 import { apiFetch } from './supabase';
 
 export async function getProfile() {

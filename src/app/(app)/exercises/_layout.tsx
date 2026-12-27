@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import {
   CHILD_SCREEN_OPTIONS,
   DEFAULT_SCREEN_OPTIONS,
-} from '@/src/constants/screen';
+} from '@/src/constants/common/screen';
 
 export const unstable_settings = {
   anchor: 'index',

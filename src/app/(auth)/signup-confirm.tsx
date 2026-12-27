@@ -1,4 +1,4 @@
-import AuthPage from '@/src/pages/AuthPage';
+import AuthPage from '@/src/pages/authentication/AuthPage';
 
 const SignupConfirm = () => {
   return <AuthPage />;

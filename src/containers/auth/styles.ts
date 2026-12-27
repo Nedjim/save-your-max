@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { GREY_LIGHT, WHITE } from '@/src/constants/colors';
+import { GREY_LIGHT, WHITE } from '@/src/constants/common/colors';
 
 const styles = StyleSheet.create({
   title: {

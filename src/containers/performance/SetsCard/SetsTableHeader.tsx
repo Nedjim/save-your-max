@@ -2,8 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import DefaultText from '@/src/components/DefaultText';
-import { BORDER, MUTED } from '@/src/constants/colors';
-import { PerformanceFieldsValue } from '@/src/types';
+import { BORDER, MUTED } from '@/src/constants/common/colors';
+import { PerformanceFieldsValue } from '@/src/types/performances/forms';
 import METRICS from './metrics';
 
 type SetsTableHeaderProps = {

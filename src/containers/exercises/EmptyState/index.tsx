@@ -9,7 +9,7 @@ import {
   SURFACE_DARK,
   TEXT_MUTED,
   TEXT_PRIMARY,
-} from '@/src/constants/colors';
+} from '@/src/constants/common/colors';
 
 export default function ExercisesEmptyState() {
   const { t } = useTranslation();

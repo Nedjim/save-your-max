@@ -6,8 +6,9 @@ import {
   CARD_SECONDARY,
   MUTED,
   WHITE,
-} from '@/src/constants/colors';
-import { Performance, PerformanceFieldsValue } from '@/src/types';
+} from '@/src/constants/common/colors';
+import { Performance } from '@/src/types/performances';
+import { PerformanceFieldsValue } from '@/src/types/performances/forms';
 import METRICS, { formatMetric } from './metrics';
 
 type SetsTableRowProps = {

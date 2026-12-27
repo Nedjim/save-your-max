@@ -4,8 +4,8 @@ import { Text, View } from 'react-native';
 import { Button } from 'react-native-paper';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import Divider from '@/src/components/Divider';
-import { LIGHT_GREY, TURQUOISE } from '@/src/constants/colors';
-import { AuthMode } from '@/src/types';
+import { LIGHT_GREY, TURQUOISE } from '@/src/constants/common/colors';
+import { AuthMode } from '@/src/types/auth';
 import styles from './styles';
 
 type EmailSentType = {

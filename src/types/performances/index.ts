@@ -1,8 +1,4 @@
-import { ScrollView } from 'react-native';
-import * as z from 'zod';
-import { editPerformanceSchema } from '../schemas/performances/edit.schema';
-import { PaginatedResponse } from './api';
-import { Exercise } from './exercise';
+import { Exercise } from '../exercises';
 
 /**
  * Represents a performance entry for a specific exercise.
@@ -93,63 +89,3 @@ export type PerformanceMeasurements = {
   duration?: number | null;
   distance?: number | null;
 };
-
-export type PerformanceFieldsValue = keyof PerformanceMeasurements;
-
-export type CreateSetPayload = {
-  [K in keyof PerformanceMeasurements]?: NonNullable<
-    PerformanceMeasurements[K]
-  >;
-};
-
-export type CreatePerformancePayload = {
-  date: string;
-  sets: CreateSetPayload[];
-  restBetweenSets?: number | null;
-};
-
-export type UpdateSetPayload = PerformanceMeasurements & {
-  weight?: number;
-  reps?: number;
-  duration?: number;
-  distance?: number;
-};
-
-export type UpdatePerformancePayload = {
-  date?: string;
-  sets?: UpdateSetPayload[];
-  restBetweenSets?: number | null;
-};
-
-/**
- * Type representing the input values managed by the performance form.
- *
- * 1. **date** - Date of the performance (ISO 8601 string)
- * 2. **sets** - List of sets entered in the form
- *    - **id** - Unique identifier (UUID) of an existing set (optional)
- *    - **weight** - Weight entered by the user (string or number, depending on the input component)
- *    - **reps** - Number of repetitions entered by the user
- *    - **duration** - Duration in seconds
- *    - **distance** - Distance entered by the user as a string
- */
-export type EditPerformanceFormValues = z.input<typeof editPerformanceSchema>;
-
-export type EditPerformanceFormData = z.output<typeof editPerformanceSchema>;
-
-export type PerformanceSetFormValues =
-  EditPerformanceFormValues['sets'][number];
-
-export type PerformanceSetFormData = EditPerformanceFormData['sets'][number];
-
-export type GetPerformancesResponse = PaginatedResponse<Performance> & {
-  exercise: Pick<Exercise, 'id' | 'title' | 'prCalculations'>;
-};
-
-export type ScrollViewRef =
-  NonNullable<React.ComponentProps<typeof ScrollView>['ref']> extends React.Ref<
-    infer T
-  >
-    ? T
-    : never;
-
-export type PerformancesSortValue = 'date-desc' | 'date-asc';

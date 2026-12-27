@@ -6,7 +6,7 @@ import {
   SURFACE_ALT,
   TEXT_MUTED,
   TEXT_PRIMARY,
-} from '@/src/constants/colors';
+} from '@/src/constants/common/colors';
 import { SortType } from '@/src/types/common/filters';
 
 type SortButtonProps<T extends SortType> = {

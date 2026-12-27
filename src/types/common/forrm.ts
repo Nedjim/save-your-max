@@ -1,22 +1,4 @@
 /**
- * Represents devices supported in the application
- *
- * This enum is used to differentiate UI and navigation behavior depending on the platform.
- * The values correspond to `Platform.OS` for React Native.
- *
- * @example
- * const currentDevice: Device = Device.IOS;
- * if (currentDevice === Device.Web) {
- *   console.log('Render web-specific UI');
- * }
- */
-export enum Device {
-  Web = 'web',
-  IOS = 'ios',
-  Android = 'android',
-}
-
-/**
  * Represents a validation error returned by React Hook Form.
  *
  * This type describes the structure of an error object associated with a form field.
@@ -39,3 +21,5 @@ export type FormError = {
   ref?: { name: string };
   type?: string;
 };
+
+export type FormFieldError = [string, FormError];

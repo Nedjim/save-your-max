@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet } from 'react-native';
-import { BLACK, GREY } from '@/src/constants/colors';
+import { BLACK, GREY } from '@/src/constants/common/colors';
 
 type BackButtonType = {
   onBack?: () => void;

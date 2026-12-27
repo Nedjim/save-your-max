@@ -3,11 +3,15 @@ import { Control, Controller, FieldPath } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import Label from '@/src/components/Label';
-import { ACCENT_PURPLE, TEXT_DISABLED, WHITE } from '@/src/constants/colors';
+import {
+  ACCENT_PURPLE,
+  TEXT_DISABLED,
+  WHITE,
+} from '@/src/constants/common/colors';
 import {
   EditPerformanceFormData,
   EditPerformanceFormValues,
-} from '@/src/types';
+} from '@/src/types/performances/forms';
 
 type DurationControllerProps = {
   control: Control<EditPerformanceFormValues, unknown, EditPerformanceFormData>;

@@ -1,9 +1,9 @@
-import Divider from '@/src/components/Divider';
-import { LIGHT_GREY } from '@/src/constants/colors';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 import { Button } from 'react-native-paper';
+import Divider from '@/src/components/Divider';
+import { LIGHT_GREY } from '@/src/constants/common/colors';
 import styles from '../styles';
 
 function ConfirmFormError() {

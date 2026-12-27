@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from 'react-native-paper';
 import DeleteProfileModal from '../Modals/DeleteModal';
-import { ERROR } from '@/src/constants/colors';
+import { ERROR } from '@/src/constants/common/colors';
 
 function DeleteUserProfileButton() {
   const [deleteProfile, setDeleteProfile] = useState(false);

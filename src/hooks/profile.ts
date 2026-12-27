@@ -1,6 +1,6 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { deleteProfile, getProfile, updateProfile } from '../services/profiles';
-import { UpdateProfileFormValues } from '../types';
+import { UpdateProfileFormValues } from '../types/auth';
 
 export function useProfile() {
   const query = useQuery({

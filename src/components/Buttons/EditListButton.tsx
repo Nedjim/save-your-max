@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { GREY } from '@/src/constants/colors';
+import { GREY } from '@/src/constants/common/colors';
 
 type ActionsButtonProps = {
   name: 'trash' | 'pencil';

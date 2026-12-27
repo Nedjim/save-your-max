@@ -1,7 +1,7 @@
 import { formatDuration } from 'patine-ui';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
-import { Performance } from '@/src/types';
+import { Performance } from '@/src/types/performances';
 import SummaryCard from './Card';
 
 type DetailSummaryProps = {

@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { CARD, WHITE } from '../constants/colors';
+import { CARD, WHITE } from '../constants/common/colors';
 
 type ErrorProps = {
   message: string;

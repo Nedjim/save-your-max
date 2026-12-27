@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import getExerciseAppearance from '../../../constants/metric-theme';
+import getExerciseAppearance from '../../../constants/exercises/metric-theme';
 import {
   ACCENT,
   CARD,
@@ -10,8 +10,8 @@ import {
   SURFACE_VARIANT,
   TEXT_MUTED,
   TEXT_PRIMARY,
-} from '@/src/constants/colors';
-import { PRCalculation } from '@/src/types';
+} from '@/src/constants/common/colors';
+import { PRCalculation } from '@/src/types/exercises';
 
 type ExerciseCardProps = {
   title: string;

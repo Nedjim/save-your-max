@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';
 import { Menu } from 'react-native-paper';
-import { ACCENT, TEXT_PRIMARY } from '@/src/constants/colors';
+import { ACCENT, TEXT_PRIMARY } from '@/src/constants/common/colors';
 import { SortType } from '@/src/types/common/filters';
 
 const TrailingIcon = <Ionicons name="checkmark" size={18} color={ACCENT} />;

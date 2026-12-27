@@ -1,7 +1,8 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { FlatList, StyleSheet, View } from 'react-native';
 import HistoryIndicator from '@/src/components/HistoryIndicator';
-import { GetPerformancesResponse, Performance } from '@/src/types';
+import { Performance } from '@/src/types/performances';
+import { GetPerformancesResponse } from '@/src/types/performances/api';
 import PerformanceCard from './Card';
 
 type PerformanceListProps = {

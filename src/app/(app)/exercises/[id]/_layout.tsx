@@ -3,10 +3,10 @@ import { router, Stack, useLocalSearchParams, useSegments } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Link } from '@/src/components/Navigation/Breadcrumb';
 import TopNavigation from '@/src/components/Navigation/TopNavigation';
-import { DEFAULT_SCREEN_OPTIONS } from '@/src/constants/screen';
+import { DATE_FORMAT } from '@/src/constants/common/date';
+import { DEFAULT_SCREEN_OPTIONS } from '@/src/constants/common/screen';
 import { useExercise } from '@/src/hooks/exercises';
 import { usePerformance } from '@/src/hooks/performances';
-import { DATE_FORMAT } from '@/src/utils/date';
 
 export default function ExerciseLayout() {
   const { t } = useTranslation();

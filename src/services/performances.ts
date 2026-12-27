@@ -1,10 +1,10 @@
+import { CursorPaginationParams } from '../types/common/api';
+import { Performance } from '../types/performances';
 import {
   CreatePerformancePayload,
-  CursorPaginationParams,
   GetPerformancesResponse,
-  Performance,
   UpdatePerformancePayload,
-} from '@/src/types';
+} from '../types/performances/api';
 import { apiFetch } from './supabase';
 
 export async function getPerformances(

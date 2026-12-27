@@ -6,7 +6,7 @@ import FormErrors from '@/src/components/Form/Errors';
 import ModalContent from '@/src/containers/modal/ModalContent';
 import { useUpdateUser } from '@/src/hooks/auth';
 import { updatePasswordSchema } from '@/src/schemas/auth/updatePassword.schema';
-import { RequestFormValues } from '@/src/types';
+import { RequestFormValues } from '@/src/types/auth';
 import { zodResolver } from '@hookform/resolvers/zod';
 import UpdatePasswordFields from './Fields';
 import UpdatePasswordSuccess from './Success';

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Button } from 'react-native-paper';
 import { toast } from 'sonner-native';
-import { ERROR } from '@/src/constants/colors';
+import { ERROR } from '@/src/constants/common/colors';
 import { useSignOutUser, useSupabaseSession } from '@/src/hooks/auth';
 
 const SignOutButton = () => {

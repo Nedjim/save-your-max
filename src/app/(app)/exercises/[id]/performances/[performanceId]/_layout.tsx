@@ -1,5 +1,5 @@
 import { Stack } from 'expo-router';
-import { DEFAULT_SCREEN_OPTIONS } from '@/src/constants/screen';
+import { DEFAULT_SCREEN_OPTIONS } from '@/src/constants/common/screen';
 
 export default function PerformanceLayout() {
   return (

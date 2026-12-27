@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet } from 'react-native';
-import { SURFACE_MUTED, TEXT_MUTED } from '@/src/constants/colors';
+import { SURFACE_MUTED, TEXT_MUTED } from '@/src/constants/common/colors';
 
 type ClearButtonPropsType = {
   onPress: () => void;

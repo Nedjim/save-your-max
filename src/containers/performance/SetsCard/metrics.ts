@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { formatDuration } from 'patine-ui';
-import { PerformanceFieldsValue } from '@/src/types';
+import { PerformanceFieldsValue } from '@/src/types/performances/forms';
 
 type Metric = {
   unit: string;

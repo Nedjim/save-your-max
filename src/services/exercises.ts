@@ -1,10 +1,10 @@
-import { ExercisesSortType } from '../types/exercises/filters';
+import { CursorPaginationParams } from '../types/common/api';
+import { Exercise } from '../types/exercises';
 import {
   CreateExercisePayload,
-  CursorPaginationParams,
-  Exercise,
   GetExercisesResponse,
-} from '../types';
+} from '../types/exercises/api';
+import { ExercisesSortType } from '../types/exercises/filters';
 import { apiFetch } from './supabase';
 
 export async function getExercises(

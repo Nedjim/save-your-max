@@ -7,7 +7,7 @@ import {
   SURFACE_SLATE,
   TURQUOISE,
   WHITE,
-} from '../constants/colors';
+} from '../constants/common/colors';
 
 type MetricProps = {
   label: string;

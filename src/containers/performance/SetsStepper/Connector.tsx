@@ -1,5 +1,5 @@
-import { ACCENT, CONNECTOR } from '@/src/constants/colors';
 import { StyleSheet, View } from 'react-native';
+import { ACCENT, CONNECTOR } from '@/src/constants/common/colors';
 
 type ConnectorProps = {
   isCompleted: boolean;

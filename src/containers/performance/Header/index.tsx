@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import DefaultText from '@/src/components/DefaultText';
-import { ACCENT, MUTED } from '@/src/constants/colors';
+import { ACCENT, MUTED } from '@/src/constants/common/colors';
 
 type DetailHeaderProps = {
   exerciseTitle: string;

@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { FlatList, StyleSheet, View } from 'react-native';
 import HistoryIndicator from '@/src/components/HistoryIndicator';
-import { Exercise } from '@/src/types';
+import { Exercise } from '@/src/types/exercises';
 import ExerciseCard from './Card';
 
 type ExerciseListProps = {

@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet } from 'react-native';
-import { PRCalculation } from '@/src/types';
+import { PRCalculation } from '@/src/types/exercises';
 import ChipFilters from './Chip';
 
 type MetricsFiltersProps = {

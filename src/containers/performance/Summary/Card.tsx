@@ -8,7 +8,7 @@ import {
   CARD_SECONDARY,
   MUTED,
   WHITE,
-} from '@/src/constants/colors';
+} from '@/src/constants/common/colors';
 
 type SummaryCardProps = {
   icon: keyof typeof Ionicons.glyphMap;

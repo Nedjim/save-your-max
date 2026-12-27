@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, View } from 'react-native';
-import getExerciseAppearance from '@/src/constants/metric-theme';
-import { PRCalculation } from '@/src/types';
+import getExerciseAppearance from '@/src/constants/exercises/metric-theme';
+import { PRCalculation } from '@/src/types/exercises';
 
 type ExerciseIconProps = {
   prCalculations: PRCalculation[];

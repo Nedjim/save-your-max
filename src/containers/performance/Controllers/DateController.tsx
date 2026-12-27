@@ -1,11 +1,11 @@
 import { Control, Controller } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
 import DatePicker from '@/src/components/DatePicker';
+import { today } from '@/src/constants/common/date';
 import {
   EditPerformanceFormData,
   EditPerformanceFormValues,
-} from '@/src/types';
-import { today } from '@/src/utils/date';
+} from '@/src/types/performances/forms';
 
 type DateControllerProps = {
   control: Control<EditPerformanceFormValues, unknown, EditPerformanceFormData>;

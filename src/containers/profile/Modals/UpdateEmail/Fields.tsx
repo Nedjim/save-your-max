@@ -2,7 +2,7 @@ import { Control, Controller, Path } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import Input, { TextContentType } from '@/src/components/Input';
-import { UpdatedEmailFormValues } from '@/src/types';
+import { UpdatedEmailFormValues } from '@/src/types/auth';
 
 type UpdateEmailField = {
   name: Path<UpdatedEmailFormValues>;

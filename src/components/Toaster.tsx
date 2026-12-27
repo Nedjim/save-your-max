@@ -6,7 +6,7 @@ import {
   INFO_LIGHT,
   SUCCESS,
   SUCCESS_LIGHT,
-} from '../constants/colors';
+} from '../constants/common/colors';
 
 const ToasterComponent = () => {
   return (

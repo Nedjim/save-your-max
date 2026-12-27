@@ -2,7 +2,7 @@ import { Stack } from 'expo-router';
 import { StyleSheet } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import Loader from '@/src/components/Loader';
-import { DEFAULT_SCREEN_OPTIONS } from '@/src/constants/screen';
+import { DEFAULT_SCREEN_OPTIONS } from '@/src/constants/common/screen';
 import { useSupabaseSession } from '@/src/hooks/auth';
 
 function RootNavigator() {

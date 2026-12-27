@@ -7,7 +7,11 @@ import {
   Text,
   View,
 } from 'react-native';
-import { ACCENT, BORDER_STRONG, TEXT_SECONDARY } from '@/src/constants/colors';
+import {
+  ACCENT,
+  BORDER_STRONG,
+  TEXT_SECONDARY,
+} from '@/src/constants/common/colors';
 
 type HistoryIndicatorProps = {
   variant: 'end' | 'load-more';
