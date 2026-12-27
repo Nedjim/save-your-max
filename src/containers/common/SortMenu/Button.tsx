@@ -7,19 +7,26 @@ import {
   TEXT_MUTED,
   TEXT_PRIMARY,
 } from '@/src/constants/colors';
-import SORT_OPTIONS, { SortType } from './options';
+import { SortType } from '@/src/types/common/filters';
 
-type SortButtonProps = {
+type SortButtonProps<T extends SortType> = {
   visible: boolean;
-  sort: SortType;
+  sortBy: T;
+  options: T[];
   onPress: () => void;
 };
 
-export default function SortButton(props: SortButtonProps) {
-  const { visible, sort, onPress } = props;
-
+export default function SortButton<T extends SortType>({
+  visible,
+  sortBy,
+  options,
+  onPress,
+}: SortButtonProps<T>) {
   const { t } = useTranslation();
-  const selectedOption = SORT_OPTIONS.find((option) => option.value === sort);
+
+  const selectedOption = options.find((option) => option === sortBy);
+  const translationKey = selectedOption?.replace('-', '_');
+  const title = t(`filters.sort_${translationKey}`);
 
   return (
     <Pressable
@@ -36,7 +43,7 @@ export default function SortButton(props: SortButtonProps) {
       <Ionicons name="swap-vertical" size={17} color={ACCENT} />
 
       <Text style={styles.sortLabel} numberOfLines={1}>
-        {selectedOption && t(selectedOption.label)}
+        {selectedOption && title}
       </Text>
 
       <Ionicons

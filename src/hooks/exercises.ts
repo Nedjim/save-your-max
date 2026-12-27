@@ -12,20 +12,26 @@ import {
   getExercise,
   getExercises,
 } from '../services/exercises';
+import { ExercisesSortType } from '../types/exercises/filters';
 
 export const DEFAULT_TAKE = 10;
 
-export function useExercises(search: string) {
+export function useExercises(search: string, sortBy: ExercisesSortType) {
   return useInfiniteQuery({
-    queryKey: ['exercises', { search }],
+    queryKey: ['exercises', { search, sortBy }],
+
     queryFn: ({ pageParam }) =>
       getExercises({
         cursor: pageParam,
         take: DEFAULT_TAKE,
         search,
+        sortBy,
       }),
+
     initialPageParam: undefined as string | undefined,
+
     getNextPageParam: (lastPage) => lastPage.nextCursor ?? undefined,
+
     placeholderData: keepPreviousData,
   });
 }

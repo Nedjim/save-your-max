@@ -6,17 +6,20 @@ import Wrapper from '../../components/Wrapper';
 import AddMoreButton from '@/src/components/Buttons/AddMoreButton';
 import Error from '@/src/components/Error';
 import Loader from '@/src/components/Loader';
+import Search from '@/src/containers/common/Search';
+import SearchEmptyState from '@/src/containers/common/Search/EmptyState';
 import ExercisesEmptyState from '@/src/containers/exercises/EmptyState';
 import ExerciseList from '@/src/containers/exercises/List';
 import MetricsFilters from '@/src/containers/exercises/MetricsFilters';
-import Search from '@/src/containers/Search';
-import SearchEmptyState from '@/src/containers/Search/EmptyState';
-import SortToolbar from '@/src/containers/SortToolbar';
+import ExercisesSortToolbar from '@/src/containers/exercises/Sort';
 import { useExercises } from '@/src/hooks/exercises';
+import { ExercisesSortType } from '@/src/types/exercises/filters';
 
 export default function ExercisesOverviewPage() {
   const [search, setSearch] = useState('');
   const debouncedSearch = useDeferredValue(search);
+
+  const [sortBy, setSortBy] = useState<ExercisesSortType>('name-asc');
 
   const {
     data: exercisesData,
@@ -25,7 +28,7 @@ export default function ExercisesOverviewPage() {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = useExercises(debouncedSearch);
+  } = useExercises(debouncedSearch, sortBy);
 
   const { t } = useTranslation();
   const router = useRouter();
@@ -71,7 +74,12 @@ export default function ExercisesOverviewPage() {
           onChange={setSearch}
         />
         <MetricsFilters value={[]} onChange={() => {}} />
-        <SortToolbar results={exercises.length} total={total} />
+        <ExercisesSortToolbar
+          results={exercises.length}
+          total={total}
+          sortBy={sortBy}
+          setSortBy={setSortBy}
+        />
         {total === 0 ? (
           <SearchEmptyState onReset={handleResetFilters} />
         ) : (

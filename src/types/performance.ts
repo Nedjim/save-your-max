@@ -145,16 +145,11 @@ export type GetPerformancesResponse = PaginatedResponse<Performance> & {
   exercise: Pick<Exercise, 'id' | 'title' | 'prCalculations'>;
 };
 
-export type GetPerformance = Performance & {
-  exerciseId: string;
-  exercise: {
-    prCalculations: Exercise['prCalculations'];
-  };
-};
-
 export type ScrollViewRef =
   NonNullable<React.ComponentProps<typeof ScrollView>['ref']> extends React.Ref<
     infer T
   >
     ? T
     : never;
+
+export type PerformancesSortValue = 'date-desc' | 'date-asc';

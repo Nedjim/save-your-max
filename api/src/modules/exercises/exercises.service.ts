@@ -8,6 +8,8 @@ import { PrismaService } from 'src/prisma/prisma.service';
 import { DEFAULT_TAKE } from '../../common/dto/cursor-pagination.dto';
 import { CreateExercisesDto } from './dto/create-exercise.dto';
 import { FindExercisesDto } from './dto/find-exercises.dto';
+import { DEFAULT_EXERCISE_SORT_VALUE } from './types';
+import { getExerciseSortQuery } from './utils/get-exercise-sort-query';
 
 @Injectable()
 export class ExercisesService {
@@ -66,7 +68,12 @@ export class ExercisesService {
   }
 
   async findAll(profileId: string, cursorPagination: FindExercisesDto) {
-    const { cursor, take = DEFAULT_TAKE, search } = cursorPagination;
+    const {
+      cursor,
+      take = DEFAULT_TAKE,
+      search,
+      sortBy = DEFAULT_EXERCISE_SORT_VALUE,
+    } = cursorPagination;
 
     const normalizedSearch = search?.trim();
 
@@ -75,7 +82,6 @@ export class ExercisesService {
     };
 
     const where: Prisma.ExerciseWhereInput = {
-      profileId,
       ...baseWhere,
       ...(normalizedSearch && {
         title: {
@@ -85,56 +91,45 @@ export class ExercisesService {
       }),
     };
 
-    let cursorTitle: string | undefined;
-    let cursorId: string | undefined;
+    const cursorExercise = cursor
+      ? await this.prisma.exercise.findFirst({
+          where: {
+            id: cursor,
+            profileId,
+          },
+          select: {
+            id: true,
+            title: true,
+            createdAt: true,
+          },
+        })
+      : undefined;
 
-    if (cursor) {
-      const cursorExercise = await this.prisma.exercise.findFirst({
-        where: {
-          id: cursor,
-          profileId,
-        },
-        select: {
-          id: true,
-          title: true,
-        },
-      });
-
-      if (!cursorExercise) {
-        throw new NotFoundException('Cursor not found');
-      }
-
-      cursorTitle = cursorExercise.title;
-      cursorId = cursorExercise.id;
+    if (cursor && !cursorExercise) {
+      throw new NotFoundException('Cursor not found');
     }
 
-    const cursorFilter =
-      cursorTitle !== undefined && cursorId !== undefined
-        ? {
-            OR: [
-              {
-                title: {
-                  gt: cursorTitle,
-                },
-              },
-              {
-                title: cursorTitle,
-                id: {
-                  gt: cursorId,
-                },
-              },
-            ],
-          }
-        : {};
+    const { orderBy, cursorFilter } = getExerciseSortQuery(
+      sortBy,
+      cursorExercise ?? undefined,
+    );
 
     const [results, total, totalCount] = await Promise.all([
       this.prisma.exercise.findMany({
-        where: { ...where, ...cursorFilter },
-        orderBy: [{ title: 'asc' }, { id: 'asc' }],
+        where: {
+          AND: [where, cursorFilter],
+        },
+        orderBy,
         take: take + 1,
       }),
-      this.prisma.exercise.count({ where }),
-      this.prisma.exercise.count({ where: baseWhere }),
+
+      this.prisma.exercise.count({
+        where,
+      }),
+
+      this.prisma.exercise.count({
+        where: baseWhere,
+      }),
     ]);
 
     const hasMore = results.length > take;
