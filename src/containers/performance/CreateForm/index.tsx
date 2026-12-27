@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { Button } from 'react-native-paper';
 import { toast } from 'sonner-native';
 import FormErrors from '../../../components/Form/Errors';
@@ -26,10 +26,10 @@ type CreatePerformanceFormProps = {
 export default function CreatePerformanceForm(
   props: CreatePerformanceFormProps,
 ) {
-  const { exercise } = props;
-
   const router = useRouter();
   const { t } = useTranslation();
+
+  const { exercise } = props;
   const { id: exerciseId, metrics: exerciseMetrics } = exercise;
 
   const { mutateAsync: createPerformanceMutation } =
@@ -83,8 +83,14 @@ export default function CreatePerformanceForm(
 
   return (
     <View style={styles.createPerformance}>
-      <PerformanceControllers control={control} metrics={metrics} />
-      <FormErrors control={control} />
+      <ScrollView
+        style={styles.scrollView}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+      >
+        <PerformanceControllers control={control} metrics={metrics} />
+        <FormErrors control={control} />
+      </ScrollView>
       <Button
         accessibilityLabel={t('performances.create_button')}
         onPress={() => handleSubmit(onSubmit)()}
@@ -103,8 +109,12 @@ export default function CreatePerformanceForm(
 
 const styles = StyleSheet.create({
   createPerformance: {
+    flex: 1,
     display: 'flex',
     gap: 24,
+  },
+  scrollView: {
+    flex: 1,
   },
   submitButton: {
     backgroundColor: TURQUOISE,

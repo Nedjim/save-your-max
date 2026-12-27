@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   metricLabel: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '500',
   },
 });
