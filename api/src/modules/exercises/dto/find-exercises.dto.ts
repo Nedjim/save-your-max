@@ -1,4 +1,8 @@
-import { IsOptional, IsString, MaxLength } from 'class-validator';
+import { IsIn, IsOptional, IsString, MaxLength } from 'class-validator';
+import {
+  EXERCISE_SORT_VALUES,
+  type ExerciseSortValue,
+} from 'src/modules/exercises/types';
 import { CursorPaginationDto } from '../../../common/dto/cursor-pagination.dto';
 
 export class FindExercisesDto extends CursorPaginationDto {
@@ -6,4 +10,8 @@ export class FindExercisesDto extends CursorPaginationDto {
   @IsString()
   @MaxLength(100)
   search?: string;
+
+  @IsOptional()
+  @IsIn(EXERCISE_SORT_VALUES)
+  sortBy?: ExerciseSortValue;
 }

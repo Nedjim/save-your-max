@@ -10,7 +10,7 @@ import { editPerformanceSchema } from '@/src/schemas/performances/edit.schema';
 import {
   EditPerformanceFormData,
   EditPerformanceFormValues,
-  GetPerformance,
+  Performance,
 } from '@/src/types';
 import {
   getPerformanceFields,
@@ -22,7 +22,7 @@ import DeletePerformanceButton from './DeleteButton';
 import EditPerformanceButton from './EditButton';
 
 type EditPerformanceFormProps = {
-  performance: GetPerformance;
+  performance: Performance;
 };
 
 export default function EditPerformanceForm(props: EditPerformanceFormProps) {

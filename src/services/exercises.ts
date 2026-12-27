@@ -1,8 +1,17 @@
-import { CreateExercisePayload, CursorPaginationParams, Exercise, GetExercisesResponse } from '../types';
+import { ExercisesSortType } from '../types/exercises/filters';
+import {
+  CreateExercisePayload,
+  CursorPaginationParams,
+  Exercise,
+  GetExercisesResponse,
+} from '../types';
 import { apiFetch } from './supabase';
 
 export async function getExercises(
-  params: CursorPaginationParams & { search?: string },
+  params: CursorPaginationParams & {
+    search?: string;
+    sortBy?: ExercisesSortType;
+  },
 ) {
   return await apiFetch<GetExercisesResponse>({
     endpoint: 'exercises',

@@ -1,3 +1,4 @@
+import { ExercisesSortType } from './exercises/filters';
 import { PaginatedResponse } from './api';
 
 /**
@@ -40,3 +41,9 @@ export type Exercise = {
 export type PRCalculation = 'CHARGE' | 'DURATION' | 'DISTANCE';
 
 export type GetExercisesResponse = PaginatedResponse<Exercise>;
+
+export type FindExercisesParams = {
+  search?: string;
+  take?: number;
+  sortBy?: ExercisesSortType;
+};

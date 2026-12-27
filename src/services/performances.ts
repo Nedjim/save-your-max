@@ -1,7 +1,6 @@
 import {
   CreatePerformancePayload,
   CursorPaginationParams,
-  GetPerformance,
   GetPerformancesResponse,
   Performance,
   UpdatePerformancePayload,
@@ -23,7 +22,7 @@ export async function getPerformance(
   exerciseId: string,
   performanceId: string,
 ) {
-  return await apiFetch<GetPerformance>({
+  return await apiFetch<Performance>({
     endpoint: `exercises/${exerciseId}/performances/${performanceId}`,
     method: 'GET',
   });

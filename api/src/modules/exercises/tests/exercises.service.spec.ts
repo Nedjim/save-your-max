@@ -1,5 +1,6 @@
 import { NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
+import { DEFAULT_TAKE } from 'src/common/dto/cursor-pagination.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateExercisesDto } from '../dto/create-exercise.dto';
 import { ExercisesService } from '../exercises.service';
@@ -100,6 +101,7 @@ describe('ExercisesService', () => {
       },
     });
   });
+
   describe('findAll', () => {
     const profileId = 'profile-id';
 
@@ -130,7 +132,9 @@ describe('ExercisesService', () => {
         });
 
         expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith({
-          where: { profileId },
+          where: {
+            AND: [{ profileId }, {}],
+          },
           orderBy: [{ title: 'asc' }, { id: 'asc' }],
           take: take + 1,
         });
@@ -147,10 +151,12 @@ describe('ExercisesService', () => {
       it('should return the next page of exercises', async () => {
         const take = 2;
         const cursor = 'exercise-123';
+        const createdAt = new Date('2026-01-01T10:00:00.000Z');
 
         const cursorExercise = {
           id: cursor,
           title: 'Deadlift',
+          createdAt,
         };
 
         const expectedExercises = [
@@ -187,17 +193,22 @@ describe('ExercisesService', () => {
           select: {
             id: true,
             title: true,
+            createdAt: true,
           },
         });
 
         expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith({
           where: {
-            profileId,
-            OR: [
-              { title: { gt: 'Deadlift' } },
+            AND: [
+              { profileId },
               {
-                title: 'Deadlift',
-                id: { gt: cursor },
+                OR: [
+                  { title: { gt: 'Deadlift' } },
+                  {
+                    title: 'Deadlift',
+                    id: { gt: cursor },
+                  },
+                ],
               },
             ],
           },
@@ -216,7 +227,6 @@ describe('ExercisesService', () => {
         );
 
         expect(prismaServiceMock.exercise.findMany).not.toHaveBeenCalled();
-
         expect(prismaServiceMock.exercise.count).not.toHaveBeenCalled();
       });
 
@@ -237,7 +247,9 @@ describe('ExercisesService', () => {
 
         expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith(
           expect.objectContaining({
-            where: { profileId },
+            where: {
+              AND: [{ profileId }, {}],
+            },
           }),
         );
       });
@@ -267,11 +279,90 @@ describe('ExercisesService', () => {
         });
 
         expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith({
-          where: { profileId },
+          where: {
+            AND: [{ profileId }, {}],
+          },
           orderBy: [{ title: 'asc' }, { id: 'asc' }],
           take: take + 1,
         });
       });
+
+      it.each([
+        {
+          sortBy: 'name-asc',
+          orderBy: [{ title: 'asc' }, { id: 'asc' }],
+          cursorFilter: {
+            OR: [
+              { title: { gt: 'Deadlift' } },
+              { title: 'Deadlift', id: { gt: 'exercise-123' } },
+            ],
+          },
+        },
+        {
+          sortBy: 'name-desc',
+          orderBy: [{ title: 'desc' }, { id: 'asc' }],
+          cursorFilter: {
+            OR: [
+              { title: { lt: 'Deadlift' } },
+              { title: 'Deadlift', id: { gt: 'exercise-123' } },
+            ],
+          },
+        },
+        {
+          sortBy: 'date-asc',
+          orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+          cursorFilter: {
+            OR: [
+              { createdAt: { gt: new Date('2026-01-01T10:00:00.000Z') } },
+              {
+                createdAt: new Date('2026-01-01T10:00:00.000Z'),
+                id: { gt: 'exercise-123' },
+              },
+            ],
+          },
+        },
+        {
+          sortBy: 'date-desc',
+          orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
+          cursorFilter: {
+            OR: [
+              { createdAt: { lt: new Date('2026-01-01T10:00:00.000Z') } },
+              {
+                createdAt: new Date('2026-01-01T10:00:00.000Z'),
+                id: { gt: 'exercise-123' },
+              },
+            ],
+          },
+        },
+      ])(
+        'should apply the $sortBy sorting and cursor filter',
+        async ({ sortBy, orderBy, cursorFilter }) => {
+          const cursor = 'exercise-123';
+          const createdAt = new Date('2026-01-01T10:00:00.000Z');
+
+          prismaServiceMock.exercise.findFirst.mockResolvedValue({
+            id: cursor,
+            title: 'Deadlift',
+            createdAt,
+          });
+
+          prismaServiceMock.exercise.findMany.mockResolvedValue([]);
+
+          prismaServiceMock.exercise.count
+            .mockResolvedValueOnce(0)
+            .mockResolvedValueOnce(0);
+
+          await service.findAll(profileId, { cursor, sortBy });
+
+          expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith({
+            where: {
+              AND: [{ profileId }, cursorFilter],
+            },
+            orderBy,
+            take: DEFAULT_TAKE + 1,
+          });
+        },
+      );
     });
 
     describe('with search', () => {
@@ -305,11 +396,16 @@ describe('ExercisesService', () => {
 
         expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith({
           where: {
-            profileId,
-            title: {
-              contains: search,
-              mode: 'insensitive',
-            },
+            AND: [
+              {
+                profileId,
+                title: {
+                  contains: search,
+                  mode: 'insensitive',
+                },
+              },
+              {},
+            ],
           },
           orderBy: [{ title: 'asc' }, { id: 'asc' }],
           take: take + 1,
@@ -356,11 +452,16 @@ describe('ExercisesService', () => {
         expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith(
           expect.objectContaining({
             where: {
-              profileId,
-              title: {
-                contains: 'SQUAT',
-                mode: 'insensitive',
-              },
+              AND: [
+                {
+                  profileId,
+                  title: {
+                    contains: 'SQUAT',
+                    mode: 'insensitive',
+                  },
+                },
+                {},
+              ],
             },
           }),
         );
@@ -386,11 +487,16 @@ describe('ExercisesService', () => {
         expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith(
           expect.objectContaining({
             where: {
-              profileId,
-              title: {
-                contains: search,
-                mode: 'insensitive',
-              },
+              AND: [
+                {
+                  profileId,
+                  title: {
+                    contains: search,
+                    mode: 'insensitive',
+                  },
+                },
+                {},
+              ],
             },
           }),
         );
@@ -440,11 +546,16 @@ describe('ExercisesService', () => {
 
         expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith({
           where: {
-            profileId,
-            title: {
-              contains: search,
-              mode: 'insensitive',
-            },
+            AND: [
+              {
+                profileId,
+                title: {
+                  contains: search,
+                  mode: 'insensitive',
+                },
+              },
+              {},
+            ],
           },
           orderBy: [{ title: 'asc' }, { id: 'asc' }],
           take: take + 1,
@@ -455,10 +566,12 @@ describe('ExercisesService', () => {
         const search = 'squat';
         const take = 2;
         const cursor = 'exercise-123';
+        const createdAt = new Date('2026-01-01T10:00:00.000Z');
 
         prismaServiceMock.exercise.findFirst.mockResolvedValue({
           id: cursor,
           title: 'Back Squat',
+          createdAt,
         });
 
         const expectedExercises = [
@@ -492,21 +605,28 @@ describe('ExercisesService', () => {
           select: {
             id: true,
             title: true,
+            createdAt: true,
           },
         });
 
         expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith({
           where: {
-            profileId,
-            title: {
-              contains: search,
-              mode: 'insensitive',
-            },
-            OR: [
-              { title: { gt: 'Back Squat' } },
+            AND: [
               {
-                title: 'Back Squat',
-                id: { gt: cursor },
+                profileId,
+                title: {
+                  contains: search,
+                  mode: 'insensitive',
+                },
+              },
+              {
+                OR: [
+                  { title: { gt: 'Back Squat' } },
+                  {
+                    title: 'Back Squat',
+                    id: { gt: cursor },
+                  },
+                ],
               },
             ],
           },
@@ -543,7 +663,9 @@ describe('ExercisesService', () => {
         });
 
         expect(prismaServiceMock.exercise.findMany).toHaveBeenCalledWith({
-          where: { profileId },
+          where: {
+            AND: [{ profileId }, {}],
+          },
           orderBy: [{ title: 'asc' }, { id: 'asc' }],
           take: take + 1,
         });
@@ -560,7 +682,6 @@ describe('ExercisesService', () => {
         ).rejects.toThrow(NotFoundException);
 
         expect(prismaServiceMock.exercise.findMany).not.toHaveBeenCalled();
-
         expect(prismaServiceMock.exercise.count).not.toHaveBeenCalled();
       });
     });

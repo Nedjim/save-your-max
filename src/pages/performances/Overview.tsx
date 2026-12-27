@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import Wrapper from '../../components/Wrapper';
@@ -10,15 +11,17 @@ import Loader from '@/src/components/Loader';
 import { TURQUOISE } from '@/src/constants/colors';
 import PerformancesEmptyState from '@/src/containers/performances/EmptyState';
 import PerformanceList from '@/src/containers/performances/List';
+import PerformancesSortToolbar from '@/src/containers/performances/Sort';
 import PerformanceSummary from '@/src/containers/performances/Summary';
-import Search from '@/src/containers/Search';
-import SortToolbar from '@/src/containers/SortToolbar';
 import { usePerformances } from '@/src/hooks/performances';
+import { PerformancesSortType } from '@/src/types/performances/filters';
 
 export default function PerformancesOverviewPage() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t } = useTranslation();
   const router = useRouter();
+
+  const [sortBy, setSortBy] = useState<PerformancesSortType>('date-desc');
 
   const {
     data: performancesData,
@@ -61,12 +64,12 @@ export default function PerformancesOverviewPage() {
           <Ionicons name="bar-chart-outline" size={24} color={TURQUOISE} />
           <DefaultText>{t('performances.history_banner_title')}</DefaultText>
         </View>
-        <Search
-          value=""
-          placeholder={t('performances.search_placeholder')}
-          onChange={() => {}}
+        <PerformancesSortToolbar
+          results={performances.length}
+          total={total}
+          sortBy={sortBy}
+          setSortBy={setSortBy}
         />
-        <SortToolbar results={performances.length} total={total} />
         <PerformanceList
           performances={performances}
           exercise={exercise}
