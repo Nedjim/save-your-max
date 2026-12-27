@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import DefaultText from '@/src/components/DefaultText';
 import { BORDER, MUTED } from '@/src/constants/common/colors';
 import { METRICS_CONFIG } from '@/src/constants/exercises/metric-theme';
-import { PRCalculation } from '@/src/types/exercises';
+import { Metric } from '@/src/types/exercises';
 import { PerformanceFieldsValue } from '@/src/types/performances/forms';
 
 type SetsTableHeaderProps = {
@@ -24,7 +24,7 @@ export default function SetsTableHeader(props: SetsTableHeaderProps) {
       </View>
 
       {metrics.map((metric) => {
-        const configKey = metric.toUpperCase() as PRCalculation;
+        const configKey = metric.toUpperCase() as Metric;
         const config = METRICS_CONFIG[configKey];
 
         return (

@@ -24,7 +24,7 @@ export default function PerformanceList(props: PerformanceListProps) {
 
   const { id: exerciseId } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
-  const { prCalculations } = exercise;
+  const { metrics } = exercise;
 
   return (
     <View style={styles.performanceContent}>
@@ -45,7 +45,7 @@ export default function PerformanceList(props: PerformanceListProps) {
           return (
             <PerformanceCard
               performance={item}
-              metrics={prCalculations}
+              metrics={metrics}
               onPress={handlePress}
             />
           );

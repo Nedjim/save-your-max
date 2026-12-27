@@ -28,5 +28,5 @@ export type UpdatePerformancePayload = {
 };
 
 export type GetPerformancesResponse = PaginatedResponse<Performance> & {
-  exercise: Pick<Exercise, 'id' | 'title' | 'prCalculations'>;
+  exercise: Pick<Exercise, 'id' | 'title' | 'metrics'>;
 };

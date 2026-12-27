@@ -37,7 +37,7 @@ export type Performance = {
   date: string;
   sets: PerformanceSet[];
   exercise: {
-    prCalculations: Exercise['prCalculations'];
+    metrics: Exercise['metrics'];
     title: Exercise['title'];
   };
   exerciseId: string;

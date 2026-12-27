@@ -1,4 +1,4 @@
-import { PRCalculation } from '@/src/types/exercises';
+import { Metric } from '@/src/types/exercises';
 import { ExercisesSortType } from '@/src/types/exercises/filters';
 
 export const EXERCISES_SORT_OPTIONS: ExercisesSortType[] = [
@@ -8,7 +8,7 @@ export const EXERCISES_SORT_OPTIONS: ExercisesSortType[] = [
   'date-asc',
 ];
 
-export const EXERCISE_METRIC_FILTER_OPTIONS: PRCalculation[] = [
+export const EXERCISE_METRIC_FILTER_OPTIONS: Metric[] = [
   'WEIGHT',
   'REPS',
   'DURATION',

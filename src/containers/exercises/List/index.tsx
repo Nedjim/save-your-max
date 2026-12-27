@@ -25,7 +25,7 @@ const ExerciseList = (props: ExerciseListProps) => {
         renderItem={({ item: exercise }) => (
           <ExerciseCard
             title={exercise.title}
-            metrics={exercise.prCalculations}
+            metrics={exercise.metrics}
             onPress={() =>
               router.push({
                 pathname: '/exercises/[id]',

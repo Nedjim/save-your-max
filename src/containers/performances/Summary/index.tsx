@@ -19,17 +19,17 @@ type PerformanceSummaryProps = {
 
 export default function PerformanceSummary(props: PerformanceSummaryProps) {
   const { exercise, performances, total } = props;
-  const { title, prCalculations } = exercise;
+  const { title, metrics } = exercise;
 
   return (
     <View style={styles.container}>
       <View style={styles.exerciseCard}>
         <View style={styles.exerciseHeader}>
-          <ExerciseIcon prCalculations={prCalculations} />
+          <ExerciseIcon metrics={metrics} />
           <View style={styles.exerciseInfo}>
             <Text style={styles.exerciseTitle}>{title}</Text>
             <View style={styles.metrics}>
-              {prCalculations.map((metric) => (
+              {metrics.map((metric) => (
                 <MetricTag metric={metric} key={metric} />
               ))}
             </View>

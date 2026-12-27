@@ -45,14 +45,14 @@ describe('ExercisesController', () => {
     it('should create an exercise for the current profile', async () => {
       const dto: CreateExercisesDto = {
         title: 'Bench Press',
-        prCalculations: ['DISTANCE'],
+        metrics: ['DISTANCE'],
       };
 
       const expectedResult = {
         id: 'exercise-123',
         title: 'Bench Press',
         profileId,
-        prCalculations: ['DISTANCE'],
+        metrics: ['DISTANCE'],
       };
 
       mockExercisesService.create.mockResolvedValue(expectedResult);

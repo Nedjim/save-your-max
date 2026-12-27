@@ -13,11 +13,11 @@ import {
   TEXT_MUTED,
   TEXT_PRIMARY,
 } from '@/src/constants/common/colors';
-import { PRCalculation } from '@/src/types/exercises';
+import { Metric } from '@/src/types/exercises';
 
 type ExerciseCardProps = {
   title: string;
-  metrics: PRCalculation[];
+  metrics: Metric[];
   onPress: () => void;
 };
 

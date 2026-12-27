@@ -122,7 +122,7 @@ describe('ExercisePerformanceController', () => {
       exercise: {
         id: exerciseId,
         title: 'Bench Press',
-        prCalculations: ['CHARGE'],
+        metrics: ['CHARGE'],
       },
       data: [
         {

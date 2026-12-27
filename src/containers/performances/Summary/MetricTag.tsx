@@ -2,10 +2,10 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import { METRICS_CONFIG } from '@/src/constants/exercises/metric-theme';
-import { PRCalculation } from '@/src/types/exercises';
+import { Metric } from '@/src/types/exercises';
 
 type MetricTagProps = {
-  metric: PRCalculation;
+  metric: Metric;
 };
 
 const MetricTag = (props: MetricTagProps) => {

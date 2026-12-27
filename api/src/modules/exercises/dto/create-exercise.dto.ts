@@ -8,7 +8,7 @@ import {
   MaxLength,
 } from 'class-validator';
 
-import { PRCalculation } from '@prisma/client';
+import { Metric } from '@prisma/client';
 
 export class CreateExercisesDto {
   @IsString()
@@ -21,6 +21,6 @@ export class CreateExercisesDto {
   @IsOptional()
   @IsArray()
   @ArrayUnique()
-  @IsEnum(PRCalculation, { each: true })
-  prCalculations?: PRCalculation[];
+  @IsEnum(Metric, { each: true })
+  metrics?: Metric[];
 }

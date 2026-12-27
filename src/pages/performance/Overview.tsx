@@ -39,9 +39,9 @@ export default function PerformanceOverviewPage() {
   const performance = { ...data };
 
   const { exercise, sets, restBetweenSets, updatedAt } = performance;
-  const { prCalculations } = exercise;
+  const exerciseMetrics = exercise.metrics;
 
-  const metrics = prCalculations.flatMap((metric) =>
+  const metrics = exerciseMetrics.flatMap((metric) =>
     getPerformanceFields(metric),
   );
 

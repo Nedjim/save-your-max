@@ -1,18 +1,18 @@
 import { ScrollView, StyleSheet } from 'react-native';
 import { METRICS_CONFIG } from '@/src/constants/exercises/metric-theme';
 import { METRICS_ORDER } from '@/src/schemas/exercises/create.schema';
-import { PRCalculation } from '@/src/types/exercises';
+import { Metric } from '@/src/types/exercises';
 import ChipFilters from './Chip';
 
 type MetricsFiltersProps = {
-  selectedMetrics: PRCalculation[];
-  onChange: (value: PRCalculation[]) => void;
+  selectedMetrics: Metric[];
+  onChange: (value: Metric[]) => void;
 };
 
 export default function MetricsFilters(props: MetricsFiltersProps) {
   const { selectedMetrics, onChange } = props;
 
-  const handleSelect = (metric: PRCalculation) => {
+  const handleSelect = (metric: Metric) => {
     if (selectedMetrics.includes(metric)) {
       onChange(selectedMetrics.filter((item) => item !== metric));
       return;

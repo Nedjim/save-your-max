@@ -6,7 +6,7 @@
  * - **createdAt**: Exercise creation date (ISO 8601 string)
  * - **updatedAt**: Last update date of the exercise (ISO 8601 string)
  * - **profileId**: Identifier of the associated profile (foreign key)
- * - **prCalculations**: List of performance metrics used to calculate personal records (PRs)
+ * - **metrics**: List of performance metrics used to calculate personal records (PRs)
  *
  * @example
  * const exercise: Exercise = {
@@ -15,7 +15,7 @@
  *   createdAt: "2026-03-29T08:30:56.073Z",
  *   updatedAt: "2026-03-29T08:30:56.073Z",
  *   profileId: "uuid-profile-123",
- *   prCalculations: ["CHARGE"]
+ *   metrics: ["CHARGE"]
  * };
  */
 export type Exercise = {
@@ -24,7 +24,7 @@ export type Exercise = {
   createdAt: string;
   updatedAt: string;
   profileId: string;
-  prCalculations: PRCalculation[];
+  metrics: Metric[];
 };
 
-export type PRCalculation = 'WEIGHT' | 'DURATION' | 'DISTANCE' | 'REPS';
+export type Metric = 'WEIGHT' | 'DURATION' | 'DISTANCE' | 'REPS';
