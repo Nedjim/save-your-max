@@ -1,29 +1,32 @@
-import { AntDesign } from '@expo/vector-icons';
+import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import {
+  ACCENT,
   BLACK,
-  SURFACE_ALT,
-  SURFACE_DARK_ALT,
+  BORDER,
   SURFACE_SLATE,
   TURQUOISE,
   WHITE,
 } from '../constants/common/colors';
+import { IconName } from '../constants/exercises/metric-theme';
 
 type MetricProps = {
   label: string;
-  icon: React.ComponentProps<typeof AntDesign>['name'];
+  icon: IconName;
+  color: string;
   selected: boolean;
   onPress: () => void;
 };
 
 export default function Metric(props: MetricProps) {
-  const { label, icon, selected, onPress } = props;
+  const { label, icon, color, selected, onPress } = props;
 
   return (
     <Pressable onPress={onPress} style={{ width: '48%' }}>
-      <View style={styles.metric}>
-        <AntDesign name={icon} size={18} color={TURQUOISE} />
+      <View style={[styles.metric, selected && styles.metricSelected]}>
+        <Ionicons name={icon} size={20} color={color} />
         <Text style={styles.label}>{label}</Text>
+
         <View style={[styles.checkbox, selected && styles.checkboxSelected]}>
           {selected && <Text style={styles.check}>✓</Text>}
         </View>
@@ -37,11 +40,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     padding: 12,
-    gap: 8,
+    borderRadius: 12,
     borderWidth: 1,
-    borderRadius: 14,
-    backgroundColor: SURFACE_DARK_ALT,
-    borderColor: SURFACE_ALT,
+    gap: 8,
+    borderColor: BORDER,
+  },
+
+  metricSelected: {
+    borderColor: ACCENT,
   },
 
   label: {

@@ -1,11 +1,12 @@
-import { PRCalculation } from "@/src/types/exercises";
-import { PerformanceFieldsValue } from "@/src/types/performances/forms";
+import { PRCalculation } from '@/src/types/exercises';
+import { PerformanceFieldsValue } from '@/src/types/performances/forms';
 
 export const PERFORMANCE_FIELDS: Record<
   PRCalculation,
   readonly PerformanceFieldsValue[]
 > = {
-  CHARGE: ['weight', 'reps'],
+  WEIGHT: ['weight'],
   DURATION: ['duration'],
   DISTANCE: ['distance'],
+  REPS: ['reps'],
 };

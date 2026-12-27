@@ -73,6 +73,7 @@ export class ExercisesService {
       take = DEFAULT_TAKE,
       search,
       sortBy = DEFAULT_EXERCISE_SORT_VALUE,
+      metrics,
     } = cursorPagination;
 
     const normalizedSearch = search?.trim();
@@ -87,6 +88,11 @@ export class ExercisesService {
         title: {
           contains: normalizedSearch,
           mode: 'insensitive',
+        },
+      }),
+      ...(metrics?.length && {
+        prCalculations: {
+          hasEvery: metrics,
         },
       }),
     };

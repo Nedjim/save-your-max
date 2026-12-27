@@ -7,9 +7,11 @@ import {
   MUTED,
   WHITE,
 } from '@/src/constants/common/colors';
+import { METRICS_CONFIG } from '@/src/constants/exercises/metric-theme';
+import { PRCalculation } from '@/src/types/exercises';
 import { Performance } from '@/src/types/performances';
 import { PerformanceFieldsValue } from '@/src/types/performances/forms';
-import METRICS, { formatMetric } from './metrics';
+import { formatTableMetric } from '@/src/utils/performances/metrics';
 
 type SetsTableRowProps = {
   set: Performance['sets'][number];
@@ -30,17 +32,18 @@ export default function SetsTableRow(props: SetsTableRowProps) {
       </View>
 
       {metrics.map((metric) => {
-        const metricContent = METRICS[metric];
+        const configKey = metric.toUpperCase() as PRCalculation;
+        const config = METRICS_CONFIG[configKey];
 
         return (
           <View key={metric} style={styles.row}>
             <DefaultText style={styles.metric_value}>
-              {formatMetric(metric, set[metric])}
+              {formatTableMetric(metric, set[metric])}
             </DefaultText>
 
-            {metricContent.unit !== '' && (
+            {config.unit && (
               <DefaultText style={styles.metric_unit}>
-                {metricContent.unit}
+                {config.unit}
               </DefaultText>
             )}
           </View>

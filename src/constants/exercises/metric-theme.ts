@@ -4,6 +4,7 @@ import {
   ACCENT,
   ACCENT_BLUE,
   ACCENT_ORANGE,
+  ACCENT_PURPLE,
   ACCENT_VIOLET,
   SURFACE_ACCENT,
   SURFACE_ELEVATED,
@@ -13,7 +14,43 @@ import {
   TEXT_MUTED,
 } from '../common/colors';
 
-type IconName = keyof typeof Ionicons.glyphMap;
+export type IconName = keyof typeof Ionicons.glyphMap;
+
+export type MetricUnit = 'kg' | 'm' | 'reps';
+
+export const METRICS_CONFIG: Record<
+  PRCalculation,
+  {
+    icon: IconName;
+    color: string;
+    backgroundColor: string;
+    unit?: MetricUnit;
+  }
+> = {
+  WEIGHT: {
+    icon: 'barbell-outline',
+    color: ACCENT,
+    backgroundColor: SURFACE_ACCENT,
+    unit: 'kg',
+  },
+  DURATION: {
+    icon: 'timer-outline',
+    color: ACCENT_ORANGE,
+    backgroundColor: SURFACE_ORANGE,
+  },
+  DISTANCE: {
+    icon: 'navigate-outline',
+    color: ACCENT_BLUE,
+    backgroundColor: SURFACE_SECONDARY,
+    unit: 'm',
+  },
+  REPS: {
+    icon: 'pulse-outline',
+    color: ACCENT_PURPLE,
+    backgroundColor: SURFACE_PURPLE,
+    unit: 'reps',
+  },
+};
 
 type ExerciseAppearance = {
   icon: IconName;
@@ -22,27 +59,17 @@ type ExerciseAppearance = {
 };
 
 const APPEARANCES = {
-  charge: {
-    icon: 'barbell-outline',
-    color: ACCENT,
-    backgroundColor: SURFACE_ACCENT,
-  },
-  duration: {
-    icon: 'timer-outline',
-    color: ACCENT_ORANGE,
-    backgroundColor: SURFACE_ORANGE,
-  },
-  distance: {
-    icon: 'navigate-outline',
-    color: ACCENT_BLUE,
-    backgroundColor: SURFACE_SECONDARY,
-  },
+  weight: METRICS_CONFIG.WEIGHT,
+  duration: METRICS_CONFIG.DURATION,
+  distance: METRICS_CONFIG.DISTANCE,
+  reps: METRICS_CONFIG.REPS,
+
   chargeDuration: {
     icon: 'hourglass-outline',
     color: ACCENT,
     backgroundColor: SURFACE_ACCENT,
   },
-  chargeDistance: {
+  weightDistance: {
     icon: 'speedometer-outline',
     color: ACCENT_BLUE,
     backgroundColor: SURFACE_SECONDARY,
@@ -67,10 +94,17 @@ const APPEARANCES = {
 const getExerciseAppearance = (
   metrics: PRCalculation[],
 ): ExerciseAppearance => {
-  const hasCharge = metrics.includes('CHARGE');
+  const hasCharge = metrics.includes('WEIGHT');
   const hasDuration = metrics.includes('DURATION');
   const hasDistance = metrics.includes('DISTANCE');
+  const hasReps = metrics.includes('REPS');
 
+  // REPS combined with another metric
+  if (hasReps && metrics.length > 1) {
+    return APPEARANCES.hybrid;
+  }
+
+  // Multiple metrics
   if (hasCharge && hasDuration && hasDistance) {
     return APPEARANCES.hybrid;
   }
@@ -80,15 +114,16 @@ const getExerciseAppearance = (
   }
 
   if (hasCharge && hasDistance) {
-    return APPEARANCES.chargeDistance;
+    return APPEARANCES.weightDistance;
   }
 
   if (hasDuration && hasDistance) {
     return APPEARANCES.endurance;
   }
 
+  // Single metric
   if (hasCharge) {
-    return APPEARANCES.charge;
+    return APPEARANCES.weight;
   }
 
   if (hasDuration) {
@@ -99,36 +134,11 @@ const getExerciseAppearance = (
     return APPEARANCES.distance;
   }
 
+  if (hasReps) {
+    return APPEARANCES.reps;
+  }
+
   return APPEARANCES.default;
 };
 
 export default getExerciseAppearance;
-
-export const METRIC_CONFIG: Record<
-  PRCalculation,
-  {
-    label: string;
-    icon: IconName;
-    color: string;
-    backgroundColor: string;
-  }
-> = {
-  CHARGE: {
-    label: 'Charge',
-    icon: 'barbell-outline',
-    color: ACCENT,
-    backgroundColor: SURFACE_ACCENT,
-  },
-  DURATION: {
-    label: 'Durée',
-    icon: 'timer-outline',
-    color: ACCENT_ORANGE,
-    backgroundColor: SURFACE_ORANGE,
-  },
-  DISTANCE: {
-    label: 'Distance',
-    icon: 'navigate-outline',
-    color: ACCENT_BLUE,
-    backgroundColor: SURFACE_SECONDARY,
-  },
-};

@@ -45,11 +45,18 @@ export type EndpointPattern =
  *   body: { name: 'Squat' }
  * };
  */
+
+export type ApiQueryParam =
+  | string
+  | number
+  | readonly (string | number)[]
+  | undefined;
+
 export type ApiFetchPayload<TBody = unknown> =
   | {
       endpoint: EndpointPattern;
       method: 'GET' | 'DELETE';
-      params?: Record<string, string | number | undefined>;
+      params?: Record<string, ApiQueryParam>;
       body?: never;
     }
   | {

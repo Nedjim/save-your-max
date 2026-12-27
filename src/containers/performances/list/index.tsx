@@ -1,9 +1,9 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { FlatList, StyleSheet, View } from 'react-native';
+import PerformanceCard from '../../performance/Card';
 import HistoryIndicator from '@/src/components/HistoryIndicator';
 import { Performance } from '@/src/types/performances';
 import { GetPerformancesResponse } from '@/src/types/performances/api';
-import PerformanceCard from './Card';
 
 type PerformanceListProps = {
   performances: Performance[];
@@ -32,21 +32,24 @@ export default function PerformanceList(props: PerformanceListProps) {
         data={performances}
         style={styles.performanceList}
         contentContainerStyle={styles.performanceListContent}
-        renderItem={({ item }) => (
-          <PerformanceCard
-            performance={item}
-            metrics={prCalculations}
-            onPress={() =>
-              router.push({
-                pathname: '/exercises/[id]/performances/[performanceId]',
-                params: {
-                  id: exerciseId,
-                  performanceId: item.id,
-                },
-              })
-            }
-          />
-        )}
+        renderItem={({ item }) => {
+          const handlePress = () =>
+            router.push({
+              pathname: '/exercises/[id]/performances/[performanceId]',
+              params: {
+                id: exerciseId,
+                performanceId: item.id,
+              },
+            });
+
+          return (
+            <PerformanceCard
+              performance={item}
+              metrics={prCalculations}
+              onPress={handlePress}
+            />
+          );
+        }}
         keyExtractor={(performance) => performance.id}
         ListFooterComponent={() => {
           if (!performances.length) {

@@ -12,13 +12,18 @@ import {
   getExercise,
   getExercises,
 } from '../services/exercises';
+import { PRCalculation } from '../types/exercises';
 import { ExercisesSortType } from '../types/exercises/filters';
 
 export const DEFAULT_TAKE = 10;
 
-export function useExercises(search: string, sortBy: ExercisesSortType) {
+export function useExercises(
+  search: string,
+  sortBy: ExercisesSortType,
+  metrics: PRCalculation[],
+) {
   return useInfiniteQuery({
-    queryKey: ['exercises', { search, sortBy }],
+    queryKey: ['exercises', { search, sortBy, metrics }],
 
     queryFn: ({ pageParam }) =>
       getExercises({
@@ -26,6 +31,7 @@ export function useExercises(search: string, sortBy: ExercisesSortType) {
         take: DEFAULT_TAKE,
         search,
         sortBy,
+        metrics,
       }),
 
     initialPageParam: undefined as string | undefined,

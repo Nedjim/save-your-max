@@ -13,6 +13,7 @@ import ExerciseList from '@/src/containers/exercises/List';
 import MetricsFilters from '@/src/containers/exercises/MetricsFilters';
 import ExercisesSortToolbar from '@/src/containers/exercises/Sort';
 import { useExercises } from '@/src/hooks/exercises';
+import { PRCalculation } from '@/src/types/exercises';
 import { ExercisesSortType } from '@/src/types/exercises/filters';
 
 export default function ExercisesOverviewPage() {
@@ -20,6 +21,7 @@ export default function ExercisesOverviewPage() {
   const debouncedSearch = useDeferredValue(search);
 
   const [sortBy, setSortBy] = useState<ExercisesSortType>('name-asc');
+  const [metrics, setMetrics] = useState<PRCalculation[]>([]);
 
   const {
     data: exercisesData,
@@ -28,7 +30,7 @@ export default function ExercisesOverviewPage() {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = useExercises(debouncedSearch, sortBy);
+  } = useExercises(debouncedSearch, sortBy, metrics);
 
   const { t } = useTranslation();
   const router = useRouter();
@@ -57,6 +59,7 @@ export default function ExercisesOverviewPage() {
 
   const handleResetFilters = () => {
     setSearch('');
+    setMetrics([]);
   };
 
   const handleLoadMore = () => {
@@ -73,7 +76,7 @@ export default function ExercisesOverviewPage() {
           placeholder={t('exercises.search_placeholder')}
           onChange={setSearch}
         />
-        <MetricsFilters value={[]} onChange={() => {}} />
+        <MetricsFilters selectedMetrics={metrics} onChange={setMetrics} />
         <ExercisesSortToolbar
           results={exercises.length}
           total={total}

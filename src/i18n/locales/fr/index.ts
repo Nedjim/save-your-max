@@ -103,7 +103,8 @@ export const fr = {
       'Cette action supprimera définitivement votre profil ainsi que toutes les données qui lui sont associées.',
   },
   metrics: {
-    charge: 'Charge',
+    all: 'Tout',
+    weight: 'Charge',
     reps: 'Reps',
     duration: 'Durée',
     distance: 'Distance',
@@ -186,7 +187,6 @@ export const fr = {
     empty_state_button: 'Ajouter votre premier exercice',
     search_placeholder: 'Rechercher un exercice...',
     search_clear: 'Effacer la recherche',
-    filters_metrics_all: 'Tout',
     count_one: '{{count}} exercice',
     count_other: '{{count}} exercices',
   },

@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';
 import { Chip } from 'react-native-paper';
 import {
@@ -7,20 +8,24 @@ import {
   GREY,
   SURFACE_DARK,
 } from '@/src/constants/common/colors';
+import { PRCalculation } from '@/src/types/exercises';
 import FilterLabel from './Label';
 
 type ChipProps = {
-  label: string;
+  value?: PRCalculation;
   selected: boolean;
   onPress: () => void;
   icon?: keyof typeof Ionicons.glyphMap;
 };
 
 export default function ChipFilters(props: ChipProps) {
-  const { label, selected, onPress, icon } = props;
+  const { t } = useTranslation();
+
+  const { value, selected, onPress, icon } = props;
 
   const color = selected ? SURFACE_DARK : GREY;
   const iconColor = selected ? SURFACE_DARK : ACCENT;
+  const label = value ? t(`metrics.${value.toLowerCase()}`) : t('metrics.all');
 
   return (
     <Chip

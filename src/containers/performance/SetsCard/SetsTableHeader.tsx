@@ -3,8 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import DefaultText from '@/src/components/DefaultText';
 import { BORDER, MUTED } from '@/src/constants/common/colors';
+import { METRICS_CONFIG } from '@/src/constants/exercises/metric-theme';
+import { PRCalculation } from '@/src/types/exercises';
 import { PerformanceFieldsValue } from '@/src/types/performances/forms';
-import METRICS from './metrics';
 
 type SetsTableHeaderProps = {
   metrics: PerformanceFieldsValue[];
@@ -23,11 +24,12 @@ export default function SetsTableHeader(props: SetsTableHeaderProps) {
       </View>
 
       {metrics.map((metric) => {
-        const metricContent = METRICS[metric];
+        const configKey = metric.toUpperCase() as PRCalculation;
+        const config = METRICS_CONFIG[configKey];
 
         return (
           <View key={metric} style={styles.metricColumn}>
-            <Ionicons name={metricContent.icon} size={17} color={MUTED} />
+            <Ionicons name={config.icon} size={17} color={config.color} />
             <DefaultText style={styles.metricLabel}>
               {t(`metrics.${metric}`)}
             </DefaultText>

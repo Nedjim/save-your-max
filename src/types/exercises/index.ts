@@ -27,4 +27,4 @@ export type Exercise = {
   prCalculations: PRCalculation[];
 };
 
-export type PRCalculation = 'CHARGE' | 'DURATION' | 'DISTANCE';
+export type PRCalculation = 'WEIGHT' | 'DURATION' | 'DISTANCE' | 'REPS';
