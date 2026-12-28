@@ -6,12 +6,14 @@ export const GREY = '#ececec';
 export const GREY_LIGHT = '#CCCCCC';
 export const DARK_GREY = '#878787';
 export const LIGHT_GREY = 'rgb(231 227 227)';
+export const COOL_GRAY = '#A0AEC0';
 export const TURQUOISE = 'rgb(31, 173, 160)';
 export const AMBER = '#F6AD3C';
 
 export const DEEP_TEAL = '#062127';
 export const DARK_TEAL = '#0B3438';
 export const DARK_BLUE_TEAL = '#0B222B';
+export const DARKEST_TEAL = '#00201F';
 
 export const LIGHT_SLATE = '#C4CFD3';
 
