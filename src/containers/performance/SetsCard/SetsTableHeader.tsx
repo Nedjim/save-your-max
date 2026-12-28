@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import DefaultText from '@/src/components/DefaultText';
 import { BORDER, MUTED } from '@/src/constants/common/colors';
-import { METRICS_CONFIG } from '@/src/constants/exercises/metric-theme';
+import { METRICS_CONFIG } from '@/src/constants/exercises/theme';
 import { Metric } from '@/src/types/exercises';
 import { PerformanceFieldsValue } from '@/src/types/performances/forms';
 

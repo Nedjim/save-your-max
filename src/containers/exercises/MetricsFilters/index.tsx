@@ -1,5 +1,5 @@
 import { ScrollView, StyleSheet } from 'react-native';
-import { METRICS_CONFIG } from '@/src/constants/exercises/metric-theme';
+import { METRICS_CONFIG } from '@/src/constants/exercises/theme';
 import { METRICS_ORDER } from '@/src/schemas/exercises/create.schema';
 import { Metric } from '@/src/types/exercises';
 import ChipFilters from './Chip';

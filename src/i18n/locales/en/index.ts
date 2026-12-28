@@ -183,5 +183,19 @@ export const en = {
     search_clear: 'Clear search',
     count_one: '{{count}} exercise',
     count_other: '{{count}} exercises',
+    metric_preview_title: 'Your records preview',
+    metric_preview_description:
+      'Here is what you will be able to track for this exercise.',
+    metric_preview_count_one: '{{count}} metric',
+    metric_preview_count_other: '{{count}} metrics',
+    metric_preview_weight_max: 'Max weight',
+    metric_preview_reps_max: 'Max reps',
+    metric_preview_duration_max: 'Max duration',
+    distance_max: 'Max distance',
+    metric_preview_personal_record: 'Personal record',
+    metric_preview_empty_title: 'No metrics selected',
+    metric_preview_empty_description:
+      'Select a metric to discover your future records.',
+    metric_preview_example_note: 'Values shown are examples only.',
   },
 } as const;

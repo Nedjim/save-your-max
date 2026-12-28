@@ -7,6 +7,13 @@ export const GREY_LIGHT = '#CCCCCC';
 export const DARK_GREY = '#878787';
 export const LIGHT_GREY = 'rgb(231 227 227)';
 export const TURQUOISE = 'rgb(31, 173, 160)';
+export const AMBER = '#F6AD3C';
+
+export const DEEP_TEAL = '#062127';
+export const DARK_TEAL = '#0B3438';
+export const DARK_BLUE_TEAL = '#0B222B';
+
+export const LIGHT_SLATE = '#C4CFD3';
 
 export const CARD = 'rgba(28, 35, 44, 0.69)';
 export const CARD_SECONDARY = '#254650';
@@ -41,6 +48,9 @@ export const BORDER_STRONG = '#29414B';
 export const BORDER_SUBTLE = '#203943';
 export const BORDER_SLATE = '#2F3945';
 export const BORDER_MUTED = '#263746';
+export const BORDER_TEAL = '#0D938C';
+export const BORDER_DEEP_TEAL = '#12615F';
+export const BORDER_BLUE_TEAL = '#203C47';
 
 export const TEXT_PRIMARY = '#F1F5F5';
 export const TEXT_SECONDARY = '#91A5AE';

@@ -1,3 +1,5 @@
+import { METRIC_UNITS } from '@/src/constants/exercises/metrics';
+
 /**
  * Represents an exercise created by the user.
  *
@@ -28,3 +30,5 @@ export type Exercise = {
 };
 
 export type Metric = 'WEIGHT' | 'DURATION' | 'DISTANCE' | 'REPS';
+
+export type Unit = (typeof METRIC_UNITS)[Metric];
