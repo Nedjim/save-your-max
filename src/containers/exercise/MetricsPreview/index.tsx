@@ -1,3 +1,4 @@
+import { Control, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -6,9 +7,16 @@ import {
   DEEP_TEAL,
   LIGHT_SLATE,
 } from '@/src/constants/common/colors';
-import { LAYOUT, PREVIEW_ENTERING } from '@/src/constants/exercises/metrics';
+import {
+  LAYOUT,
+  PREVIEW_ENTERING,
+  PREVIEW_EXITING,
+} from '@/src/constants/exercises/metrics';
 import { METRICS_ORDER } from '@/src/schemas/exercises/create.schema';
-import { Metric } from '@/src/types/exercises';
+import {
+  EditExerciseFormData,
+  EditExerciseFormValues,
+} from '@/src/types/exercises/forms';
 import MetricPreviewBackground from './Background';
 import MetricPreviewCard from './Card';
 import MetricPreviewEmpty from './EmptyState';
@@ -16,11 +24,17 @@ import MetricPreviewHeader from './Header';
 import MetricPreviewNote from './Note';
 
 type Props = {
-  metrics: Metric[];
+  control: Control<EditExerciseFormValues, unknown, EditExerciseFormData>;
 };
 
-export default function MetricsPreview({ metrics }: Props) {
+export default function MetricsPreview(props: Props) {
   const { t } = useTranslation();
+  const { control } = props;
+
+  const metrics = useWatch({
+    control,
+    name: 'metrics',
+  });
 
   const selected = new Set(metrics);
   const orderedMetrics = METRICS_ORDER.filter((metric) => selected.has(metric));
@@ -29,6 +43,7 @@ export default function MetricsPreview({ metrics }: Props) {
   return (
     <Animated.View
       entering={PREVIEW_ENTERING}
+      exiting={PREVIEW_EXITING}
       layout={LAYOUT}
       style={styles.wrapper}
     >

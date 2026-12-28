@@ -16,5 +16,5 @@ export const createExerciseSchema = z.object({
     .trim()
     .min(1, 'Exercise name is required')
     .max(50, 'The name is too long'),
-  metrics: z.array(MetricSchema),
+  metrics: z.array(MetricSchema).min(1, 'Select at least one metric'),
 });
