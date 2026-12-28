@@ -7,7 +7,7 @@ import {
   MUTED,
   WHITE,
 } from '@/src/constants/common/colors';
-import { METRICS_CONFIG } from '@/src/constants/exercises/metric-theme';
+import { METRICS_CONFIG } from '@/src/constants/exercises/theme';
 import { Metric } from '@/src/types/exercises';
 import { Performance } from '@/src/types/performances';
 import { PerformanceFieldsValue } from '@/src/types/performances/forms';

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import getExerciseAppearance, {
   METRICS_CONFIG,
-} from '../../../constants/exercises/metric-theme';
+} from '../../../constants/exercises/theme';
 import {
   ACCENT,
   CARD,

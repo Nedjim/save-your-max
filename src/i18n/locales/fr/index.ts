@@ -189,5 +189,19 @@ export const fr = {
     search_clear: 'Effacer la recherche',
     count_one: '{{count}} exercice',
     count_other: '{{count}} exercices',
+    metric_preview_title: 'Aperçu de tes records',
+    metric_preview_description:
+      'Voici ce que tu pourras suivre pour cet exercice.',
+    metric_preview_count_one: '{{count}} métrique',
+    metric_preview_count_other: '{{count}} métriques',
+    metric_preview_weight_max: 'Charge max',
+    metric_preview_reps_max: 'Répétitions max',
+    metric_preview_duration_max: 'Durée max',
+    metric_preview_distance_max: 'Distance max',
+    metric_preview_personal_record: 'Record personnel',
+    metric_preview_empty_title: 'Aucune métrique sélectionnée',
+    metric_preview_empty_description:
+      'Sélectionne une métrique pour découvrir tes futurs records.',
+    metric_preview_example_note: "Valeurs données à titre d'exemple.",
   },
 } as const;

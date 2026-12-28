@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { toast } from 'sonner-native';
 import FormErrors from '../../../components/Form/Errors';
+import EditFormButton from '@/src/components/Buttons/EditButton';
 import { TURQUOISE } from '@/src/constants/common/colors';
 import { useUpdatePerformance } from '@/src/hooks/performances';
 import { editPerformanceSchema } from '@/src/schemas/performances/edit.schema';
@@ -17,7 +18,6 @@ import { hasSetMeasurements } from '@/src/utils/performances/sets';
 import { zodResolver } from '@hookform/resolvers/zod';
 import PerformanceControllers from '../Controllers';
 import DeletePerformanceButton from './DeleteButton';
-import EditPerformanceButton from './EditButton';
 
 type EditPerformanceFormProps = {
   performance: Performance;
@@ -106,10 +106,11 @@ export default function EditPerformanceForm(props: EditPerformanceFormProps) {
         <PerformanceControllers control={control} metrics={metrics} />
         <FormErrors control={control} />
       </ScrollView>
-      <EditPerformanceButton
-        onEdit={() => handleSubmit(onSubmit)()}
+      <EditFormButton
+        onPress={() => handleSubmit(onSubmit)()}
         loading={isSubmitting}
-        editDisabled={isSubmitDisabled}
+        disabled={isSubmitDisabled}
+        label={t('actions.update')}
       />
       <DeletePerformanceButton />
     </View>

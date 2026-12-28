@@ -8,7 +8,7 @@ import {
   TURQUOISE,
   WHITE,
 } from '../constants/common/colors';
-import { IconName } from '../constants/exercises/metric-theme';
+import { IconName } from '../constants/exercises/theme';
 
 type MetricProps = {
   label: string;

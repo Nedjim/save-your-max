@@ -1,6 +1,6 @@
 import { PERFORMANCE_FIELDS } from '../../constants/performances/metrics';
 import { Metric } from '../../types/exercises';
-import { METRICS_CONFIG } from '@/src/constants/exercises/metric-theme';
+import { METRICS_CONFIG } from '@/src/constants/exercises/theme';
 import { Performance } from '@/src/types/performances';
 import { PerformanceFieldsValue } from '@/src/types/performances/forms';
 
