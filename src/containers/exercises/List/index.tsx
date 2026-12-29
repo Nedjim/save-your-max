@@ -1,42 +1,43 @@
-import { useRouter } from 'expo-router';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import HistoryIndicator from '@/src/components/HistoryIndicator';
+import { LIST_ITEM_LAYOUT } from '@/src/constants/common/screen';
 import { Exercise } from '@/src/types/exercises';
-import ExerciseCard from './Card';
+import ExerciseListItem from './Item';
 
 type ExerciseListProps = {
   exercises: Exercise[];
   hasNextPage: boolean;
   isFetchingNextPage: boolean;
   onLoadMore: () => void;
+  animatedIndexes?: ReadonlyMap<string, number>;
 };
 
-const ExerciseList = (props: ExerciseListProps) => {
-  const { exercises, hasNextPage, isFetchingNextPage, onLoadMore } = props;
-
-  const router = useRouter();
+export default function ExerciseList(props: ExerciseListProps) {
+  const {
+    exercises,
+    hasNextPage,
+    isFetchingNextPage,
+    onLoadMore,
+    animatedIndexes,
+  } = props;
 
   return (
     <View style={styles.container}>
-      <FlatList
+      <Animated.FlatList
         data={exercises}
         keyExtractor={(exercise) => exercise.id}
+        itemLayoutAnimation={LIST_ITEM_LAYOUT}
         contentContainerStyle={styles.list}
-        renderItem={({ item: exercise }) => (
-          <ExerciseCard
-            title={exercise.title}
-            metrics={exercise.metrics}
-            onPress={() =>
-              router.push({
-                pathname: '/exercises/[id]',
-                params: {
-                  id: exercise.id,
-                  title: exercise.title,
-                },
-              })
-            }
-          />
-        )}
+        renderItem={({ item }) => {
+          return (
+            <ExerciseListItem
+              key={item.id}
+              exercise={item}
+              animatedIndexes={animatedIndexes}
+            />
+          );
+        }}
         ListFooterComponent={() => {
           if (!exercises.length) {
             return null;
@@ -53,7 +54,7 @@ const ExerciseList = (props: ExerciseListProps) => {
       />
     </View>
   );
-};
+}
 
 const styles = StyleSheet.create({
   container: {
@@ -64,5 +65,3 @@ const styles = StyleSheet.create({
     paddingBottom: 16,
   },
 });
-
-export default ExerciseList;

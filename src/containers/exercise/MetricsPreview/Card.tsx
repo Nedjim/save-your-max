@@ -9,9 +9,8 @@ import {
   DARK_BLUE_TEAL,
   WHITE,
 } from '@/src/constants/common/colors';
+import { CARD_ENTERING, CARD_EXITING } from '@/src/constants/common/screen';
 import {
-  CARD_ENTERING,
-  CARD_EXITING,
   LAYOUT,
   METRIC_UNITS,
   PREVIEW_VALUES,

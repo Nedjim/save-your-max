@@ -6,7 +6,6 @@ export default function PerformancesLayout() {
     <Stack
       screenOptions={{
         ...DEFAULT_SCREEN_OPTIONS,
-        animation: 'none',
         headerShown: false,
       }}
     >

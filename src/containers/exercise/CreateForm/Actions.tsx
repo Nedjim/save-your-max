@@ -68,12 +68,12 @@ export default function CreateFormActions(props: CreateFormActionsProps) {
 
 const styles = StyleSheet.create({
   footer: {
-    gap: 12,
-    paddingTop: 16,
+    gap: 8,
+    paddingTop: 4,
   },
   backButton: {
     alignItems: 'center',
-    paddingVertical: 12,
+    paddingVertical: 8,
   },
   backButtonText: {
     color: ACCENT,

@@ -156,16 +156,16 @@ export const en = {
     detail_table_set_header_title: 'Set',
     detail_last_update: 'Updated on {{date}}',
     search_placeholder: 'Search for a performance...',
+    empty_performance_title: 'Start your story!',
+    empty_performance_description:
+      'Every performance counts. Log your first session and track your progress, one rep at a time.',
+    empty_performance_button_label: 'Add my first performance',
+    empty_performance_tagline: 'The only record to beat is your own.',
   },
   exercises: {
     navigation_title: 'Exercises',
-    add_first: 'Add my first exercise',
     add_new: 'Add exercise',
     load_error: 'Unable to load exercises.',
-    empty_title: 'It all starts here!',
-    empty_description:
-      'Every journey starts with a first rep. Add your first exercise and start building your next personal bests.',
-    empty_tagline: 'Your only competition is your former self.',
     create_page_title: 'Create Exercise',
     create_step_info: 'Information',
     create_step_metrics: 'Metrics',
@@ -200,5 +200,10 @@ export const en = {
     metric_preview_empty_description:
       'Select a metric to discover your future records.',
     metric_preview_example_note: 'Values shown are examples only.',
+    empty_exercise_title: 'It all starts here!',
+    empty_exercise_description:
+      'Every journey starts with a first rep. Add your first exercise and start building your next personal bests.',
+    empty_exercise_tagline: 'Your only competition is your former self.',
+    empty_exercise_button_label: 'Add my first exercise',
   },
 } as const;

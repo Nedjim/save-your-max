@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import {
   LayoutChangeEvent,
   NativeScrollEvent,
@@ -71,10 +71,6 @@ export default function Sets(props: SetsProps) {
   const handleOnContentSizeChange = (width: number) => {
     setContentWidth(width);
   };
-
-  useEffect(() => {
-    ensureActiveSetVisible(activeSet);
-  }, [activeSet]);
 
   const handleSelectSet = (value: number) => {
     onSelectSet(value);
