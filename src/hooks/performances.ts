@@ -1,4 +1,5 @@
 import {
+  keepPreviousData,
   useInfiniteQuery,
   useMutation,
   useQuery,
@@ -25,18 +26,15 @@ export function usePerformances(
 ) {
   return useInfiniteQuery({
     queryKey: ['exercises', 'performances', exerciseId, sortBy],
-
     queryFn: ({ pageParam }) =>
       getPerformances(exerciseId, {
         cursor: pageParam,
         take: DEFAULT_TAKE,
         sortBy,
       }),
-
-    initialPageParam: undefined as string | undefined,
-
     getNextPageParam: (lastPage) => lastPage.nextCursor ?? undefined,
-
+    placeholderData: keepPreviousData,
+    initialPageParam: undefined as string | undefined,
     enabled: !!exerciseId,
   });
 }

@@ -18,9 +18,9 @@ import { usePerformances } from '@/src/hooks/performances';
 import { PerformancesSortType } from '@/src/types/performances/filters';
 
 export default function PerformancesOverviewPage() {
-  const { id } = useLocalSearchParams<{ id: string }>();
-  const { t } = useTranslation();
   const router = useRouter();
+  const { t } = useTranslation();
+  const { id } = useLocalSearchParams<{ id: string }>();
 
   const [sortBy, setSortBy] = useState<PerformancesSortType>('date-desc');
 
@@ -33,7 +33,7 @@ export default function PerformancesOverviewPage() {
     isFetchingNextPage,
   } = usePerformances(id, sortBy);
 
-  if (isPending && !performancesData) return <Loader />;
+  if (isPending) return <Loader />;
 
   if (isError) {
     return <Error message={t('performances.load_error')} />;

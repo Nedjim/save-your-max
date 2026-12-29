@@ -8,7 +8,6 @@ import { useExercise } from '@/src/hooks/exercises';
 
 export default function CreatePerformancePage() {
   const { t } = useTranslation();
-
   const { id: exerciseId } = useLocalSearchParams<{ id: string }>();
   const { data, isPending, isError } = useExercise(exerciseId);
 

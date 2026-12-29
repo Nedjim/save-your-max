@@ -24,7 +24,6 @@ export function useExercises(
 ) {
   return useInfiniteQuery({
     queryKey: ['exercises', { search, sortBy, metrics }],
-
     queryFn: ({ pageParam }) =>
       getExercises({
         cursor: pageParam,
@@ -33,11 +32,8 @@ export function useExercises(
         sortBy,
         metrics,
       }),
-
     initialPageParam: undefined as string | undefined,
-
     getNextPageParam: (lastPage) => lastPage.nextCursor ?? undefined,
-
     placeholderData: keepPreviousData,
   });
 }
