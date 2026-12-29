@@ -72,7 +72,6 @@ export default function ExerciseLayout() {
     <Stack
       screenOptions={{
         ...DEFAULT_SCREEN_OPTIONS,
-        animation: 'none',
         header: ({ navigation }) => (
           <TopNavigation
             title={title}

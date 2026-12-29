@@ -1,5 +1,6 @@
 import { Stack } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import TopNavigation from '@/src/components/Navigation/TopNavigation';
 import {
   CHILD_SCREEN_OPTIONS,
   DEFAULT_SCREEN_OPTIONS,
@@ -16,7 +17,6 @@ export default function ExercisesLayout() {
     <Stack
       screenOptions={{
         ...DEFAULT_SCREEN_OPTIONS,
-        animation: 'none',
       }}
     >
       <Stack.Screen
@@ -31,7 +31,13 @@ export default function ExercisesLayout() {
         name="create"
         options={{
           ...CHILD_SCREEN_OPTIONS,
-          title: t('exercises.create_page_title'),
+          header: ({ navigation }) => (
+            <TopNavigation
+              title={t('exercises.navigation_title')}
+              showBack={navigation.canGoBack()}
+              onBack={() => navigation.goBack()}
+            />
+          ),
         }}
       />
 

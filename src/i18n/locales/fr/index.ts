@@ -162,16 +162,16 @@ export const fr = {
     detail_table_set_header_title: 'Séries',
     detail_last_update: 'Mis à jour le {{date}}',
     search_placeholder: 'Rechercher une performance...',
+    empty_performance_title: 'Commence ton histoire !',
+    empty_performance_description:
+      'Chaque performance compte. Enregistre ta première séance et observe tes progrès, une répétition à la fois.',
+    empty_performance_button_label: 'Ajouter ma première performance',
+    empty_performance_tagline: 'Le seul record à battre est le tien.',
   },
   exercises: {
     navigation_title: 'Exercices',
-    add_first: 'Ajouter mon premier exercice',
     add_new: 'Ajouter un exercice',
     load_error: 'Impossible de charger les exercices.',
-    empty_title: 'Tout commence ici !',
-    empty_description:
-      'Chaque progression commence par une première répétition. Ajoute ton premier exercice et construis tes prochains records.',
-    empty_tagline: 'Ton seul adversaire : ton ancien toi.',
     create_page_title: 'Créer un exercice',
     create_step_info: 'Informations',
     create_step_metrics: 'Métriques',
@@ -206,5 +206,10 @@ export const fr = {
     metric_preview_empty_description:
       'Sélectionne une métrique pour découvrir tes futurs records.',
     metric_preview_example_note: "Valeurs données à titre d'exemple.",
+    empty_exercise_title: 'Tout commence ici !',
+    empty_exercise_description:
+      'Chaque progression commence par une première répétition. Ajoute ton premier exercice et construis tes prochains records.',
+    empty_exercise_tagline: 'Ton seul adversaire : ton ancien toi.',
+    empty_exercise_button_label: 'Ajouter mon premier exercice',
   },
 } as const;

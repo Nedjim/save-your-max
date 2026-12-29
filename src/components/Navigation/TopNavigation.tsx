@@ -6,7 +6,6 @@ import Breadcrumb, { Link } from './Breadcrumb';
 
 type TopNavigationProps = {
   title: string;
-  backLabel?: string;
   showBack?: boolean;
   onBack?: () => void;
   onRightPress?: () => void;
@@ -15,7 +14,6 @@ type TopNavigationProps = {
 
 export default function TopNavigation({
   title,
-  backLabel,
   showBack = true,
   onBack,
   onRightPress,

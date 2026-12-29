@@ -6,6 +6,7 @@ import Wrapper from '../../components/Wrapper';
 import AddMoreButton from '@/src/components/Buttons/AddMoreButton';
 import Error from '@/src/components/Error';
 import Loader from '@/src/components/Loader';
+import { INITIAL_ANIMATED_ITEMS } from '@/src/constants/common/screen';
 import Search from '@/src/containers/common/Search';
 import SearchEmptyState from '@/src/containers/common/Search/EmptyState';
 import ExercisesEmptyState from '@/src/containers/exercises/EmptyState';
@@ -17,9 +18,10 @@ import { Metric } from '@/src/types/exercises';
 import { ExercisesSortType } from '@/src/types/exercises/filters';
 
 export default function ExercisesOverviewPage() {
+  const router = useRouter();
+  const { t } = useTranslation();
   const [search, setSearch] = useState('');
   const debouncedSearch = useDeferredValue(search);
-
   const [sortBy, setSortBy] = useState<ExercisesSortType>('name-asc');
   const [metrics, setMetrics] = useState<Metric[]>([]);
 
@@ -31,9 +33,6 @@ export default function ExercisesOverviewPage() {
     hasNextPage,
     isFetchingNextPage,
   } = useExercises(debouncedSearch, sortBy, metrics);
-
-  const { t } = useTranslation();
-  const router = useRouter();
 
   if (isPending && !exercisesData) {
     return <Loader />;
@@ -55,7 +54,19 @@ export default function ExercisesOverviewPage() {
     return <ExercisesEmptyState />;
   }
 
-  const exercises = exercisesData.pages.flatMap((page) => page.data);
+  const exercises = exercisesData?.pages.flatMap((page) => page.data);
+
+  const handleSearchChange = (value: string) => {
+    setSearch(value);
+  };
+
+  const handleMetricsChange = (value: Metric[]) => {
+    setMetrics(value);
+  };
+
+  const handleSortChange = (value: ExercisesSortType) => {
+    setSortBy(value);
+  };
 
   const handleResetFilters = () => {
     setSearch('');
@@ -68,20 +79,29 @@ export default function ExercisesOverviewPage() {
     }
   };
 
+  const animatedIndexes = new Map(
+    exercisesData?.pages[0]?.data
+      .slice(0, INITIAL_ANIMATED_ITEMS)
+      .map((exercise, index) => [exercise.id, index]) ?? [],
+  );
+
   return (
     <Wrapper>
       <View style={styles.exercises}>
         <Search
           value={search}
           placeholder={t('exercises.search_placeholder')}
-          onChange={setSearch}
+          onChange={handleSearchChange}
         />
-        <MetricsFilters selectedMetrics={metrics} onChange={setMetrics} />
+        <MetricsFilters
+          selectedMetrics={metrics}
+          onChange={handleMetricsChange}
+        />
         <ExercisesSortToolbar
           results={exercises.length}
           total={total}
           sortBy={sortBy}
-          setSortBy={setSortBy}
+          setSortBy={handleSortChange}
         />
         {total === 0 ? (
           <SearchEmptyState onReset={handleResetFilters} />
@@ -91,6 +111,7 @@ export default function ExercisesOverviewPage() {
             hasNextPage={hasNextPage}
             isFetchingNextPage={isFetchingNextPage}
             onLoadMore={handleLoadMore}
+            animatedIndexes={animatedIndexes}
           />
         )}
         <AddMoreButton

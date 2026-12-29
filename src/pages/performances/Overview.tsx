@@ -9,6 +9,7 @@ import DefaultText from '@/src/components/DefaultText';
 import Error from '@/src/components/Error';
 import Loader from '@/src/components/Loader';
 import { TURQUOISE } from '@/src/constants/common/colors';
+import { INITIAL_ANIMATED_ITEMS } from '@/src/constants/common/screen';
 import PerformancesEmptyState from '@/src/containers/performances/EmptyState';
 import PerformanceList from '@/src/containers/performances/List';
 import PerformancesSortToolbar from '@/src/containers/performances/Sort';
@@ -25,14 +26,14 @@ export default function PerformancesOverviewPage() {
 
   const {
     data: performancesData,
-    isLoading,
+    isPending,
     isError,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
   } = usePerformances(id, sortBy);
 
-  if (isLoading) return <Loader />;
+  if (isPending && !performancesData) return <Loader />;
 
   if (isError) {
     return <Error message={t('performances.load_error')} />;
@@ -44,13 +45,25 @@ export default function PerformancesOverviewPage() {
     return <Error message={t('performances.load_error')} />;
   }
 
-  const { exercise, total } = firstPage;
-
-  const performances = performancesData.pages.flatMap((page) => page.data);
+  const { total, exercise } = firstPage;
 
   if (total === 0) {
     return <PerformancesEmptyState />;
   }
+
+  const performances = performancesData.pages.flatMap((page) => page.data);
+
+  const handleLoadMore = () => {
+    if (!isFetchingNextPage && hasNextPage) {
+      fetchNextPage();
+    }
+  };
+
+  const animatedIndexes = new Map(
+    performancesData?.pages[0]?.data
+      .slice(0, INITIAL_ANIMATED_ITEMS)
+      .map((performance, index) => [performance.id, index]) ?? [],
+  );
 
   return (
     <Wrapper>
@@ -75,11 +88,8 @@ export default function PerformancesOverviewPage() {
           exercise={exercise}
           hasNextPage={!!hasNextPage}
           isFetchingNextPage={isFetchingNextPage}
-          onLoadMore={() => {
-            if (!isFetchingNextPage && hasNextPage) {
-              fetchNextPage();
-            }
-          }}
+          onLoadMore={handleLoadMore}
+          animatedIndexes={animatedIndexes}
         />
         <AddMoreButton
           label={t('performances.add_more_button')}

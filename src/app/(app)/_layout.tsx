@@ -39,6 +39,7 @@ export default function AppLayout() {
             options={{
               title,
               headerShown: false,
+
               tabBarIcon: ({ color, size, focused }) => (
                 <Ionicons
                   name={focused ? item.icon : item.iconOutline}

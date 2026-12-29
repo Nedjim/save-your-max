@@ -34,13 +34,4 @@ export const PREVIEW_EXITING = FadeOut.duration(0).reduceMotion(
   ReduceMotion.System,
 );
 
-export const CARD_ENTERING = FadeInDown.springify()
-  .damping(18)
-  .stiffness(180)
-  .reduceMotion(ReduceMotion.System);
-
-export const CARD_EXITING = FadeOut.duration(0).reduceMotion(
-  ReduceMotion.System,
-);
-
 export const FADE_IN = FadeIn.duration(220).reduceMotion(ReduceMotion.System);

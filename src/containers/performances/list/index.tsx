@@ -1,9 +1,10 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { FlatList, StyleSheet, View } from 'react-native';
-import PerformanceCard from '../../performance/Card';
+import { StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import HistoryIndicator from '@/src/components/HistoryIndicator';
+import { LIST_ITEM_LAYOUT } from '@/src/constants/common/screen';
 import { Performance } from '@/src/types/performances';
 import { GetPerformancesResponse } from '@/src/types/performances/api';
+import PerformancesListItem from './Item';
 
 type PerformanceListProps = {
   performances: Performance[];
@@ -11,6 +12,7 @@ type PerformanceListProps = {
   hasNextPage: boolean;
   isFetchingNextPage: boolean;
   onLoadMore: () => void;
+  animatedIndexes?: ReadonlyMap<string, number>;
 };
 
 export default function PerformanceList(props: PerformanceListProps) {
@@ -20,37 +22,28 @@ export default function PerformanceList(props: PerformanceListProps) {
     hasNextPage,
     isFetchingNextPage,
     onLoadMore,
+    animatedIndexes,
   } = props;
 
-  const { id: exerciseId } = useLocalSearchParams<{ id: string }>();
-  const router = useRouter();
   const { metrics } = exercise;
 
   return (
     <View style={styles.performanceContent}>
-      <FlatList
+      <Animated.FlatList
         data={performances}
-        style={styles.performanceList}
-        contentContainerStyle={styles.performanceListContent}
+        keyExtractor={(performance) => performance.id}
+        itemLayoutAnimation={LIST_ITEM_LAYOUT}
+        contentContainerStyle={styles.list}
         renderItem={({ item }) => {
-          const handlePress = () =>
-            router.push({
-              pathname: '/exercises/[id]/performances/[performanceId]',
-              params: {
-                id: exerciseId,
-                performanceId: item.id,
-              },
-            });
-
           return (
-            <PerformanceCard
+            <PerformancesListItem
+              key={item.id}
               performance={item}
               metrics={metrics}
-              onPress={handlePress}
+              animatedIndexes={animatedIndexes}
             />
           );
         }}
-        keyExtractor={(performance) => performance.id}
         ListFooterComponent={() => {
           if (!performances.length) {
             return null;
@@ -70,14 +63,14 @@ export default function PerformanceList(props: PerformanceListProps) {
 }
 
 const styles = StyleSheet.create({
+  list: {
+    gap: 8,
+    paddingBottom: 16,
+  },
   performanceContent: {
     flex: 1,
   },
   performanceList: {
     flex: 1,
-  },
-  performanceListContent: {
-    gap: 8,
-    paddingBottom: 16,
   },
 });

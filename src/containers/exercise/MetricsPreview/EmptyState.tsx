@@ -9,11 +9,8 @@ import {
   LIGHT_SLATE,
   WHITE,
 } from '@/src/constants/common/colors';
-import {
-  CARD_EXITING,
-  FADE_IN,
-  LAYOUT,
-} from '@/src/constants/exercises/metrics';
+import { CARD_EXITING } from '@/src/constants/common/screen';
+import { FADE_IN, LAYOUT } from '@/src/constants/exercises/metrics';
 
 export default function MetricPreviewEmpty() {
   const { t } = useTranslation();
