@@ -1,11 +1,10 @@
 import { useRouter } from 'expo-router';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { Button } from 'react-native-paper';
 import { toast } from 'sonner-native';
 import FormErrors from '../../../components/Form/Errors';
-import { DARK_GREY, TURQUOISE, WHITE } from '@/src/constants/common/colors';
+import EditFormButton from '@/src/components/Buttons/EditButton';
 import { today } from '@/src/constants/common/date';
 import { useCreatePerformance } from '@/src/hooks/performances';
 import { editPerformanceSchema } from '@/src/schemas/performances/edit.schema';
@@ -17,7 +16,7 @@ import {
 import { getPerformanceFields } from '@/src/utils/performances/metrics';
 import { hasSetMeasurements } from '@/src/utils/performances/sets';
 import { zodResolver } from '@hookform/resolvers/zod';
-import PerformanceControllers from '../Controllers';
+import PerformanceControllers from './Controllers';
 
 type CreatePerformanceFormProps = {
   exercise: Exercise;
@@ -27,57 +26,55 @@ export default function CreatePerformanceForm(
   props: CreatePerformanceFormProps,
 ) {
   const router = useRouter();
-  const { t } = useTranslation();
-
+  const { t, i18n } = useTranslation();
   const { exercise } = props;
-  const { id: exerciseId, metrics: exerciseMetrics } = exercise;
 
+  const { id: exerciseId, metrics: exerciseMetrics } = exercise;
   const { mutateAsync: createPerformanceMutation } =
     useCreatePerformance(exerciseId);
 
-  const metrics = exerciseMetrics
-    .map((metric) => getPerformanceFields(metric))
-    .flat();
+  const metrics = [
+    ...new Set(
+      exerciseMetrics.flatMap((metric) => getPerformanceFields(metric)),
+    ),
+  ];
 
-  const defaultSets = Object.fromEntries(metrics.map((metric) => [metric, '']));
-
-  const defaultValues = {
-    sets: [{ ...defaultSets }],
-    date: today.toISOString(),
-    restBetweenSets: '',
-  };
+  const emptySet = Object.fromEntries(metrics.map((metric) => [metric, '']));
 
   const {
     control,
     handleSubmit,
     setError,
+    clearErrors,
     reset,
     formState: { isSubmitting, isDirty },
   } = useForm<EditPerformanceFormValues, unknown, EditPerformanceFormData>({
     resolver: zodResolver(editPerformanceSchema),
-    defaultValues,
+    defaultValues: {
+      sets: [{ ...emptySet }],
+      date: today.toISOString(),
+      restBetweenSets: '',
+    },
   });
 
-  const isSubmitDisabled = !isDirty || isSubmitting;
+  const sets = useWatch({ control, name: 'sets' }) ?? [];
+  const hasMeasurement = sets.some((set) =>
+    metrics.some((metric) => String(set?.[metric] ?? '').trim() !== ''),
+  );
+
+  const isSubmitDisabled = !isDirty || !hasMeasurement || isSubmitting;
 
   const onSubmit = async (data: EditPerformanceFormData) => {
     try {
-      const payload = {
-        ...data,
-        sets: data.sets.filter(hasSetMeasurements),
-      };
-
+      clearErrors('root');
+      const payload = { ...data, sets: data.sets.filter(hasSetMeasurements) };
       await createPerformanceMutation(payload);
       toast.success(t('performances.create_success'));
-      router.back();
       reset();
+      router.back();
     } catch (error) {
-      if (error instanceof Error) {
-        setError('root', {
-          type: 'server',
-          message: error.message,
-        });
-      }
+      if (error instanceof Error)
+        setError('root', { type: 'server', message: error.message });
     }
   };
 
@@ -85,24 +82,25 @@ export default function CreatePerformanceForm(
     <View style={styles.createPerformance}>
       <ScrollView
         style={styles.scrollView}
+        contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        <PerformanceControllers control={control} metrics={metrics} />
+        <PerformanceControllers
+          control={control}
+          metrics={metrics}
+          exercise={exercise}
+          emptySet={emptySet}
+          locale={i18n.resolvedLanguage}
+        />
         <FormErrors control={control} />
       </ScrollView>
-      <Button
-        accessibilityLabel={t('performances.create_button')}
+      <EditFormButton
+        label={t('performances.create_button')}
         onPress={() => handleSubmit(onSubmit)()}
-        style={{
-          backgroundColor: isSubmitDisabled ? DARK_GREY : TURQUOISE,
-        }}
-        labelStyle={{ color: WHITE }}
         disabled={isSubmitDisabled}
         loading={isSubmitting}
-      >
-        {t('performances.create_button')}
-      </Button>
+      />
     </View>
   );
 }
@@ -110,14 +108,16 @@ export default function CreatePerformanceForm(
 const styles = StyleSheet.create({
   createPerformance: {
     flex: 1,
-    display: 'flex',
-    gap: 24,
+    gap: 16,
   },
   scrollView: {
     flex: 1,
   },
+  scrollContent: {
+    paddingBottom: 16,
+  },
   submitButton: {
-    backgroundColor: TURQUOISE,
-    marginTop: 16,
+    borderRadius: 28,
+    marginBottom: 8,
   },
 });

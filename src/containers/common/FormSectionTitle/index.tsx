@@ -1,30 +1,32 @@
 import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 import { TURQUOISE, WHITE } from '@/src/constants/common/colors';
+import { IconName } from '@/src/constants/exercises/theme';
 
-type FormHeaderSectionProps = {
+type FormSectionTitleProps = {
   title: string;
+  icon: IconName;
 };
 
-const FormHeaderSection = (props: FormHeaderSectionProps) => {
-  const { title } = props;
+const FormSectionTitle = (props: FormSectionTitleProps) => {
+  const { title, icon } = props;
 
   return (
-    <View style={styles.sectionHeader}>
-      <Ionicons name="layers-outline" size={26} color={TURQUOISE} />
-      <Text style={styles.sectionTitle}>{title}</Text>
+    <View style={styles.section}>
+      <Ionicons name={icon} size={26} color={TURQUOISE} />
+      <Text style={styles.title}>{title}</Text>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  sectionHeader: {
+  section: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 14,
     marginVertical: 12,
   },
-  sectionTitle: {
+  title: {
     flex: 1,
     color: WHITE,
     fontSize: 18,
@@ -32,4 +34,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default FormHeaderSection;
+export default FormSectionTitle;

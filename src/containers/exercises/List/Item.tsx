@@ -28,11 +28,7 @@ export default function ExerciseListItem(props: ExerciseListItemProps) {
 
   return (
     <AnimatedListItem entering={entering}>
-      <ExerciseCard
-        title={exercise.title}
-        metrics={exercise.metrics}
-        onPress={handlePress}
-      />
+      <ExerciseCard exercise={exercise} onPress={handlePress} />
     </AnimatedListItem>
   );
 }

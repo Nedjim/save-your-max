@@ -12,18 +12,18 @@ export default function CardIcon(props: CardIconProps) {
   const { backgroundColor, icon, color } = props;
 
   return (
-    <View style={[styles.iconContainer, { backgroundColor }]}>
-      <Ionicons name={icon} size={23} color={color} />
+    <View style={[styles.cardIcon, { backgroundColor }]}>
+      <Ionicons name={icon} size={20} color={color} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  iconContainer: {
-    width: 44,
-    height: 44,
+  cardIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: 10,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 10,
   },
 });

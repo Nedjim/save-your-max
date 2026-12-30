@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
-import PressableCard from '../../exercise/Card/Pressable';
-import CardIcon from '@/src/components/Card/IconContainer';
+import PressableCard from '../../../../components/Card/Pressable';
+import CardIcon from '@/src/components/Card/Icon';
 import {
   DARK_TEAL,
   TEXT_MUTED,
@@ -49,11 +49,15 @@ export default function DateTimeCard(props: DateTimeCardProps) {
 const styles = StyleSheet.create({
   content: {
     flex: 1,
-    gap: 3,
+    gap: 8,
   },
   title: {
     color: TEXT_MUTED,
     fontSize: 14,
   },
-  date: { color: WHITE, fontSize: 15, fontWeight: '500' },
+  date: {
+    color: WHITE,
+    fontSize: 15,
+    fontWeight: '500',
+  },
 });

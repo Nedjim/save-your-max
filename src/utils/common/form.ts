@@ -22,3 +22,9 @@ export const toastFormFieldError = (error: FormFieldError) => {
 
   return toastError;
 };
+
+export const toNumber = (value: unknown) => {
+  if (value == null || value === '') return undefined;
+  const number = Number(value);
+  return Number.isFinite(number) ? number : undefined;
+};

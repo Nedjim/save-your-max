@@ -11,19 +11,20 @@ import {
 import { FADE_IN } from '@/src/constants/exercises/metrics';
 
 type MetricPreviewHeaderProps = {
+  title: string;
   count: number;
 };
 
 export default function MetricPreviewHeader(props: MetricPreviewHeaderProps) {
   const { t } = useTranslation();
-  const { count } = props;
+  const { title, count } = props;
 
   return (
     <View style={styles.header}>
       <View style={styles.headerLeft}>
         <Ionicons name="eye-outline" size={24} color={ACCENT} />
         <Animated.Text style={styles.title} accessibilityRole="header">
-          {t('exercises.metric_preview_title')}
+          {title}
         </Animated.Text>
       </View>
 

@@ -1,6 +1,18 @@
+import { Control } from 'react-hook-form';
 import { z } from 'zod';
 import { editPerformanceSchema } from '@/src/schemas/performances/edit.schema';
 import { PerformanceMeasurements } from '.';
+
+export type PerformanceFormControl = Control<
+  EditPerformanceFormValues,
+  unknown,
+  EditPerformanceFormData
+>;
+
+export type PerformanceMetric = Extract<
+  keyof EditPerformanceFormValues['sets'][number],
+  'weight' | 'reps' | 'duration' | 'distance'
+>;
 
 export type PerformanceFieldsValue = keyof PerformanceMeasurements;
 

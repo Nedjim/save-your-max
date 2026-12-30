@@ -1,25 +1,25 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
+import PressableCard from '../../../components/Card/Pressable';
 import {
   getExerciseAppearance,
   METRICS_CONFIG,
 } from '../../../constants/exercises/theme';
-import CardIcon from '@/src/components/Card/IconContainer';
+import CardIcon from '@/src/components/Card/Icon';
 import { TEXT_MUTED, TEXT_PRIMARY } from '@/src/constants/common/colors';
-import { Metric } from '@/src/types/exercises';
-import PressableCard from './Pressable';
+import { Exercise } from '@/src/types/exercises';
 
 type ExerciseCardProps = {
-  title: string;
-  metrics: Metric[];
+  exercise: Exercise;
   onPress?: () => void;
 };
 
 export default function ExerciseCard(props: ExerciseCardProps) {
   const { t } = useTranslation();
+  const { exercise, onPress } = props;
 
-  const { title, metrics, onPress } = props;
+  const { title, metrics } = exercise;
   const { backgroundColor, color, icon } = getExerciseAppearance(metrics);
 
   return (
@@ -54,13 +54,6 @@ export default function ExerciseCard(props: ExerciseCardProps) {
 }
 
 const styles = StyleSheet.create({
-  iconContainer: {
-    width: 44,
-    height: 44,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 10,
-  },
   content: {
     flex: 1,
     gap: 7,

@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
+import CardIcon from '@/src/components/Card/Icon';
 import {
   ACCENT,
   AMBER,
@@ -9,9 +10,12 @@ import {
   DARK_BLUE_TEAL,
   WHITE,
 } from '@/src/constants/common/colors';
-import { CARD_ENTERING, CARD_EXITING } from '@/src/constants/common/screen';
 import {
-  LAYOUT,
+  CARD_ENTERING,
+  CARD_EXITING,
+  METRICS_PREVIEW_LAYOUT,
+} from '@/src/constants/common/screen';
+import {
   METRIC_UNITS,
   PREVIEW_VALUES,
 } from '@/src/constants/exercises/metrics';
@@ -20,77 +24,76 @@ import { Metric } from '@/src/types/exercises';
 
 type MetricPreviewCardProps = {
   metric: Metric;
+  value?: number | string;
+  shouldDisplayRecord?: boolean;
 };
 
-export default function MetricPreviewCard({ metric }: MetricPreviewCardProps) {
+export default function MetricPreviewCard(props: MetricPreviewCardProps) {
   const { t } = useTranslation();
+  const { metric, value, shouldDisplayRecord = false } = props;
 
-  const config = METRICS_CONFIG[metric];
-  const value = PREVIEW_VALUES[metric];
+  const { backgroundColor, color, icon, translateKey } = METRICS_CONFIG[metric];
+  const displayValue = value ?? PREVIEW_VALUES[metric];
   const unit = METRIC_UNITS[metric];
-  const label = t(`exercises.metric_preview_${metric.toLowerCase()}_max`);
+
+  const label = t(`${translateKey}_preview_card_title`);
+  const showMetricUnit = metric !== 'DURATION' || !value;
 
   return (
     <Animated.View
-      key={metric}
       collapsable={false}
       entering={CARD_ENTERING}
       exiting={CARD_EXITING}
-      layout={LAYOUT}
+      layout={METRICS_PREVIEW_LAYOUT}
       style={styles.gridItem}
     >
-      <View style={styles.metricCard}>
+      <View style={styles.card}>
         <View style={styles.metricHeader}>
-          <View
-            style={[
-              styles.iconContainer,
-              { backgroundColor: config.backgroundColor },
-            ]}
-          >
-            <Ionicons name={config.icon} size={22} color={config.color} />
-          </View>
+          <CardIcon
+            backgroundColor={backgroundColor}
+            color={color}
+            icon={icon}
+          />
           <Text style={styles.metricTitle}>{label}</Text>
         </View>
 
         <View style={styles.valueRow}>
-          <Text style={styles.value}>{value}</Text>
-          <Text style={styles.unit}>{unit}</Text>
+          <Text style={styles.value}>{displayValue}</Text>
+          {showMetricUnit && <Text style={styles.unit}>{unit}</Text>}
         </View>
 
-        <View style={styles.recordRow}>
-          <Ionicons name="trophy" size={13} color={AMBER} />
-          <Text style={styles.recordText}>
-            {t('exercises.metric_preview_personal_record')}
-          </Text>
-        </View>
+        {shouldDisplayRecord && (
+          <View style={styles.recordRow}>
+            <Ionicons name="trophy" size={13} color={AMBER} />
+            <Text style={styles.recordText}>
+              {t('metrics.personal_record')}
+            </Text>
+          </View>
+        )}
       </View>
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  metricCard: {
+  gridItem: {
+    width: '50%',
+    paddingHorizontal: 5,
+  },
+  card: {
     flex: 1,
-    minWidth: 0,
     gap: 12,
-    backgroundColor: DARK_BLUE_TEAL,
+    minWidth: 0,
+    padding: 16,
     borderWidth: 1,
+    borderRadius: 12,
+    backgroundColor: DARK_BLUE_TEAL,
     borderColor: BORDER_BLUE_TEAL,
-    borderRadius: 16,
-    padding: 12,
-    minHeight: 140,
   },
   metricHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-  },
-  iconContainer: {
-    width: 34,
-    height: 34,
-    borderRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   metricTitle: {
     flex: 1,
@@ -105,7 +108,7 @@ const styles = StyleSheet.create({
   },
   value: {
     color: WHITE,
-    fontSize: 26,
+    fontSize: 16,
     fontWeight: '700',
     fontVariant: ['tabular-nums'],
   },
@@ -123,9 +126,5 @@ const styles = StyleSheet.create({
     color: ACCENT,
     fontSize: 11,
     fontWeight: '600',
-  },
-  gridItem: {
-    width: '50%',
-    paddingHorizontal: 5,
   },
 });

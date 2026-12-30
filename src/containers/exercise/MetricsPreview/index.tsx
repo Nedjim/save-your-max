@@ -1,14 +1,10 @@
 import { Control, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 import Animated from 'react-native-reanimated';
+import MetricsPreview from '../../common/MetricsPreview';
+import { METRICS_PREVIEW_LAYOUT } from '@/src/constants/common/screen';
 import {
-  BORDER_TEAL,
-  DEEP_TEAL,
-  LIGHT_SLATE,
-} from '@/src/constants/common/colors';
-import {
-  LAYOUT,
   PREVIEW_ENTERING,
   PREVIEW_EXITING,
 } from '@/src/constants/exercises/metrics';
@@ -17,17 +13,15 @@ import {
   EditExerciseFormData,
   EditExerciseFormValues,
 } from '@/src/types/exercises/forms';
-import MetricPreviewBackground from './Background';
-import MetricPreviewCard from './Card';
-import MetricPreviewEmpty from './EmptyState';
-import MetricPreviewHeader from './Header';
 import MetricPreviewNote from './Note';
 
-type Props = {
+type ExerciseMetricsPreviewProps = {
   control: Control<EditExerciseFormValues, unknown, EditExerciseFormData>;
 };
 
-export default function MetricsPreview(props: Props) {
+export default function ExerciseMetricsPreview(
+  props: ExerciseMetricsPreviewProps,
+) {
   const { t } = useTranslation();
   const { control } = props;
 
@@ -44,29 +38,17 @@ export default function MetricsPreview(props: Props) {
     <Animated.View
       entering={PREVIEW_ENTERING}
       exiting={PREVIEW_EXITING}
-      layout={LAYOUT}
+      layout={METRICS_PREVIEW_LAYOUT}
       style={styles.wrapper}
     >
-      <View style={styles.container}>
-        <MetricPreviewBackground />
-        <View style={styles.content}>
-          <MetricPreviewHeader count={count} />
-
-          <Animated.Text style={styles.description}>
-            {t('exercises.metric_preview_description')}
-          </Animated.Text>
-
-          <Animated.View layout={LAYOUT} style={styles.grid}>
-            {count === 0 ? (
-              <MetricPreviewEmpty />
-            ) : (
-              orderedMetrics.map((metric) => (
-                <MetricPreviewCard metric={metric} key={metric} />
-              ))
-            )}
-          </Animated.View>
-        </View>
-      </View>
+      <MetricsPreview
+        metrics={orderedMetrics}
+        count={count}
+        title={t('exercises.metric_preview_title')}
+        description={t('exercises.metric_preview_description')}
+        emptyStateDescription={t('exercises.metric_preview_empty_description')}
+        shouldDisplayRecord={true}
+      />
       <MetricPreviewNote />
     </Animated.View>
   );
@@ -75,30 +57,5 @@ export default function MetricsPreview(props: Props) {
 const styles = StyleSheet.create({
   wrapper: {
     width: '100%',
-  },
-  container: {
-    position: 'relative',
-    overflow: 'hidden',
-    backgroundColor: DEEP_TEAL,
-    borderWidth: 1,
-    borderColor: BORDER_TEAL,
-    borderRadius: 20,
-    padding: 14,
-  },
-  content: {
-    zIndex: 1,
-  },
-  description: {
-    color: LIGHT_SLATE,
-    fontSize: 14,
-    lineHeight: 20,
-    marginTop: 6,
-  },
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    rowGap: 10,
-    marginTop: 28,
-    marginHorizontal: -5,
   },
 });

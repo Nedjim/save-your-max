@@ -5,16 +5,19 @@ import { ACCENT, BLACK, SURFACE_DEEP } from '@/src/constants/common/colors';
 type AddMoreButtonProps = {
   label: string;
   onPress: () => void;
+  disabled?: boolean;
 };
 
 export default function AddMoreButton(props: AddMoreButtonProps) {
-  const { label, onPress } = props;
+  const { label, disabled = false, onPress } = props;
 
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
+      disabled={disabled}
+      accessibilityState={{ disabled }}
       style={({ pressed }) => [styles.button, pressed && styles.pressed]}
     >
       <Ionicons name="add" size={24} color={SURFACE_DEEP} />
