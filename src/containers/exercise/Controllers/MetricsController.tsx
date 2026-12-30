@@ -35,7 +35,7 @@ export default function MetricsController(props: MetricsControllerProps) {
           <View style={styles.metrics}>
             {METRICS_ORDER.map((metric) => {
               const config = METRICS_CONFIG[metric];
-              const label = t(`metrics.${metric.toLowerCase()}`);
+              const label = t(config.translateKey);
               const isSelected = value.includes(metric);
 
               const handleSelect = () => {

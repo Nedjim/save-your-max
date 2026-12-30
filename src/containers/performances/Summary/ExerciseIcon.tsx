@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, View } from 'react-native';
-import getExerciseAppearance from '@/src/constants/exercises/theme';
+import { getExerciseAppearance } from '@/src/constants/exercises/theme';
 import { Metric } from '@/src/types/exercises';
 
 type ExerciseIconProps = {
