@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { KeyboardTypeOptions } from 'react-native';
 import { Metric } from '../../types/exercises';
 import {
   ACCENT,
@@ -25,6 +26,8 @@ export const METRICS_CONFIG: Record<
     color: string;
     backgroundColor: string;
     unit?: MetricUnit;
+    translateKey: string;
+    keyboardType: KeyboardTypeOptions;
   }
 > = {
   WEIGHT: {
@@ -32,23 +35,31 @@ export const METRICS_CONFIG: Record<
     color: ACCENT,
     backgroundColor: SURFACE_ACCENT,
     unit: 'kg',
+    translateKey: 'weight',
+    keyboardType: 'decimal-pad',
   },
   DURATION: {
     icon: 'timer-outline',
     color: ACCENT_ORANGE,
     backgroundColor: SURFACE_ORANGE,
+    translateKey: 'metrics.duration',
+    keyboardType: 'number-pad',
   },
   DISTANCE: {
     icon: 'navigate-outline',
     color: ACCENT_BLUE,
     backgroundColor: SURFACE_SECONDARY,
     unit: 'm',
+    translateKey: 'metrics.distance',
+    keyboardType: 'decimal-pad',
   },
   REPS: {
     icon: 'pulse-outline',
     color: ACCENT_PURPLE,
     backgroundColor: SURFACE_PURPLE,
     unit: 'reps',
+    translateKey: 'metrics.reps',
+    keyboardType: 'number-pad',
   },
 };
 
@@ -91,7 +102,9 @@ const APPEARANCES = {
   },
 } satisfies Record<string, ExerciseAppearance>;
 
-const getExerciseAppearance = (metrics: Metric[]): ExerciseAppearance => {
+export const getExerciseAppearance = (
+  metrics: Metric[],
+): ExerciseAppearance => {
   const hasCharge = metrics.includes('WEIGHT');
   const hasDuration = metrics.includes('DURATION');
   const hasDistance = metrics.includes('DISTANCE');
@@ -138,5 +151,3 @@ const getExerciseAppearance = (metrics: Metric[]): ExerciseAppearance => {
 
   return APPEARANCES.default;
 };
-
-export default getExerciseAppearance;

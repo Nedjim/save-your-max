@@ -14,7 +14,6 @@ const MetricTag = (props: MetricTagProps) => {
   const { metric } = props;
 
   const config = METRICS_CONFIG[metric];
-  const label = t(`metrics.${metric.toLowerCase()}`);
 
   return (
     <View
@@ -27,7 +26,9 @@ const MetricTag = (props: MetricTagProps) => {
       ]}
     >
       <Ionicons name={config.icon} size={13} color={config.color} />
-      <Text style={[styles.metricLabel, { color: config.color }]}>{label}</Text>
+      <Text style={[styles.metricLabel, { color: config.color }]}>
+        {t(config.translateKey)}
+      </Text>
     </View>
   );
 };

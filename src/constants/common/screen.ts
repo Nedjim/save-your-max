@@ -75,6 +75,10 @@ export const CARD_EXITING = FadeOut.duration(0).reduceMotion(
   ReduceMotion.System,
 );
 
+export const CARD_LAYOUT = LinearTransition.duration(220).reduceMotion(
+  ReduceMotion.System,
+);
+
 export const CARD_DELAY = 70;
 
 export const LIST_ITEM_ENTERING = FadeInDown.springify()

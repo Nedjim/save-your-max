@@ -10,3 +10,10 @@ export const PERFORMANCE_FIELDS: Record<
   DISTANCE: ['distance'],
   REPS: ['reps'],
 };
+
+export const METRIC_NAME_BY_FIELD: Record<PerformanceFieldsValue, Metric> = {
+  weight: 'WEIGHT',
+  reps: 'REPS',
+  duration: 'DURATION',
+  distance: 'DISTANCE',
+};
