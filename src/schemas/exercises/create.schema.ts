@@ -4,8 +4,8 @@ import { Metric } from '@/src/types/exercises';
 export const METRICS_ORDER: Metric[] = [
   'WEIGHT',
   'REPS',
-  'DURATION',
   'DISTANCE',
+  'DURATION',
 ];
 
 export const MetricSchema = z.enum(METRICS_ORDER);

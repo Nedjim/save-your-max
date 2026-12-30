@@ -9,18 +9,26 @@ import {
   LIGHT_SLATE,
   WHITE,
 } from '@/src/constants/common/colors';
-import { CARD_EXITING } from '@/src/constants/common/screen';
-import { FADE_IN, LAYOUT } from '@/src/constants/exercises/metrics';
+import {
+  CARD_EXITING,
+  METRICS_PREVIEW_LAYOUT,
+} from '@/src/constants/common/screen';
+import { FADE_IN } from '@/src/constants/exercises/metrics';
 
-export default function MetricPreviewEmpty() {
+type MetricPreviewEmptyProps = {
+  description: string;
+};
+
+export default function MetricPreviewEmpty(props: MetricPreviewEmptyProps) {
   const { t } = useTranslation();
+  const { description } = props;
 
   return (
     <Animated.View
       key="empty"
       entering={FADE_IN}
       exiting={CARD_EXITING}
-      layout={LAYOUT}
+      layout={METRICS_PREVIEW_LAYOUT}
       style={styles.emptyItem}
     >
       <View style={styles.empty}>
@@ -32,7 +40,7 @@ export default function MetricPreviewEmpty() {
           </Animated.Text>
 
           <Animated.Text style={styles.emptyDescription}>
-            {t('exercises.metric_preview_empty_description')}
+            {description}
           </Animated.Text>
         </View>
       </View>

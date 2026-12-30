@@ -51,6 +51,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 12,
     paddingHorizontal: 8,
+    textAlign: 'center',
     color: WHITE,
     borderColor: CARD_SECONDARY,
     backgroundColor: DEEP_TEAL,

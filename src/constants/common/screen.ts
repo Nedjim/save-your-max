@@ -97,3 +97,8 @@ export const INITIAL_ANIMATED_ITEMS = 4;
 export const LIST_FILTER_ENTERING = FadeInDown.duration(200).reduceMotion(
   ReduceMotion.System,
 );
+
+export const METRICS_PREVIEW_LAYOUT = LinearTransition.springify()
+  .damping(18)
+  .stiffness(180)
+  .reduceMotion(ReduceMotion.System);

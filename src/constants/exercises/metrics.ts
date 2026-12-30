@@ -2,7 +2,6 @@ import {
   FadeIn,
   FadeInDown,
   FadeOut,
-  LinearTransition,
   ReduceMotion,
 } from 'react-native-reanimated';
 import { Metric } from '@/src/types/exercises';
@@ -20,11 +19,6 @@ export const PREVIEW_VALUES: Record<Metric, string> = {
   DURATION: '02:30',
   DISTANCE: '250',
 };
-
-export const LAYOUT = LinearTransition.springify()
-  .damping(18)
-  .stiffness(180)
-  .reduceMotion(ReduceMotion.System);
 
 export const PREVIEW_ENTERING = FadeInDown.duration(350).reduceMotion(
   ReduceMotion.System,

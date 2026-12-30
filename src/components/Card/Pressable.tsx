@@ -21,7 +21,7 @@ type PressableCardProps = {
 
 const CHEVRON_BY_DIRECTION: Record<ChevronDirection, ReactElement> = {
   right: <Ionicons name="chevron-forward" size={20} color={CONNECTOR} />,
-  down: <Ionicons name="chevron-down" size={22} color={TEXT_MUTED} />,
+  down: <Ionicons name="chevron-down" size={20} color={TEXT_MUTED} />,
 };
 
 export default function PressableCard(props: PressableCardProps) {
@@ -52,9 +52,9 @@ const styles = StyleSheet.create({
     gap: 12,
     paddingHorizontal: 12,
     paddingVertical: 12,
-    backgroundColor: CARD,
     borderRadius: 12,
     borderWidth: 1,
+    backgroundColor: CARD,
     borderColor: SURFACE_RAISED,
   },
 

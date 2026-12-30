@@ -35,7 +35,7 @@ export const METRICS_CONFIG: Record<
     color: ACCENT,
     backgroundColor: SURFACE_ACCENT,
     unit: 'kg',
-    translateKey: 'weight',
+    translateKey: 'metrics.weight',
     keyboardType: 'decimal-pad',
   },
   DURATION: {
