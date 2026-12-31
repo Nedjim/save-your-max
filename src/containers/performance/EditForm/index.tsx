@@ -1,11 +1,12 @@
 import { useRouter } from 'expo-router';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { toast } from 'sonner-native';
 import FormErrors from '../../../components/Form/Errors';
+import PerformanceControllers from '../CreateForm/Controllers';
 import EditFormButton from '@/src/components/Buttons/EditButton';
-import { TURQUOISE } from '@/src/constants/common/colors';
+import { useExercise } from '@/src/hooks/exercises';
 import { useUpdatePerformance } from '@/src/hooks/performances';
 import { editPerformanceSchema } from '@/src/schemas/performances/edit.schema';
 import { Performance } from '@/src/types/performances';
@@ -16,7 +17,6 @@ import {
 import { getPerformanceFields } from '@/src/utils/performances/metrics';
 import { hasSetMeasurements } from '@/src/utils/performances/sets';
 import { zodResolver } from '@hookform/resolvers/zod';
-import PerformanceControllers from '../Controllers';
 import DeletePerformanceButton from './DeleteButton';
 
 type EditPerformanceFormProps = {
@@ -25,27 +25,23 @@ type EditPerformanceFormProps = {
 
 export default function EditPerformanceForm(props: EditPerformanceFormProps) {
   const { performance } = props;
+
   const {
     id: performanceId,
-    sets,
-    exercise,
-    date,
     exerciseId,
+    sets,
+    date,
     restBetweenSets,
   } = performance;
 
   const router = useRouter();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  const { data: exercise, isLoading } = useExercise(exerciseId);
 
   const { mutateAsync: updatePerformanceMutation } = useUpdatePerformance(
     exerciseId,
     performanceId,
-  );
-
-  const exerciseMetrics = exercise.metrics;
-
-  const metrics = exerciseMetrics.flatMap((metric) =>
-    getPerformanceFields(metric),
   );
 
   const defaultSets = sets.map((set) => ({
@@ -55,27 +51,45 @@ export default function EditPerformanceForm(props: EditPerformanceFormProps) {
     distance: set.distance?.toString() ?? '',
   }));
 
-  const defaultValues: EditPerformanceFormValues = {
-    sets: defaultSets,
-    restBetweenSets: restBetweenSets?.toString() ?? '',
-    date,
-  };
-
   const {
     control,
     handleSubmit,
-    reset,
     setError,
+    clearErrors,
     formState: { isSubmitting, isDirty },
   } = useForm<EditPerformanceFormValues, unknown, EditPerformanceFormData>({
     resolver: zodResolver(editPerformanceSchema),
-    defaultValues,
+    defaultValues: {
+      sets: defaultSets,
+      date,
+      restBetweenSets: restBetweenSets?.toString() ?? '',
+    },
   });
 
-  const isSubmitDisabled = !isDirty || isSubmitting;
+  const watchedSets = useWatch({ control, name: 'sets' }) ?? [];
+
+  if (isLoading || !exercise) {
+    return null;
+  }
+
+  const metrics = [
+    ...new Set(
+      exercise.metrics.flatMap((metric) => getPerformanceFields(metric)),
+    ),
+  ];
+
+  const emptySet = Object.fromEntries(metrics.map((metric) => [metric, '']));
+
+  const hasMeasurement = watchedSets.some((set) =>
+    metrics.some((metric) => String(set?.[metric] ?? '').trim() !== ''),
+  );
+
+  const isSubmitDisabled = !isDirty || !hasMeasurement || isSubmitting;
 
   const onSubmit = async (data: EditPerformanceFormData) => {
     try {
+      clearErrors('root');
+
       const payload = {
         ...data,
         sets: data.sets.filter(hasSetMeasurements),
@@ -83,9 +97,9 @@ export default function EditPerformanceForm(props: EditPerformanceFormProps) {
       };
 
       await updatePerformanceMutation(payload);
+
       toast.success(t('performances.edit_success'));
       router.back();
-      reset();
     } catch (error) {
       if (error instanceof Error) {
         setError('root', {
@@ -97,20 +111,29 @@ export default function EditPerformanceForm(props: EditPerformanceFormProps) {
   };
 
   return (
-    <View style={styles.editPerformance}>
+    <View style={styles.container}>
       <ScrollView
         style={styles.scrollView}
+        contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        <PerformanceControllers control={control} metrics={metrics} />
+        <PerformanceControllers
+          control={control}
+          metrics={metrics}
+          exercise={exercise}
+          emptySet={emptySet}
+          locale={i18n.resolvedLanguage}
+        />
+
         <FormErrors control={control} />
       </ScrollView>
+
       <EditFormButton
-        onPress={() => handleSubmit(onSubmit)()}
-        loading={isSubmitting}
-        disabled={isSubmitDisabled}
         label={t('actions.update')}
+        onPress={() => handleSubmit(onSubmit)()}
+        disabled={isSubmitDisabled}
+        loading={isSubmitting}
       />
       <DeletePerformanceButton />
     </View>
@@ -118,16 +141,14 @@ export default function EditPerformanceForm(props: EditPerformanceFormProps) {
 }
 
 const styles = StyleSheet.create({
-  editPerformance: {
+  container: {
     flex: 1,
-    display: 'flex',
-    gap: 24,
+    gap: 16,
   },
   scrollView: {
     flex: 1,
   },
-  submitButton: {
-    backgroundColor: TURQUOISE,
-    marginTop: 16,
+  scrollContent: {
+    paddingBottom: 16,
   },
 });

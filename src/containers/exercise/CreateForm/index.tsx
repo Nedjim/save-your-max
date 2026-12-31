@@ -1,9 +1,9 @@
 import { useRouter } from 'expo-router';
-import { toast } from 'patine-ui';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { toast } from 'sonner-native';
 import MetricsController from '../Controllers/MetricsController';
 import TitleController from '../Controllers/TitleController';
 import FormErrors from '@/src/components/Form/Errors';

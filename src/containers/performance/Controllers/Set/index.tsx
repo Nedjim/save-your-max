@@ -2,7 +2,6 @@ import { Control } from 'react-hook-form';
 import { StyleSheet } from 'react-native';
 import Animated from 'react-native-reanimated';
 import CardSetHeader from '../../Card/SetHeader';
-import MetricsCardControllers from '../../Controllers/Metrics';
 import {
   CARD,
   DARK_BLUE_TEAL,
@@ -19,6 +18,7 @@ import {
   EditPerformanceFormValues,
   PerformanceMetric,
 } from '@/src/types/performances/forms';
+import MetricsCardControllers from '../Metrics';
 
 type PerformanceSetCardProps = {
   control: Control<EditPerformanceFormValues, unknown, EditPerformanceFormData>;

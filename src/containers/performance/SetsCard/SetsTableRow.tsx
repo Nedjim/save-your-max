@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
   setValueContainer: {
     width: 34,
     height: 34,
-    borderRadius: 11,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: CARD_SECONDARY,

@@ -40,11 +40,11 @@ const styles = StyleSheet.create({
   setsTable: {
     flex: 1,
     minHeight: 0,
-    paddingHorizontal: 16,
-    borderRadius: 20,
+    paddingHorizontal: 8,
+    borderRadius: 12,
     overflow: 'hidden',
-    backgroundColor: CARD,
     borderWidth: 1,
+    backgroundColor: CARD,
     borderColor: BORDER,
   },
   scrollView: {
