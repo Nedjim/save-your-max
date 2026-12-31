@@ -30,8 +30,14 @@ export default function PerformanceDateField(props: PerformanceDateFieldProps) {
       render={({ field }) => {
         const selected = toDate(field.value);
 
+        const handleOpen = () => {
+          setDraft(selected);
+          setOpen(true);
+        };
+
         const handleConfirm = () => {
           field.onChange(draft.toISOString());
+          field.onBlur();
           setOpen(false);
         };
 
@@ -40,17 +46,14 @@ export default function PerformanceDateField(props: PerformanceDateFieldProps) {
             <DateTimeCard
               locale={locale}
               selected={selected}
-              onPress={() => {
-                setDraft(selected);
-                setOpen(true);
-              }}
+              onPress={handleOpen}
             />
             <DateTimeModal
               open={open}
               value={draft}
               locale={locale}
               onClose={handleClose}
-              onChange={handleClose}
+              onChange={setDraft}
               onConfirm={handleConfirm}
             />
           </>

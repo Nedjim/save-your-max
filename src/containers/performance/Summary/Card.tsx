@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
     flex: 1,
     gap: 4,
     padding: 16,
-    borderRadius: 20,
+    borderRadius: 12,
     backgroundColor: CARD,
     borderWidth: 1,
     borderColor: BORDER,

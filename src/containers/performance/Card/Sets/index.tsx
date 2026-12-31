@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { useFieldArray, useWatch } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
-import PerformanceSetCard from '../../CreateForm/Controllers/PerformanceSetCard';
+import PerformanceSetCard from '../../Controllers/Set';
 import {
   EditPerformanceFormValues,
   PerformanceFormControl,
   PerformanceMetric,
 } from '@/src/types/performances/forms';
-import AddSetButton from './AddSetButton';
+import AddSetButton from '../AddSetButton';
 
 type SetsCardProps = {
   control: PerformanceFormControl;

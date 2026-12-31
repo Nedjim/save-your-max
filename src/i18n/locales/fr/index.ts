@@ -121,7 +121,7 @@ export const fr = {
     route_edit_title: 'Modifier',
     route_add_new_title: 'Ajouter',
     add_more_button: 'Ajouter une performance',
-    success_deleted: 'Performance supprimée avec succès',
+    success_deleted: 'La performance a été supprimée avec succès!',
     create_page_title: 'Ajouter une performance',
     weight_label: 'Poids (kg)',
     reps_label: 'Répétitions',

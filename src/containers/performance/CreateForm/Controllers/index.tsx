@@ -2,6 +2,8 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';
 import Animated, { FadeInDown, ReduceMotion } from 'react-native-reanimated';
 import SetsCard from '../../Card/Sets';
+import PerformanceDateField from '../../Controllers/Date';
+import PerformanceRestField from '../../Controllers/Rest';
 import PerformanceMetricsPreview from '../../MetricsPreview';
 import FormSectionTitle from '@/src/containers/common/FormSectionTitle';
 import ExerciseCard from '@/src/containers/exercise/Card';
@@ -11,8 +13,6 @@ import type {
   PerformanceFormControl,
   PerformanceMetric,
 } from '@/src/types/performances/forms';
-import PerformanceDateField from './PerformanceDateField';
-import PerformanceRestField from './PerformanceRestField';
 
 type PerformanceControllersProps = {
   control: PerformanceFormControl;

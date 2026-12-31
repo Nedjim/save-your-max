@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
@@ -38,15 +37,6 @@ const ModalContent = (props: ModalContentProps) => {
   return (
     <Animated.View entering={FadeIn} style={styles.modalContainer}>
       <View style={styles.modalContent}>
-        <View style={styles.modalHeader}>
-          <Ionicons
-            name="close"
-            onPress={onClose}
-            color={DARK_GREY}
-            size={16}
-            ariaHidden={true}
-          />
-        </View>
         <Text style={styles.title}>{title}</Text>
         <View style={styles.main}>{children}</View>
         {onSubmit && (
@@ -85,23 +75,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: MODAL_OPACITY,
   },
-  modalHeader: {
-    display: 'flex',
-    alignItems: 'flex-end',
-  },
   modalContent: {
     width: 320,
-    padding: 24,
+    padding: 16,
     backgroundColor: 'rgba(28, 35, 44, 0.85);',
-    borderRadius: 10,
+    borderRadius: 12,
   },
   modalFooter: {
     display: 'flex',
     flexDirection: 'row',
-    alignItems: 'flex-end',
     justifyContent: 'center',
-    marginTop: 24,
-    gap: 8,
+    marginTop: 16,
+    gap: 16,
   },
   title: {
     color: WHITE,
@@ -112,7 +97,7 @@ const styles = StyleSheet.create({
   },
   main: {
     borderColor: BORDER_SLATE,
-    paddingVertical: 16,
+    padding: 16,
     borderBottomWidth: 1,
     borderTopWidth: 1,
   },

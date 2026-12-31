@@ -60,6 +60,6 @@ export default function PerformanceOverviewPage() {
 const styles = StyleSheet.create({
   history: {
     flex: 1,
-    gap: 28,
+    gap: 16,
   },
 });

@@ -1,8 +1,8 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import DeletePerformanceModal from '../DeleteModal';
 import DeleteButton from '@/src/components/Buttons/DeleteButton';
+import DeletePerformanceModal from '../DeleteModal';
 
 export default function DeletePerformanceButton() {
   const { t } = useTranslation();
@@ -28,7 +28,7 @@ export default function DeletePerformanceButton() {
   return (
     <>
       <DeleteButton
-        label={t('performances.delete_title')}
+        label={t('actions.delete')}
         onPress={() => setDeletePerformance(true)}
         type="ghost"
       />
