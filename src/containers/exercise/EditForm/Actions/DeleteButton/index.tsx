@@ -3,14 +3,14 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import DeleteExerciseModal from '../../../DeleteModal';
 import DeleteButton from '@/src/components/Buttons/DeleteButton';
-import { Exercise } from '@/src/types/exercises';
 
 type DeleteExerciseButtonProps = {
-  exercise: Exercise;
+  exerciseId: string;
+  exerciseTitle: string;
 };
 
 export default function DeleteExerciseButton(props: DeleteExerciseButtonProps) {
-  const { exercise } = props;
+  const { exerciseId, exerciseTitle } = props;
   const router = useRouter();
   const { t } = useTranslation();
   const [deleteExercise, setDeleteExercise] = useState(false);
@@ -32,7 +32,8 @@ export default function DeleteExerciseButton(props: DeleteExerciseButtonProps) {
       />
       {deleteExercise && (
         <DeleteExerciseModal
-          exercise={exercise}
+          id={exerciseId}
+          title={exerciseTitle}
           onDelete={handleDelete}
           onClose={() => setDeleteExercise(false)}
         />

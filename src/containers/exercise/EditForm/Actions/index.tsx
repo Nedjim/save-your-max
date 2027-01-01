@@ -21,9 +21,9 @@ export default function ExerciseEditFormActions(
 ) {
   const { control, loading, exercise, onSubmit } = props;
   const { t } = useTranslation();
-
   const title = useWatch({ control, name: 'title' });
   const metrics = useWatch({ control, name: 'metrics' });
+  const { id, title: exerciseTitle } = exercise;
   const isTitleValid = title.trim().length > 0 && title.trim().length <= 50;
   const isCreateValid = isTitleValid && metrics.length > 0;
 
@@ -35,7 +35,7 @@ export default function ExerciseEditFormActions(
         disabled={!isCreateValid}
         label={t('actions.edit')}
       />
-      <DeleteExerciseButton exercise={exercise} />
+      <DeleteExerciseButton exerciseId={id} exerciseTitle={exerciseTitle} />
     </View>
   );
 }
