@@ -4,20 +4,19 @@ import { toast } from 'sonner-native';
 import { WHITE } from '@/src/constants/common/colors';
 import ModalContent from '@/src/containers/modal/ModalContent';
 import { useDeleteExercises } from '@/src/hooks/exercises';
-import { Exercise } from '@/src/types/exercises';
 
 type ExerciseModalProps = {
-  exercise: Exercise;
+  id: string;
+  title: string;
   onClose: () => void;
   onDelete: () => void;
 };
 
 function DeleteExerciseModal(props: ExerciseModalProps) {
-  const { exercise, onDelete, onClose } = props;
+  const { id, title, onDelete, onClose } = props;
   const { mutateAsync: deleteExerciseMutation, isPending } =
     useDeleteExercises();
   const { t } = useTranslation();
-  const { id, title } = exercise;
 
   const handleDelete = async () => {
     try {

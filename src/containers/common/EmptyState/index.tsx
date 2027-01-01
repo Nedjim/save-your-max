@@ -1,13 +1,8 @@
+import { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import AddMoreButton from '@/src/components/Buttons/AddMoreButton';
+import { TEXT_MUTED, TEXT_PRIMARY } from '@/src/constants/common/colors';
 import {
-  ACCENT,
-  TEXT_MUTED,
-  TEXT_PRIMARY,
-} from '@/src/constants/common/colors';
-import {
-  EMPTY_ACTION_ENTERING,
   EMPTY_CONTENT_ENTERING,
   EMPTY_ILLUSTRATION_ENTERING,
 } from '@/src/constants/common/screen';
@@ -15,15 +10,12 @@ import {
 type EmptyStateProps = {
   title: string;
   description: string;
-  buttonLabel: string;
-  tagline?: string;
   Illustration: React.ComponentType;
-  onPress: () => void;
+  children: ReactNode;
 };
 
 const EmptyState = (props: EmptyStateProps) => {
-  const { title, description, buttonLabel, tagline, onPress, Illustration } =
-    props;
+  const { title, description, Illustration, children } = props;
 
   return (
     <View style={styles.container}>
@@ -36,19 +28,7 @@ const EmptyState = (props: EmptyStateProps) => {
 
         <Text style={styles.description}>{description}</Text>
       </Animated.View>
-
-      <Animated.View
-        entering={EMPTY_ACTION_ENTERING}
-        style={styles.buttonContainer}
-      >
-        <AddMoreButton label={buttonLabel} onPress={onPress} />
-      </Animated.View>
-
-      {tagline && (
-        <Animated.Text entering={EMPTY_ACTION_ENTERING} style={styles.tagline}>
-          {tagline}
-        </Animated.Text>
-      )}
+      {children}
     </View>
   );
 };
@@ -78,17 +58,6 @@ const styles = StyleSheet.create({
     lineHeight: 23,
     textAlign: 'center',
     maxWidth: 300,
-  },
-  buttonContainer: {
-    width: '100%',
-    marginTop: 8,
-  },
-  tagline: {
-    color: ACCENT,
-    fontSize: 12,
-    fontWeight: '600',
-    textAlign: 'center',
-    letterSpacing: 0.3,
   },
 });
 

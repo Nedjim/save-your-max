@@ -48,7 +48,12 @@ export default function PerformancesOverviewPage() {
   const { total, exercise } = firstPage;
 
   if (total === 0) {
-    return <PerformancesEmptyState />;
+    return (
+      <PerformancesEmptyState
+        exerciseId={exercise.id}
+        exerciseTitle={exercise.title}
+      />
+    );
   }
 
   const performances = performancesData.pages.flatMap((page) => page.data);
