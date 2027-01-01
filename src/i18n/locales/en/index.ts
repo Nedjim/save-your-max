@@ -117,7 +117,6 @@ export const en = {
   performances: {
     route_edit_title: 'Edit',
     route_add_new_title: 'Add',
-    success_deleted: 'Performance deleted successfully',
     create_page_title: 'Add Performance',
     weight_label: 'Weight (kg)',
     reps_label: 'Repetitions',
@@ -129,6 +128,7 @@ export const en = {
     rest_between_sets_placeholder: 'e.g. 90 sec',
     delete_title: 'Delete performance',
     delete_modale_title: 'Delete performance ?',
+    delete_success: 'Performance deleted successfully!',
     delete_message:
       'This will permanently delete this performance and all its associated sets.',
     empty_state_description:
@@ -196,7 +196,9 @@ export const en = {
       'Select the metrics for which you want to calculate personal records (PRs).',
     create_button: 'Add exercise',
     create_success: 'Exercise {{title}} was created successfully 🎉',
+    edit_success: 'Your exercise {{title}} is updated.',
     delete_title: 'Delete exercise ?',
+    delete_success: 'Exercise {{title}} deleted successfully',
     delete_message:
       'This exercise and all associated performances will be permanently deleted.',
     empty_state_description:

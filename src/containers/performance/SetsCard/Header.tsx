@@ -18,7 +18,6 @@ export default function SetsCardHeader() {
           {t('performances.detail_sets_detail_subtitle')}
         </DefaultText>
       </View>
-
       <EditSetsButton />
     </View>
   );
@@ -36,7 +35,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   title: {
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: '700',
   },
   subtitle: {

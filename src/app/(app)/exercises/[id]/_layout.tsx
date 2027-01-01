@@ -84,6 +84,7 @@ export default function ExerciseLayout() {
     >
       <Stack.Screen name="index" />
       <Stack.Screen name="performance" />
+      <Stack.Screen name="edit" />
     </Stack>
   );
 }

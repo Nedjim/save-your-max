@@ -7,6 +7,8 @@ export type CreateExercisePayload = {
   metrics: Metric[];
 };
 
+export type UpdateExercisePayload = Partial<CreateExercisePayload>;
+
 export type GetExercisesResponse = PaginatedResponse<Exercise>;
 
 export type FindExercisesParams = {

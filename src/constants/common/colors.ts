@@ -70,5 +70,6 @@ export const ACCENT_VIOLET = '#A78BFA';
 export const ACCENT_TURQUOISE = '#12AFA0';
 
 export const BACKGROUND = '#001117';
+export const BACKGROUND_OPACITY = 'rgba(0,0,0,0.65)';
 export const MODAL_OPACITY = 'rgba(0,0,0,0.65)';
 export const DEFAULT_TEXT_COLOR = '#86a7a7';

@@ -1,10 +1,11 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';
-import Animated, { FadeInDown, ReduceMotion } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 import SetsCard from '../../Card/Sets';
 import PerformanceDateField from '../../Controllers/Date';
 import PerformanceRestField from '../../Controllers/Rest';
 import PerformanceMetricsPreview from '../../MetricsPreview';
+import { CARD_ENTERING } from '@/src/constants/common/screen';
 import FormSectionTitle from '@/src/containers/common/FormSectionTitle';
 import ExerciseCard from '@/src/containers/exercise/Card';
 import { Exercise } from '@/src/types/exercises';
@@ -29,10 +30,7 @@ export default function PerformanceControllers(
   const { control, metrics, exercise, emptySet, locale } = props;
 
   return (
-    <Animated.View
-      entering={FadeInDown.duration(260).reduceMotion(ReduceMotion.System)}
-      style={styles.container}
-    >
+    <Animated.View entering={CARD_ENTERING} style={styles.container}>
       <ExerciseCard exercise={exercise} />
       <PerformanceDateField control={control} locale={locale} />
       <FormSectionTitle

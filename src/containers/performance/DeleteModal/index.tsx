@@ -24,7 +24,7 @@ function DeletePerformanceModal(props: DeletePerformanceModalProps) {
     try {
       await deletePerformanceMutation();
       onDeleted();
-      toast.success(t('performances.success_deleted'));
+      toast.success(t('performances.delete_success'));
     } catch {
       toast.error(t('errors.default'));
     }

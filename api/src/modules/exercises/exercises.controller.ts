@@ -4,6 +4,7 @@ import {
   Delete,
   Get,
   Param,
+  Patch,
   Post,
   Query,
   Req,
@@ -13,6 +14,7 @@ import { SupabaseAuthGuard } from '../auth/jwt-auth.guard';
 import { ProfileGuard } from '../auth/profile.guard';
 import { CreateExercisesDto } from './dto/create-exercise.dto';
 import { FindExercisesDto } from './dto/find-exercises.dto';
+import { UpdateExerciseDto } from './dto/update-exercise.dto';
 import { ExercisesService } from './exercises.service';
 
 @Controller('exercises')
@@ -23,6 +25,11 @@ export class ExercisesController {
   @Post()
   create(@Req() req, @Body() dto: CreateExercisesDto) {
     return this.exercisesService.create(req.profile.id, dto);
+  }
+
+  @Patch(':id')
+  update(@Req() req, @Param('id') id: string, @Body() dto: UpdateExerciseDto) {
+    return this.exercisesService.update(req.profile.id, id, dto);
   }
 
   @Get(':id')

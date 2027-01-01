@@ -2,6 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { ProfileGuard } from 'src/modules/auth/profile.guard';
 import { CreateExercisesDto } from '../dto/create-exercise.dto';
 import { FindExercisesDto } from '../dto/find-exercises.dto';
+import { UpdateExerciseDto } from '../dto/update-exercise.dto';
 import { ExercisesController } from '../exercises.controller';
 import { ExercisesService } from '../exercises.service';
 
@@ -10,6 +11,7 @@ describe('ExercisesController', () => {
 
   const mockExercisesService = {
     create: jest.fn(),
+    update: jest.fn(),
     delete: jest.fn(),
     findAll: jest.fn(),
   };
@@ -63,6 +65,40 @@ describe('ExercisesController', () => {
       );
 
       expect(mockExercisesService.create).toHaveBeenCalledWith(profileId, dto);
+      expect(result).toEqual(expectedResult);
+    });
+  });
+
+  describe('update', () => {
+    it('should update an exercise belonging to the current profile', async () => {
+      const exerciseId = 'exercise-123';
+
+      const dto: UpdateExerciseDto = {
+        title: 'Updated Bench Press',
+        metrics: ['WEIGHT', 'REPS'],
+      };
+
+      const expectedResult = {
+        id: exerciseId,
+        title: 'Updated Bench Press',
+        profileId,
+        metrics: ['WEIGHT', 'REPS'],
+      };
+
+      mockExercisesService.update.mockResolvedValue(expectedResult);
+
+      const result = await controller.update(
+        { profile: { id: profileId } },
+        exerciseId,
+        dto,
+      );
+
+      expect(mockExercisesService.update).toHaveBeenCalledWith(
+        profileId,
+        exerciseId,
+        dto,
+      );
+
       expect(result).toEqual(expectedResult);
     });
   });
