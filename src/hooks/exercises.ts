@@ -11,9 +11,11 @@ import {
   deleteExercise,
   getExercise,
   getExercises,
+  updateExercise,
 } from '../services/exercises';
 import { Metric } from '../types/exercises';
 import { ExercisesSortType } from '../types/exercises/filters';
+import { UpdateExercisePayload } from '../types/exercises/api';
 
 export const DEFAULT_TAKE = 10;
 
@@ -56,6 +58,24 @@ export function useCreateExercise() {
     onSuccess: async () => {
       await queryClient.invalidateQueries({
         queryKey: ['exercises'],
+      });
+    },
+  });
+}
+
+export function useUpdateExercise(exerciseId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (payload: UpdateExercisePayload) =>
+      updateExercise(exerciseId, payload),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ['exercises'],
+      });
+
+      await queryClient.invalidateQueries({
+        queryKey: ['exercise', exerciseId],
       });
     },
   });

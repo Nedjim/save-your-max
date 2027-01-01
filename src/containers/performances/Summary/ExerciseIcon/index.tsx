@@ -32,9 +32,9 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   exerciseIcon: {
-    width: 52,
-    height: 52,
-    borderRadius: 14,
+    width: 50,
+    height: 50,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
   },

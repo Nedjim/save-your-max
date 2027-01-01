@@ -10,7 +10,7 @@ export const METRICS_ORDER: Metric[] = [
 
 export const MetricSchema = z.enum(METRICS_ORDER);
 
-export const createExerciseSchema = z.object({
+export const editExerciseSchema = z.object({
   title: z
     .string()
     .trim()

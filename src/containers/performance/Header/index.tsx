@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
+import CardSectionTitle from '@/src/components/Card/SectionTitle';
 import DefaultText from '@/src/components/DefaultText';
 import { ACCENT, MUTED } from '@/src/constants/common/colors';
 
@@ -18,7 +19,7 @@ export default function DetailHeader(props: DetailHeaderProps) {
       </DefaultText>
 
       <View style={styles.titleContainer}>
-        <DefaultText style={styles.mainTitle}>{exerciseTitle}</DefaultText>
+        <CardSectionTitle title={exerciseTitle} />
       </View>
 
       <DefaultText style={styles.subtitle}>
@@ -32,28 +33,18 @@ const styles = StyleSheet.create({
   detailHeader: {
     gap: 6,
   },
-
   primaryTitle: {
     color: ACCENT,
     fontSize: 11,
     fontWeight: '700',
     letterSpacing: 1.8,
   },
-
   titleContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 12,
   },
-
-  mainTitle: {
-    flex: 1,
-    fontSize: 30,
-    fontWeight: '700',
-    lineHeight: 36,
-  },
-
   subtitle: {
     color: MUTED,
     fontSize: 14,

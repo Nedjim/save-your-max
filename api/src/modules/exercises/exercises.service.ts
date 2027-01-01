@@ -8,6 +8,7 @@ import { PrismaService } from 'src/prisma/prisma.service';
 import { DEFAULT_TAKE } from '../../common/dto/cursor-pagination.dto';
 import { CreateExercisesDto } from './dto/create-exercise.dto';
 import { FindExercisesDto } from './dto/find-exercises.dto';
+import { UpdateExerciseDto } from './dto/update-exercise.dto';
 import { DEFAULT_EXERCISE_SORT_VALUE } from './types';
 import { getExerciseSortQuery } from './utils/get-exercise-sort-query';
 
@@ -28,6 +29,42 @@ export class ExercisesService {
       });
     } catch (error) {
       if (error.code === 'P2002') {
+        throw new ConflictException(
+          'An exercise with this title already exists',
+        );
+      }
+
+      throw error;
+    }
+  }
+
+  async update(profileId: string, exerciseId: string, dto: UpdateExerciseDto) {
+    try {
+      const updated = await this.prisma.exercise.updateMany({
+        where: {
+          id: exerciseId,
+          profileId,
+        },
+        data: {
+          ...(dto.title !== undefined && {
+            title: dto.title.trim(),
+          }),
+          ...(dto.metrics !== undefined && {
+            metrics: dto.metrics,
+          }),
+        },
+      });
+
+      if (updated.count === 0) {
+        throw new NotFoundException('Exercise not found or not authorized');
+      }
+
+      return this.findOne(profileId, exerciseId);
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2002'
+      ) {
         throw new ConflictException(
           'An exercise with this title already exists',
         );

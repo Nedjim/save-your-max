@@ -1,8 +1,8 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet } from 'react-native';
-import { ACCENT, CARD_SECONDARY } from '@/src/constants/common/colors';
+import { Pressable } from 'react-native';
+import CardIcon from '@/src/components/Card/Icon';
+import { ACCENT, BACKGROUND_OPACITY } from '@/src/constants/common/colors';
 
 export default function EditSetsButton() {
   const { t } = useTranslation();
@@ -23,31 +23,14 @@ export default function EditSetsButton() {
   return (
     <Pressable
       onPress={handleEdit}
-      style={({ pressed }) => [
-        styles.editButton,
-        pressed && styles.editButtonPressed,
-      ]}
-      hitSlop={6}
       accessibilityRole="button"
       accessibilityLabel={t('performances.edit')}
     >
-      <Ionicons name="pencil" size={22} color={ACCENT} />
+      <CardIcon
+        icon="pencil"
+        color={ACCENT}
+        backgroundColor={BACKGROUND_OPACITY}
+      />
     </Pressable>
   );
 }
-
-const styles = StyleSheet.create({
-  editButton: {
-    width: 36,
-    height: 36,
-    borderRadius: 6,
-    backgroundColor: CARD_SECONDARY,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-
-  editButtonPressed: {
-    opacity: 0.6,
-    transform: [{ scale: 0.95 }],
-  },
-});

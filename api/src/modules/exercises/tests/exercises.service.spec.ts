@@ -1,9 +1,10 @@
-import { NotFoundException } from '@nestjs/common';
+import { ConflictException, NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { Prisma } from '@prisma/client';
 import { DEFAULT_TAKE } from 'src/common/dto/cursor-pagination.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateExercisesDto } from '../dto/create-exercise.dto';
+import { UpdateExerciseDto } from '../dto/update-exercise.dto';
 import { ExercisesService } from '../exercises.service';
 import { ExerciseSortValue } from '../types';
 import { prismaServiceMock } from './prisma.mock';
@@ -104,6 +105,147 @@ describe('ExercisesService', () => {
     });
   });
 
+  describe('update', () => {
+    const profileId = 'profile-id';
+    const exerciseId = 'exercise-123';
+
+    const expectedExercise = {
+      id: exerciseId,
+      profileId,
+      title: 'Deadlift',
+      metrics: ['WEIGHT', 'REPS'],
+    };
+
+    it('should update an exercise for a profile', async () => {
+      const dto = {
+        title: 'Deadlift',
+        metrics: ['WEIGHT', 'REPS'],
+      } satisfies UpdateExerciseDto;
+
+      prismaServiceMock.exercise.updateMany.mockResolvedValue({
+        count: 1,
+      });
+
+      prismaServiceMock.exercise.findUnique.mockResolvedValue(expectedExercise);
+
+      await expect(service.update(profileId, exerciseId, dto)).resolves.toEqual(
+        expectedExercise,
+      );
+
+      expect(prismaServiceMock.exercise.updateMany).toHaveBeenCalledTimes(1);
+
+      expect(prismaServiceMock.exercise.updateMany).toHaveBeenCalledWith({
+        where: {
+          id: exerciseId,
+          profileId,
+        },
+        data: {
+          title: 'Deadlift',
+          metrics: ['WEIGHT', 'REPS'],
+        },
+      });
+
+      expect(prismaServiceMock.exercise.findUnique).toHaveBeenCalledWith({
+        where: {
+          id: exerciseId,
+          profileId,
+        },
+      });
+    });
+
+    it('should update only the provided fields', async () => {
+      const dto = {
+        title: 'Romanian Deadlift',
+      } satisfies UpdateExerciseDto;
+
+      const updatedExercise = {
+        ...expectedExercise,
+        title: 'Romanian Deadlift',
+      };
+
+      prismaServiceMock.exercise.updateMany.mockResolvedValue({
+        count: 1,
+      });
+
+      prismaServiceMock.exercise.findUnique.mockResolvedValue(updatedExercise);
+
+      await expect(service.update(profileId, exerciseId, dto)).resolves.toEqual(
+        updatedExercise,
+      );
+
+      expect(prismaServiceMock.exercise.updateMany).toHaveBeenCalledWith({
+        where: {
+          id: exerciseId,
+          profileId,
+        },
+        data: {
+          title: 'Romanian Deadlift',
+        },
+      });
+    });
+
+    it('should trim the exercise title before updating', async () => {
+      const dto = {
+        title: '  Deadlift  ',
+      } satisfies UpdateExerciseDto;
+
+      prismaServiceMock.exercise.updateMany.mockResolvedValue({
+        count: 1,
+      });
+
+      prismaServiceMock.exercise.findUnique.mockResolvedValue(expectedExercise);
+
+      await service.update(profileId, exerciseId, dto);
+
+      expect(prismaServiceMock.exercise.updateMany).toHaveBeenCalledWith({
+        where: {
+          id: exerciseId,
+          profileId,
+        },
+        data: {
+          title: 'Deadlift',
+        },
+      });
+    });
+
+    it('should throw NotFoundException if the exercise does not exist or is not authorized', async () => {
+      const dto = {
+        title: 'Deadlift',
+      } satisfies UpdateExerciseDto;
+
+      prismaServiceMock.exercise.updateMany.mockResolvedValue({
+        count: 0,
+      });
+
+      await expect(service.update(profileId, exerciseId, dto)).rejects.toThrow(
+        NotFoundException,
+      );
+
+      expect(prismaServiceMock.exercise.findUnique).not.toHaveBeenCalled();
+    });
+
+    it('should throw ConflictException if the exercise title already exists', async () => {
+      const dto = {
+        title: 'Squat',
+      } satisfies UpdateExerciseDto;
+
+      const prismaError = new Prisma.PrismaClientKnownRequestError(
+        'Unique constraint failed',
+        {
+          code: 'P2002',
+          clientVersion: '7.10.1',
+        },
+      );
+
+      prismaServiceMock.exercise.updateMany.mockRejectedValue(prismaError);
+
+      await expect(service.update(profileId, exerciseId, dto)).rejects.toThrow(
+        ConflictException,
+      );
+
+      expect(prismaServiceMock.exercise.findUnique).not.toHaveBeenCalled();
+    });
+  });
   describe('findAll', () => {
     const profileId = 'profile-id';
 

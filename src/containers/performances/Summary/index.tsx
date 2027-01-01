@@ -7,6 +7,7 @@ import {
 } from '@/src/constants/common/colors';
 import { Performance } from '@/src/types/performances';
 import { GetPerformancesResponse } from '@/src/types/performances/api';
+import EditExerciseButton from './EditExerciseButton';
 import ExerciseIcon from './ExerciseIcon';
 import MetricTag from './MetricTag';
 import Statistic from './Statistic';
@@ -27,7 +28,10 @@ export default function PerformanceSummary(props: PerformanceSummaryProps) {
         <View style={styles.exerciseHeader}>
           <ExerciseIcon metrics={metrics} />
           <View style={styles.exerciseInfo}>
-            <Text style={styles.exerciseTitle}>{title}</Text>
+            <View style={styles.titleRow}>
+              <Text style={styles.exerciseTitle}>{title}</Text>
+              <EditExerciseButton />
+            </View>
             <View style={styles.metrics}>
               {metrics.map((metric) => (
                 <MetricTag metric={metric} key={metric} />
@@ -44,11 +48,11 @@ export default function PerformanceSummary(props: PerformanceSummaryProps) {
 
 const styles = StyleSheet.create({
   container: {
-    gap: 20,
+    gap: 16,
   },
   exerciseCard: {
     padding: 16,
-    borderRadius: 20,
+    borderRadius: 12,
     borderWidth: 1,
     backgroundColor: CARD,
     borderColor: BORDER,
@@ -57,6 +61,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 14,
+  },
+  titleRow: {
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   exerciseInfo: {
     flex: 1,

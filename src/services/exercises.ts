@@ -3,6 +3,7 @@ import { Exercise, Metric } from '../types/exercises';
 import {
   CreateExercisePayload,
   GetExercisesResponse,
+  UpdateExercisePayload,
 } from '../types/exercises/api';
 import { ExercisesSortType } from '../types/exercises/filters';
 import { apiFetch } from './supabase';
@@ -32,6 +33,14 @@ export const createExercise = (payload: CreateExercisePayload) => {
   return apiFetch<Exercise, CreateExercisePayload>({
     endpoint: 'exercises',
     method: 'POST',
+    body: { ...payload },
+  });
+};
+
+export const updateExercise = (id: string, payload: UpdateExercisePayload) => {
+  return apiFetch<Exercise, UpdateExercisePayload>({
+    endpoint: `exercises/${id}`,
+    method: 'PATCH',
     body: { ...payload },
   });
 };

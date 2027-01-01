@@ -121,7 +121,6 @@ export const fr = {
     route_edit_title: 'Modifier',
     route_add_new_title: 'Ajouter',
     add_more_button: 'Ajouter une performance',
-    success_deleted: 'La performance a été supprimée avec succès!',
     create_page_title: 'Ajouter une performance',
     weight_label: 'Poids (kg)',
     reps_label: 'Répétitions',
@@ -133,6 +132,7 @@ export const fr = {
     rest_between_sets_placeholder: 'Ex: 90 s',
     delete_title: 'Supprimer la performance',
     delete_modale_title: 'Supprimer la performance ?',
+    delete_success: 'La performance a été supprimée avec succès!',
     delete_message:
       'Cette action supprimera définitivement cette performance et toutes ses séries associées.',
     empty_state_description:
@@ -202,6 +202,8 @@ export const fr = {
       'Sélectionne les métriques pour lesquelles tu souhaites calculer des records personnels (PR).',
     create_button: "Ajouter l'exercice",
     create_success: 'Votre exercice: {{title}} a été créé avec succès!',
+    edit_success: 'Votre exercice {{title}} a été mise à jour.',
+    delete_success: "L'exercice {{title}} a été supprimé avec succès!",
     delete_title: "Supprimer l'exercice ?",
     delete_message:
       'Cet exercice et toutes les performances associées seront définitivement supprimés.',

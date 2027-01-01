@@ -8,7 +8,7 @@ import MetricsController from '../Controllers/MetricsController';
 import TitleController from '../Controllers/TitleController';
 import FormErrors from '@/src/components/Form/Errors';
 import { useCreateExercise } from '@/src/hooks/exercises';
-import { createExerciseSchema } from '@/src/schemas/exercises/create.schema';
+import { editExerciseSchema } from '@/src/schemas/exercises/create.schema';
 import { ApiError } from '@/src/types/common/api';
 import {
   CreateExerciseStep,
@@ -34,7 +34,7 @@ export default function CreateExerciseForm() {
     setError,
     formState: { isSubmitting },
   } = useForm<EditExerciseFormValues, unknown, EditExerciseFormData>({
-    resolver: zodResolver(createExerciseSchema),
+    resolver: zodResolver(editExerciseSchema),
     defaultValues: {
       title: '',
       metrics: [],

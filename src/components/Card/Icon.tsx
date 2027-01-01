@@ -1,15 +1,16 @@
 import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, View } from 'react-native';
+import { BACKGROUND } from '@/src/constants/common/colors';
 import { IconName } from '@/src/constants/exercises/theme';
 
 type CardIconProps = {
-  backgroundColor: string;
   icon: IconName;
   color: string;
+  backgroundColor?: string;
 };
 
 export default function CardIcon(props: CardIconProps) {
-  const { backgroundColor, icon, color } = props;
+  const { backgroundColor = BACKGROUND, icon, color } = props;
 
   return (
     <View style={[styles.cardIcon, { backgroundColor }]}>
@@ -20,9 +21,9 @@ export default function CardIcon(props: CardIconProps) {
 
 const styles = StyleSheet.create({
   cardIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 10,
+    width: 36,
+    height: 36,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -4,39 +4,35 @@ import { toast } from 'sonner-native';
 import { WHITE } from '@/src/constants/common/colors';
 import ModalContent from '@/src/containers/modal/ModalContent';
 import { useDeleteExercises } from '@/src/hooks/exercises';
+import { Exercise } from '@/src/types/exercises';
 
 type ExerciseModalProps = {
-  id: string;
-  refetch: () => void;
-  closeModal: () => void;
+  exercise: Exercise;
+  onClose: () => void;
+  onDelete: () => void;
 };
 
 function DeleteExerciseModal(props: ExerciseModalProps) {
-  const { id, refetch, closeModal } = props;
+  const { exercise, onDelete, onClose } = props;
   const { mutateAsync: deleteExerciseMutation, isPending } =
     useDeleteExercises();
   const { t } = useTranslation();
+  const { id, title } = exercise;
 
   const handleDelete = async () => {
     try {
       await deleteExerciseMutation(id);
-      refetch();
-      closeModal();
+      onDelete();
+      toast.success(t('exercises.delete_success', { title }));
     } catch {
       toast.error(t('errors.default'));
     }
   };
 
   return (
-    <Modal
-      animationType="slide"
-      transparent={true}
-      onRequestClose={() => {
-        closeModal();
-      }}
-    >
+    <Modal animationType="slide" transparent={true} onRequestClose={onClose}>
       <ModalContent
-        onClose={closeModal}
+        onClose={onClose}
         onSubmit={handleDelete}
         submitButtonLabel={t('actions.delete')}
         title={t('exercises.delete_title')}
